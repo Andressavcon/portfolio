@@ -1,0 +1,14 @@
+# Sistema e editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# Segredos (nunca sobem para o GitHub)
+.env
+.env.*
+!.env.example
+
+# Java (para a Sessão 2)
+target/
+*.log

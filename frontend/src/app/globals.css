@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+/* Cores da identidade */
+@theme {
+  --color-carvao: #0E0E10;
+  --color-grafite: #17171A;
+  --color-linha: #2A2A2F;
+  --color-marfim: #F4EFE6;
+  --color-nevoa: #A1A1AA;
+  --color-ambar: #F2A93B;
+  --color-ambar-claro: #FFD08A;
+  --color-ciano: #5EE6D0;
+  --color-alerta: #FF5C5C;
+  --color-lima: #C6F432;
+}
+
+/* Fontes (vêm do layout.tsx) */
+@theme inline {
+  --font-display: var(--font-unbounded);
+  --font-serif: var(--font-instrument-serif);
+  --font-sans: var(--font-geist);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  body {
+    @apply bg-carvao text-marfim font-sans antialiased;
+  }
+  ::selection {
+    @apply bg-ambar text-carvao;
+  }
+}
