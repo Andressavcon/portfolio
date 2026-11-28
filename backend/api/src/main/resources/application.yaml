@@ -1,0 +1,24 @@
+spring:
+  application:
+    name: api
+
+  # Conexão com o Postgres que está rodando no Docker
+  datasource:
+    url: jdbc:postgresql://localhost:5432/prova
+    username: prova
+    password: prova
+
+  jpa:
+    hibernate:
+      ddl-auto: validate # o Hibernate só CONFERE; quem cria tabelas é o Flyway
+    open-in-view: false # boa prática: não deixa conexão aberta durante a renderização
+
+# Actuator: endpoints de saúde da aplicação
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info
+  endpoint:
+    health:
+      show-details: always # mostra o status do banco dentro do health

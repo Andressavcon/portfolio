@@ -1,0 +1,44 @@
+# Ambiente de desenvolvimento do PROVA.
+# Sobe: PostgreSQL (com pgvector), RabbitMQ e MongoDB
+name: prova-dev
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16      # Postgres 16 + extensão de vetores (para a IA, lá na frente)
+    container_name: prova-postgres
+    environment:
+      POSTGRES_DB: prova
+      POSTGRES_USER: prova
+      POSTGRES_PASSWORD: prova
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  rabbitmq:
+    image: rabbitmq:4-management       # a fila + painel web
+    container_name: prova-rabbitmq
+    environment:
+      RABBITMQ_DEFAULT_USER: prova
+      RABBITMQ_DEFAULT_PASS: prova
+    ports:
+      - "5672:5672"     # porta que o Java usa
+      - "15672:15672"   # painel web
+    volumes:
+      - rabbitdata:/var/lib/rabbitmq
+
+  mongodb:
+    image: mongo:8
+    container_name: prova-mongodb
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: prova
+      MONGO_INITDB_ROOT_PASSWORD: prova
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodata:/data/db
+
+volumes:   # os "terrenos": os dados sobrevivem quando os containers são recriados
+  pgdata:
+  rabbitdata:
+  mongodata:
