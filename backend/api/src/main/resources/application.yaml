@@ -2,11 +2,15 @@ spring:
   application:
     name: api
 
-  # Conexão com o Postgres que está rodando no Docker
-  datasource:
-    url: jdbc:postgresql://localhost:5432/prova
-    username: prova
-    password: prova
+    datasource:
+      url: jdbc:postgresql://localhost:5432/prova
+      username: prova
+      password: prova
+      hikari:
+        minimum-idle: 0
+        maximum-pool-size: 3
+        idle-timeout: 30000
+        max-lifetime: 120000
 
   jpa:
     hibernate:
