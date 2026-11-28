@@ -31,7 +31,7 @@ jobs:
       - uses: actions/setup-java@v5
         with:
           distribution: temurin
-          java-version: '21'
+          java-version: "21"
           cache: maven
       - run: chmod +x mvnw
       - run: ./mvnw -B verify
@@ -53,7 +53,7 @@ jobs:
       - run: npm run lint
       - run: npx tsc --noEmit
       - run: npm run build
-  
+
   publish-api:
     name: Publicar imagem da API
     needs: backend
@@ -77,6 +77,7 @@ jobs:
             ghcr.io/andressavcon/prova-api:latest
             ghcr.io/andressavcon/prova-api:${{ github.sha }}
   deploy:
+    name: Deploy na VM
     needs: publish-api
     runs-on: ubuntu-latest
     steps:
