@@ -22,7 +22,7 @@ management:
   endpoint:
     health:
       show-details: always # mostra o status do banco dentro do health
-      
+
 # Swagger
 springdoc:
   show-actuator: true
