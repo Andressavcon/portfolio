@@ -10,10 +10,9 @@ spring:
 
   jpa:
     hibernate:
-      ddl-auto: validate # o Hibernate só CONFERE; quem cria tabelas é o Flyway
-    open-in-view: false # boa prática: não deixa conexão aberta durante a renderização
+      ddl-auto: validate
+    open-in-view: false
 
-# Actuator: endpoints de saúde da aplicação
 management:
   endpoints:
     web:
@@ -21,7 +20,7 @@ management:
         include: health,info
   endpoint:
     health:
-      show-details: always # mostra o status do banco dentro do health
+      show-details: always
 
 # Swagger
 springdoc:

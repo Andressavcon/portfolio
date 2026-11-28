@@ -1,6 +1,5 @@
 @import "tailwindcss";
 
-/* Cores da identidade */
 @theme {
   --color-carvao: #0E0E10;
   --color-grafite: #17171A;
@@ -14,7 +13,6 @@
   --color-lima: #C6F432;
 }
 
-/* Fontes (vêm do layout.tsx) */
 @theme inline {
   --font-display: var(--font-unbounded);
   --font-serif: var(--font-instrument-serif);
