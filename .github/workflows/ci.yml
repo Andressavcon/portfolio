@@ -76,3 +76,17 @@ jobs:
           tags: |
             ghcr.io/andressavcon/prova-api:latest
             ghcr.io/andressavcon/prova-api:${{ github.sha }}
+  deploy:
+    needs: publish-api
+    runs-on: ubuntu-latest
+    steps:
+      - uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.VM_HOST }}
+          username: ${{ secrets.VM_USER }}
+          key: ${{ secrets.VM_SSH_KEY }}
+          script: |
+            cd ~/prova
+            docker compose pull
+            docker compose up -d
+            docker image prune -f
