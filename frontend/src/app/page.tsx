@@ -37,13 +37,13 @@ export default function Home() {
 						href="#"
 						className="rounded-[10px] border border-linha px-5 py-3.5 transition-colors hover:border-nevoa"
 					>
-						Modo recrutador
+						Resumo em 30s
 					</a>
 				</div>
 			</section>
 
 			<footer className="overflow-hidden border-t border-linha px-6 py-3 font-mono text-xs whitespace-nowrap text-ciano md:px-14">
-				● EM CONSTRUÇÃO · SESSÃO 1 CONCLUÍDA
+				● EM CONSTRUÇÃO · construindo em público
 			</footer>
 		</main>
 	);
