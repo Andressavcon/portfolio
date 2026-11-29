@@ -28,3 +28,10 @@ management:
 
 springdoc:
   show-actuator: true
+
+server:
+  forward-headers-strategy: native
+
+prova:
+  cors:
+    origens: http://localhost:3000,https://andressavcon.com.br,https://www.andressavcon.com.br,https://andressavcon.vercel.app
