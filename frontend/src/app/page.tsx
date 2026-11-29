@@ -1,6 +1,7 @@
 import Image from "next/image";
 
 import { ContadorAfirmacoes } from "@/components/ContadorAfirmacoes";
+import { HelpDrawer } from "@/components/HelpDrawer";
 
 export default function Home() {
 	return (
@@ -15,9 +16,21 @@ export default function Home() {
 					priority
 				/>
 
-				<p className="font-mono text-xs tracking-widest text-nevoa">
-					AFIRMAÇÕES VERIFICADAS <ContadorAfirmacoes />
-				</p>
+				<div className="flex items-center gap-2">
+					<p className="font-mono text-xs tracking-widest text-nevoa">
+						AFIRMAÇÕES VERIFICADAS <ContadorAfirmacoes />
+					</p>
+					<HelpDrawer
+						titulo="Afirmações verificadas"
+						obra="Ninguém confia num prédio só porque a planta é bonita: tem ensaio, laudo e prova de carga. Aqui é igual."
+					>
+						<p>
+							Cada linha do meu currículo vira um experimento que roda de
+							verdade, no back-end real.
+						</p>
+						<p>Este contador mostra quantas você já testou.</p>
+					</HelpDrawer>
+				</div>
 
 				<h1 className="font-display text-4xl leading-[1.05] font-medium tracking-tight md:text-6xl">
 					NÃO ACREDITE NO MEU CURRÍCULO.
