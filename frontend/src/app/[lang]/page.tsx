@@ -1,11 +1,11 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
-
 import { ClaimCounter } from "@/components/ClaimCounter";
 import { HelpDrawer } from "@/components/HelpDrawer";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
 	const { lang } = await params;
@@ -52,6 +52,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				<p className="font-serif text-xl text-brand-mist italic md:text-2xl">
 					{t.home.subtitle}
 				</p>
+				<ProfileGreeting />
 
 				<div className="flex flex-wrap gap-3">
 					<a

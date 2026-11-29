@@ -8,6 +8,9 @@ import {
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
+import { notFound } from "next/navigation";
+import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
+import { ProfileGate } from "@/components/experience/ProfileGate";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -47,13 +50,20 @@ export default async function RootLayout({
 	params,
 }: LayoutProps<"/[lang]">) {
 	const { lang } = await params;
+	if (!hasLocale(lang)) notFound();
+	const dictionary = await getDictionary(lang);
 
 	return (
 		<html
 			lang={lang === "pt" ? "pt-BR" : lang}
 			className={`${unbounded.variable} ${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}
 		>
-			<body suppressHydrationWarning>{children}</body>
+			<body suppressHydrationWarning>
+				<ExperienceProvider lang={lang} dictionary={dictionary}>
+					<ProfileGate />
+					{children}
+				</ExperienceProvider>
+			</body>
 		</html>
 	);
 }

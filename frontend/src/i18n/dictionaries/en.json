@@ -29,5 +29,28 @@
 	"meta": {
 		"title": "Andressa Vargas Conrado — PROVA.",
 		"description": "Don't believe my résumé. Test it."
+	},
+	"experience": {
+		"skip": "Skip",
+		"question": "Who's there?",
+		"subtitle": "Choose how you'd like to see the site. You can switch anytime.",
+		"profiles": {
+			"quick": {
+				"title": "I have 30 seconds",
+				"description": "Straight to the point: the essentials, with proof one click away."
+			},
+			"dev": {
+				"title": "I'm a dev",
+				"description": "Code, endpoints, tests and architecture decisions."
+			},
+			"curious": {
+				"title": "I'm curious",
+				"description": "Simple explanations, with everyday examples."
+			}
+		},
+		"intro": "Pick a profile above, and I'll tailor the explanations for you.",
+		"intro_quick": "Got it. Straight to the essentials: the claim, the proof and where to test it.",
+		"intro_dev": "Welcome. For each claim you'll see the endpoint, the code on GitHub and the test that covers it.",
+		"intro_curious": "So glad you're here! I'll explain everything with everyday examples, no jargon."
 	}
 }

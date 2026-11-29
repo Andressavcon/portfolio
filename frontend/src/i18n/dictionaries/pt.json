@@ -29,5 +29,28 @@
 	"meta": {
 		"title": "Andressa Vargas Conrado — PROVA.",
 		"description": "Não acredite no meu currículo. Teste."
+	},
+	"experience": {
+		"skip": "Pular",
+		"question": "Quem está aí?",
+		"subtitle": "Escolha como prefere ver o site. Dá para trocar quando quiser.",
+		"profiles": {
+			"quick": {
+				"title": "Tenho 30 segundos",
+				"description": "Direto ao ponto: o essencial e as provas a um clique."
+			},
+			"dev": {
+				"title": "Sou dev",
+				"description": "Código, endpoints, testes e decisões de arquitetura."
+			},
+			"curious": {
+				"title": "Sou curioso(a)",
+				"description": "Explicações simples, com exemplos do dia a dia."
+			}
+		},
+		"intro": "Escolha um perfil acima, e eu ajusto as explicações para você.",
+		"intro_quick": "Combinado. Vou direto ao essencial: a afirmação, a prova e onde testar.",
+		"intro_dev": "Bem-vindo(a). Para cada afirmação, você vai ver o endpoint, o código no GitHub e o teste que cobre.",
+		"intro_curious": "Que bom ter você aqui! Vou explicar cada coisa com exemplos do dia a dia, sem palavras difíceis."
 	}
 }
