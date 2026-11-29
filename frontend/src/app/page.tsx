@@ -11,6 +11,7 @@ export default function Home() {
 					alt="Monograma AV"
 					width={56}
 					height={56}
+					className="h-14 w-14"
 					priority
 				/>
 
@@ -45,7 +46,7 @@ export default function Home() {
 			</section>
 
 			<footer className="overflow-hidden border-t border-linha px-6 py-3 font-mono text-xs whitespace-nowrap text-ciano md:px-14">
-				● EM CONSTRUÇÃO · construindo em público
+				● EM CONSTRUÇÃO · CONSTRUINDO EM PÚBLICO
 			</footer>
 		</main>
 	);
