@@ -64,12 +64,12 @@ jobs:
       packages: write
     steps:
       - uses: actions/checkout@v5
-      - uses: docker/login-action@v3
+      - uses: docker/login-action@v4
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
-      - uses: docker/build-push-action@v6
+      - uses: docker/build-push-action@v7
         with:
           context: backend/api
           push: true
@@ -80,6 +80,9 @@ jobs:
     name: Deploy na VM
     needs: publish-api
     runs-on: ubuntu-latest
+    concurrency:
+      group: deploy-producao
+      cancel-in-progress: false
     steps:
       - uses: appleboy/ssh-action@v1
         with:
@@ -91,3 +94,15 @@ jobs:
             docker compose pull
             docker compose up -d
             docker image prune -f
+
+      - name: Conferir se a API subiu
+        run: |
+          for i in $(seq 1 12); do
+            if curl -fs "http://${{ secrets.VM_HOST }}/actuator/health" | grep -q '"status":"UP"'; then
+              echo "API no ar"
+              exit 0
+            fi
+            sleep 10
+          done
+          echo "A API não respondeu UP em 2 minutos"
+          exit 1
