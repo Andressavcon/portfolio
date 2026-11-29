@@ -7,7 +7,7 @@ import {
 } from "next/font/google";
 import "../globals.css";
 import { hasLocale, locales } from "@/i18n/config";
-import { obterDicionario } from "@/i18n/dicionarios";
+import { getDictionary } from "@/i18n/dictionaries";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -34,8 +34,8 @@ export async function generateMetadata({
 	const { lang } = await params;
 	if (!hasLocale(lang)) return {};
 
-	const t = await obterDicionario(lang);
-	return { title: t.meta.titulo, description: t.meta.descricao };
+	const t = await getDictionary(lang);
+	return { title: t.meta.title, description: t.meta.description };
 }
 
 export function generateStaticParams() {

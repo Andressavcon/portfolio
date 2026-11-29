@@ -13,9 +13,9 @@ beforeAll(() => {
 
 afterEach(() => cleanup());
 
-function renderizar() {
+function renderDrawer() {
   render(
-    <HelpDrawer titulo="Afirmações verificadas" obra="Tem ensaio, laudo e prova de carga.">
+    <HelpDrawer title="Afirmações verificadas" onSite="Tem ensaio, laudo e prova de carga.">
       <p>Cada linha do currículo vira um experimento.</p>
     </HelpDrawer>,
   );
@@ -23,15 +23,15 @@ function renderizar() {
 }
 
 describe("HelpDrawer", () => {
-  it("começa fechada e tem um botão com nome acessível", () => {
-    const dialog = renderizar();
+  it("starts closed and has a button with an accessible name", () => {
+    const dialog = renderDrawer();
 
     expect(dialog.open).toBe(false);
     expect(screen.getByRole("button", { name: "Ajuda: Afirmações verificadas" })).toBeTruthy();
   });
 
-  it("abre ao clicar no botão e leva o foco para o título", () => {
-    const dialog = renderizar();
+  it("opens on button click and moves focus to the title", () => {
+    const dialog = renderDrawer();
 
     fireEvent.click(screen.getByRole("button", { name: "Ajuda: Afirmações verificadas" }));
 
@@ -40,8 +40,8 @@ describe("HelpDrawer", () => {
     expect(screen.getByText("NA OBRA")).toBeTruthy();
   });
 
-  it("fecha pelo botão de fechar", () => {
-    const dialog = renderizar();
+  it("closes via the close button", () => {
+    const dialog = renderDrawer();
 
     fireEvent.click(screen.getByRole("button", { name: "Ajuda: Afirmações verificadas" }));
     fireEvent.click(screen.getByRole("button", { name: "Fechar ajuda" }));

@@ -3,11 +3,11 @@ import Negotiator from "negotiator";
 import { NextResponse, type NextRequest } from "next/server";
 import { defaultLocale, locales } from "@/i18n/config";
 
-function idiomaPreferido(request: NextRequest): string {
+function getPreferredLocale(request: NextRequest): string {
   const headers = { "accept-language": request.headers.get("accept-language") ?? "" };
-  const idiomas = new Negotiator({ headers }).languages();
+  const languages = new Negotiator({ headers }).languages();
   try {
-    return match(idiomas, [...locales], defaultLocale);
+    return match(languages, [...locales], defaultLocale);
   } catch {
     return defaultLocale;
   }
@@ -15,12 +15,12 @@ function idiomaPreferido(request: NextRequest): string {
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const temIdioma = locales.some(
-    (idioma) => pathname === `/${idioma}` || pathname.startsWith(`/${idioma}/`),
+  const hasLocalePrefix = locales.some(
+    (locale) => pathname === `/${locale}` || pathname.startsWith(`/${locale}/`),
   );
-  if (temIdioma) return;
+  if (hasLocalePrefix) return;
 
-  request.nextUrl.pathname = `/${idiomaPreferido(request)}${pathname}`;
+  request.nextUrl.pathname = `/${getPreferredLocale(request)}${pathname}`;
   return NextResponse.redirect(request.nextUrl);
 }
 

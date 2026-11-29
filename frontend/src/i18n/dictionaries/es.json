@@ -1,0 +1,33 @@
+{
+	"home": {
+		"counter": "AFIRMACIONES VERIFICADAS",
+		"titleLine1": "NO CREAS EN MI CURRÍCULUM.",
+		"titleLine2": "PRUÉBALO.",
+		"subtitle": "Andressa Vargas Conrado — desarrolladora full stack Java + React.",
+		"start": "Empezar a verificar →",
+		"summary": "Resumen en 30 s",
+		"footer": "● EN CONSTRUCCIÓN · CONSTRUYENDO EN PÚBLICO",
+		"logoAlt": "Monograma AV"
+	},
+	"counterHelp": {
+		"title": "Afirmaciones verificadas",
+		"text1": "Cada línea de mi currículum se convierte en un experimento que funciona de verdad, en el back-end real.",
+		"text2": "Este contador muestra cuántas ya probaste.",
+		"onSite": "Nadie confía en un edificio solo porque el plano es bonito: hay ensayos, informes técnicos y pruebas de carga. Aquí es igual."
+	},
+	"languages": {
+		"label": "Idioma"
+	},
+	"help": {
+		"onSite": "EN LA OBRA",
+		"label": "AYUDA",
+		"open": "Ayuda",
+		"close": "Cerrar ayuda",
+		"docs": "VER DOCUMENTACIÓN COMPLETA →",
+		"comingSoon": "DOCUMENTACIÓN COMPLETA PRÓXIMAMENTE"
+	},
+	"meta": {
+		"title": "Andressa Vargas Conrado — PROVA.",
+		"description": "No creas en mi currículum. Pruébalo."
+	}
+}

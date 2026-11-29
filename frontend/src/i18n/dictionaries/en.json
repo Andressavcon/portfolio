@@ -1,0 +1,33 @@
+{
+	"home": {
+		"counter": "VERIFIED CLAIMS",
+		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
+		"titleLine2": "TEST IT.",
+		"subtitle": "Andressa Vargas Conrado — full stack developer, Java + React.",
+		"start": "Start verifying →",
+		"summary": "30-second summary",
+		"footer": "● UNDER CONSTRUCTION · BUILDING IN PUBLIC",
+		"logoAlt": "AV monogram"
+	},
+	"counterHelp": {
+		"title": "Verified claims",
+		"text1": "Every line of my résumé becomes an experiment that actually runs, on the real back end.",
+		"text2": "This counter shows how many you have already tested.",
+		"onSite": "Nobody trusts a building just because the blueprint looks good: there are tests, inspection reports and load tests. Same here."
+	},
+	"languages": {
+		"label": "Language"
+	},
+	"help": {
+		"onSite": "ON SITE",
+		"label": "HELP",
+		"open": "Help",
+		"close": "Close help",
+		"docs": "SEE FULL DOCUMENTATION →",
+		"comingSoon": "FULL DOCUMENTATION COMING SOON"
+	},
+	"meta": {
+		"title": "Andressa Vargas Conrado — PROVA.",
+		"description": "Don't believe my résumé. Test it."
+	}
+}

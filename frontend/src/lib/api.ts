@@ -6,13 +6,13 @@ export type Claim = {
 	ordem: number;
 };
 
-export async function listarClaims(): Promise<Claim[]> {
+export async function fetchClaims(): Promise<Claim[]> {
 	if (!API_URL) {
-		throw new Error("NEXT_PUBLIC_API_URL não configurada");
+		throw new Error("NEXT_PUBLIC_API_URL is not set");
 	}
-	const resposta = await fetch(`${API_URL}/api/claims`);
-	if (!resposta.ok) {
-		throw new Error(`Erro ${resposta.status} ao buscar as afirmações`);
+	const response = await fetch(`${API_URL}/api/claims`);
+	if (!response.ok) {
+		throw new Error(`Error ${response.status} while fetching claims`);
 	}
-	return resposta.json();
+	return response.json();
 }
