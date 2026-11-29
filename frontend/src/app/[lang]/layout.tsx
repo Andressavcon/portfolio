@@ -5,7 +5,9 @@ import {
 	Geist,
 	Geist_Mono,
 } from "next/font/google";
-import "./globals.css";
+import "../globals.css";
+import { hasLocale, locales } from "@/i18n/config";
+import { obterDicionario } from "@/i18n/dicionarios";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -24,19 +26,31 @@ const geistMono = Geist_Mono({
 	variable: "--font-geist-mono",
 });
 
-export const metadata: Metadata = {
-	title: "Andressa Vargas Conrado — PROVA.",
-	description: "Não acredite no meu currículo. Teste.",
-};
-
-export default function RootLayout({
-	children,
+export async function generateMetadata({
+	params,
 }: {
-	children: React.ReactNode;
-}) {
+	params: Promise<{ lang: string }>;
+}): Promise<Metadata> {
+	const { lang } = await params;
+	if (!hasLocale(lang)) return {};
+
+	const t = await obterDicionario(lang);
+	return { title: t.meta.titulo, description: t.meta.descricao };
+}
+
+export function generateStaticParams() {
+	return locales.map((lang) => ({ lang }));
+}
+
+export default async function RootLayout({
+	children,
+	params,
+}: LayoutProps<"/[lang]">) {
+	const { lang } = await params;
+
 	return (
 		<html
-			lang="pt-BR"
+			lang={lang === "pt" ? "pt-BR" : lang}
 			className={`${unbounded.variable} ${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}
 		>
 			<body suppressHydrationWarning>{children}</body>

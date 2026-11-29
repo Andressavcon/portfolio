@@ -7,6 +7,25 @@ type HelpDrawerProps = {
 	children: ReactNode;
 	obra?: ReactNode;
 	documentacaoHref?: string;
+	rotulos?: RotulosAjuda;
+};
+
+type RotulosAjuda = {
+	obra: string;
+	rotulo: string;
+	abrir: string;
+	fechar: string;
+	documentacao: string;
+	emBreve: string;
+};
+
+const ROTULOS_PADRAO: RotulosAjuda = {
+	obra: "NA OBRA",
+	rotulo: "AJUDA",
+	abrir: "Ajuda",
+	fechar: "Fechar ajuda",
+	documentacao: "VER DOCUMENTAÇÃO COMPLETA →",
+	emBreve: "DOCUMENTAÇÃO COMPLETA EM BREVE",
 };
 
 export function HelpDrawer({
@@ -14,6 +33,7 @@ export function HelpDrawer({
 	children,
 	obra,
 	documentacaoHref,
+	rotulos = ROTULOS_PADRAO,
 }: HelpDrawerProps) {
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const tituloRef = useRef<HTMLHeadingElement>(null);
@@ -31,7 +51,7 @@ export function HelpDrawer({
 			<button
 				type="button"
 				onClick={abrir}
-				aria-label={`Ajuda: ${titulo}`}
+				aria-label={`${rotulos.abrir}: ${titulo}`}
 				aria-haspopup="dialog"
 				className="inline-flex h-5 w-5 items-center justify-center rounded-full border border-linha font-mono text-[10px] text-nevoa opacity-50 transition duration-200 hover:border-ambar hover:text-ambar hover:opacity-100 focus-visible:opacity-100 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambar"
 			>
@@ -55,7 +75,7 @@ export function HelpDrawer({
 					<header className="flex items-start justify-between gap-4 px-7 pt-7 pb-5">
 						<div className="space-y-2">
 							<p className="font-mono text-[11px] tracking-[0.2em] text-ciano">
-								AJUDA
+								{rotulos.rotulo}
 							</p>
 							<h2
 								id={tituloId}
@@ -69,7 +89,7 @@ export function HelpDrawer({
 						<button
 							type="button"
 							onClick={fechar}
-							aria-label="Fechar ajuda"
+							aria-label={rotulos.fechar}
 							className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-linha text-nevoa transition-colors hover:border-nevoa hover:text-inherit focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ambar"
 						>
 							<svg
@@ -94,7 +114,7 @@ export function HelpDrawer({
 						{obra && (
 							<section className="rounded-xl border border-linha bg-white/2 p-5">
 								<p className="mb-2 font-mono text-[11px] tracking-[0.2em] text-ambar">
-									NA OBRA
+									{rotulos.obra}
 								</p>
 								<div className="text-[15px] leading-relaxed text-nevoa">
 									{obra}
@@ -109,11 +129,11 @@ export function HelpDrawer({
 								href={documentacaoHref}
 								className="font-mono text-xs tracking-widest text-nevoa transition-colors hover:text-ambar"
 							>
-								VER DOCUMENTAÇÃO COMPLETA →
+								{rotulos.documentacao}
 							</a>
 						) : (
 							<p className="font-mono text-xs tracking-widest text-nevoa/60">
-								DOCUMENTAÇÃO COMPLETA EM BREVE
+								{rotulos.emBreve}
 							</p>
 						)}
 					</footer>
