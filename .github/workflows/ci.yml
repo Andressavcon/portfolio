@@ -102,7 +102,7 @@ jobs:
       - name: Conferir se a API subiu
         run: |
           for i in $(seq 1 12); do
-            if curl -fs "http://${{ secrets.VM_HOST }}/actuator/health" | grep -q '"status":"UP"'; then
+            if curl -fs "https://api.andressavcon.com.br/actuator/health" | grep -q '"status":"UP"'; then
               echo "API no ar"
               exit 0
             fi
