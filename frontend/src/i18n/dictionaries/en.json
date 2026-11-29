@@ -37,15 +37,18 @@
 		"profiles": {
 			"quick": {
 				"title": "I have 30 seconds",
-				"description": "Straight to the point: the essentials, with proof one click away."
+				"description": "Straight to the point: the essentials, with proof one click away.",
+				"texture": "SUMMARY · PROOF · CONTACT"
 			},
 			"dev": {
 				"title": "I'm a dev",
-				"description": "Code, endpoints, tests and architecture decisions."
+				"description": "Code, endpoints, tests and architecture decisions.",
+				"texture": "ENDPOINTS · TESTS · CODE · LOGS"
 			},
 			"curious": {
 				"title": "I'm curious",
-				"description": "Simple explanations, with everyday examples."
+				"description": "Simple explanations, with everyday examples.",
+				"texture": "EVERYDAY · NO JARGON · EXAMPLES"
 			}
 		},
 		"intro": "Pick a profile above, and I'll tailor the explanations for you.",

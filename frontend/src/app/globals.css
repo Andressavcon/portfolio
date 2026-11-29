@@ -1,30 +1,41 @@
 @import "tailwindcss";
 
 @theme {
-  --color-brand-charcoal: #0E0E10;
-  --color-brand-graphite: #17171A;
-  --color-brand-line: #2A2A2F;
-  --color-brand-ivory: #F4EFE6;
-  --color-brand-mist: #A1A1AA;
-  --color-brand-amber: #F2A93B;
-  --color-brand-amber-light: #FFD08A;
-  --color-brand-cyan: #5EE6D0;
-  --color-brand-alert: #FF5C5C;
-  --color-brand-lime: #C6F432;
+	--color-brand-charcoal: #0e0e10;
+	--color-brand-graphite: #17171a;
+	--color-brand-line: #2a2a2f;
+	--color-brand-ivory: #f4efe6;
+	--color-brand-mist: #a1a1aa;
+	--color-brand-amber: #f2a93b;
+	--color-brand-amber-light: #ffd08a;
+	--color-brand-cyan: #5ee6d0;
+	--color-brand-alert: #ff5c5c;
+	--color-brand-lime: #c6f432;
+  
+	--animate-marquee: marquee 40s linear infinite;
+
+	@keyframes marquee {
+		from {
+			transform: translateX(0);
+		}
+		to {
+			transform: translateX(-50%);
+		}
+	}
 }
 
 @theme inline {
-  --font-display: var(--font-unbounded);
-  --font-serif: var(--font-instrument-serif);
-  --font-sans: var(--font-geist);
-  --font-mono: var(--font-geist-mono);
+	--font-display: var(--font-unbounded);
+	--font-serif: var(--font-instrument-serif);
+	--font-sans: var(--font-geist);
+	--font-mono: var(--font-geist-mono);
 }
 
 @layer base {
-  body {
-    @apply bg-brand-charcoal text-brand-ivory font-sans antialiased;
-  }
-  ::selection {
-    @apply bg-brand-amber text-brand-charcoal;
-  }
+	body {
+		@apply bg-brand-charcoal text-brand-ivory font-sans antialiased;
+	}
+	::selection {
+		@apply bg-brand-amber text-brand-charcoal;
+	}
 }

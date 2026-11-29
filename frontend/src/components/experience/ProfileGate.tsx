@@ -5,15 +5,25 @@ import {
 	useRef,
 	useState,
 	type CSSProperties,
+	type MouseEvent,
+	type PointerEvent,
 	type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useHydrated } from "@/lib/useHydrated";
+import { useScrambleText } from "@/lib/useScrambleText";
 
 import { useExperience, type Profile } from "./ExperienceProvider";
 
-type ProfileOption = { id: Profile; color: string; icon: ReactNode };
+type ProfileOption = {
+	id: Profile;
+	color: string;
+	icon: ReactNode;
+	outline?: boolean;
+};
+
+type Burst = { option: ProfileOption; x: number; y: number };
 
 const OPTIONS: ProfileOption[] = [
 	{
@@ -28,12 +38,20 @@ const OPTIONS: ProfileOption[] = [
 	},
 	{
 		id: "curious",
-		color: "--color-brand-cyan",
+		color: "--color-brand-ivory",
 		icon: (
 			<path d="M12 22V12m0 0C12 7 8.5 5 4 5c0 4.5 3 7 8 7Zm0 0c0-4 3-6.5 8-6.5 0 4-3 6.5-8 6.5Z" />
 		),
+		outline: true,
 	},
 ];
+
+const AUTOPLAY_INTERVAL = 1800;
+const STAGE_EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
+
+function prefersReducedMotion() {
+	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+}
 
 export function ProfileGate() {
 	const hydrated = useHydrated();
@@ -48,8 +66,17 @@ function Gate() {
 	const { chooseProfile, dismissIntro } = useExperience();
 	const dialogRef = useRef<HTMLDialogElement>(null);
 	const titleRef = useRef<HTMLHeadingElement>(null);
+	const burstRef = useRef<HTMLDivElement>(null);
 	const [highlighted, setHighlighted] = useState<Profile | null>(null);
+	const [autoplay, setAutoplay] = useState(true);
+	const [burst, setBurst] = useState<Burst | null>(null);
 	const [leaving, setLeaving] = useState(false);
+
+	const question = t("experience.question");
+	const scrambled = useScrambleText(question.toUpperCase(), 300);
+	const realWords = question.toUpperCase().split(" ");
+	const scrambledWords = scrambled.split(" ");
+	const lit = OPTIONS.find((option) => option.id === highlighted);
 
 	useEffect(() => {
 		const dialog = dialogRef.current;
@@ -57,17 +84,65 @@ function Gate() {
 		titleRef.current?.focus();
 	}, []);
 
-	function leave() {
-		if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+	useEffect(() => {
+		if (!autoplay || burst || prefersReducedMotion()) return;
+		const interval = window.setInterval(() => {
+			setHighlighted((current) => {
+				const index = OPTIONS.findIndex((option) => option.id === current);
+				return OPTIONS[(index + 1) % OPTIONS.length].id;
+			});
+		}, AUTOPLAY_INTERVAL);
+		return () => window.clearInterval(interval);
+	}, [autoplay, burst]);
+
+	useEffect(() => {
+		const element = burstRef.current;
+		if (!burst || !element) return;
+		const shape = (radius: string) =>
+			`circle(${radius} at ${burst.x}px ${burst.y}px)`;
+		const animation = element.animate(
+			[{ clipPath: shape("0px") }, { clipPath: shape("150%") }],
+			{ duration: 700, easing: STAGE_EASING, fill: "forwards" },
+		);
+		animation.finished.then(() => setLeaving(true)).catch(() => {});
+		return () => animation.cancel();
+	}, [burst]);
+
+	function takeControl(id: Profile) {
+		setAutoplay(false);
+		setHighlighted(id);
+	}
+
+	function skip() {
+		if (prefersReducedMotion()) {
 			dismissIntro();
 			return;
 		}
 		setLeaving(true);
 	}
 
-	function choose(id: Profile) {
-		chooseProfile(id);
-		leave();
+	function choose(option: ProfileOption, event: MouseEvent<HTMLButtonElement>) {
+		if (burst) return;
+		chooseProfile(option.id);
+		setHighlighted(option.id);
+		if (prefersReducedMotion()) {
+			dismissIntro();
+			return;
+		}
+		const rect = event.currentTarget.getBoundingClientRect();
+		const fromKeyboard = event.detail === 0;
+		setBurst({
+			option,
+			x: fromKeyboard ? rect.left + rect.width / 2 : event.clientX,
+			y: fromKeyboard ? rect.top + rect.height / 2 : event.clientY,
+		});
+	}
+
+	function followPointer(event: PointerEvent<HTMLDialogElement>) {
+		const dialog = dialogRef.current;
+		if (!dialog || event.pointerType !== "mouse") return;
+		dialog.style.setProperty("--spot-x", `${event.clientX}px`);
+		dialog.style.setProperty("--spot-y", `${event.clientY}px`);
 	}
 
 	return (
@@ -76,8 +151,9 @@ function Gate() {
 			aria-labelledby="profile-gate-title"
 			onCancel={(event) => {
 				event.preventDefault();
-				leave();
+				skip();
 			}}
+			onPointerMove={followPointer}
 			onTransitionEnd={(event) => {
 				if (leaving && event.target === event.currentTarget) dismissIntro();
 			}}
@@ -92,111 +168,174 @@ function Gate() {
 					className="pointer-events-none fixed inset-0 transition-opacity duration-700 motion-reduce:transition-none"
 					style={{
 						opacity: highlighted === id ? 1 : 0,
-						background: `radial-gradient(circle at 75% 55%, color-mix(in oklab, var(${color}) 22%, transparent), transparent 65%)`,
+						background: `radial-gradient(circle at var(--spot-x, 75%) var(--spot-y, 60%), color-mix(in oklab, var(${color}) 18%, transparent), transparent 60%)`,
 					}}
 				/>
 			))}
 
-			<div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col gap-10 px-6 py-8 md:px-14 md:py-12">
-				<header className="flex items-start justify-between gap-6">
-					<div className="space-y-3">
-						<h2
-							id="profile-gate-title"
-							ref={titleRef}
-							tabIndex={-1}
-							className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber outline-none"
-						>
-							{t("experience.question")}
-						</h2>
-						<p className="max-w-md text-brand-mist">
-							{t("experience.subtitle")}
-						</p>
-					</div>
+			<div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col px-6 py-8 md:px-14 md:py-12">
+				<div className="flex justify-end">
 					<button
 						type="button"
-						onClick={leave}
-						className="shrink-0 font-mono text-xs uppercase tracking-[0.3em] text-brand-mist transition-colors hover:text-brand-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber"
+						onClick={skip}
+						className="font-mono text-xs uppercase tracking-[0.3em] text-brand-mist transition-colors hover:text-brand-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber"
 					>
 						{t("experience.skip")} →
 					</button>
-				</header>
+				</div>
 
-				<div className="flex flex-1 flex-col lg:my-auto lg:flex-none">
-					<ul
-						className="flex flex-1 flex-col gap-3 sm:gap-4 lg:block lg:flex-none lg:space-y-1"
-						onMouseLeave={() => setHighlighted(null)}
+				<h2
+					id="profile-gate-title"
+					ref={titleRef}
+					tabIndex={-1}
+					className="mt-8 font-display text-[clamp(3rem,15vw,5rem)] font-medium uppercase leading-[0.95] tracking-tight outline-none lg:mt-4 lg:text-[clamp(3rem,min(6vw,11vh),7rem)]"
+				>
+					<span className="sr-only">{question}</span>
+					<span aria-hidden>
+						{realWords.map((word, index) => (
+							<span key={index}>
+								<span
+									className={`relative inline-block ${
+										index === realWords.length - 1 ? "text-brand-amber" : ""
+									}`}
+								>
+									<span className="invisible">{word}</span>
+									<span className="absolute inset-0 overflow-hidden whitespace-nowrap">
+										{scrambledWords[index]}
+									</span>
+								</span>
+								{index < realWords.length - 1 ? " " : ""}
+							</span>
+						))}
+					</span>
+				</h2>
+
+				<p className="sr-only">{t("experience.subtitle")}</p>
+				<p aria-hidden className="mt-6 min-h-14 max-w-md text-brand-mist">
+					<span
+						key={highlighted ?? "subtitle"}
+						className="block transition duration-500 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
 					>
-						{OPTIONS.map(({ id, color, icon }, index) => {
-							const dimmed = highlighted !== null && highlighted !== id;
-							return (
-								<li key={id} className="flex flex-1 lg:block">
-									<button
-										type="button"
-										onClick={() => choose(id)}
-										onMouseEnter={() => setHighlighted(id)}
-										onFocus={() => setHighlighted(id)}
-										style={{ "--accent": `var(${color})` } as CSSProperties}
-										className={`group relative grid w-full grid-cols-[1fr_auto] grid-rows-[auto_1fr] gap-6 overflow-hidden rounded-3xl border border-brand-line bg-white/2 p-5 text-left transition duration-500 ease-out focus-visible:border-(--accent) focus-visible:outline-none active:scale-[0.98] motion-reduce:transition-none sm:p-8 lg:flex lg:items-baseline lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:p-0 lg:active:scale-100 ${
-											dimmed ? "opacity-20" : "opacity-100"
+						{lit
+							? t(`experience.profiles.${lit.id}.description`)
+							: t("experience.subtitle")}
+					</span>
+				</p>
+
+				<ul className="mt-auto pt-10" onMouseLeave={() => setHighlighted(null)}>
+					{OPTIONS.map((option, index) => {
+						const isLit = highlighted === option.id;
+						const dimmed = !autoplay && highlighted !== null && !isLit;
+						const texture = Array.from(
+							{ length: 8 },
+							() => `${t(`experience.profiles.${option.id}.texture`)} · `,
+						).join("");
+
+						return (
+							<li
+								key={option.id}
+								style={{ "--accent": `var(${option.color})` } as CSSProperties}
+								className="relative overflow-hidden border-t border-brand-line last:border-b"
+							>
+								<span
+									aria-hidden
+									className={`pointer-events-none absolute inset-x-0 bottom-1.5 flex overflow-hidden transition-opacity duration-700 [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] motion-reduce:transition-none ${
+										isLit ? "text-(--accent) opacity-35" : "opacity-0"
+									}`}
+								>
+									<span
+										className={`flex shrink-0 animate-marquee whitespace-nowrap font-mono text-[11px] tracking-[0.25em] motion-reduce:animate-none ${
+											index % 2 === 1 ? "[animation-direction:reverse]" : ""
 										}`}
 									>
-										<span
-											aria-hidden
-											className="pointer-events-none absolute inset-0 lg:hidden"
-											style={{
-												background:
-													"radial-gradient(circle at 100% 0%, color-mix(in oklab, var(--accent) 24%, transparent), transparent 65%)",
-											}}
-										/>
+										<span>{texture}</span>
+										<span>{texture}</span>
+									</span>
+								</span>
 
-										<span className="relative col-start-1 row-start-1 flex items-center gap-2 font-mono text-xs text-brand-mist lg:w-14 lg:shrink-0">
-											0{index + 1}
-											<svg
-												aria-hidden
-												viewBox="0 0 24 24"
-												className="h-4 w-4 text-(--accent) transition-colors duration-500 lg:text-current lg:group-hover:text-(--accent) lg:group-focus-visible:text-(--accent)"
-												fill="none"
-												stroke="currentColor"
-												strokeWidth="1.75"
-												strokeLinecap="round"
-												strokeLinejoin="round"
-											>
-												{icon}
-											</svg>
-										</span>
-
-										<span
+								<button
+									type="button"
+									onClick={(event) => choose(option, event)}
+									onMouseEnter={() => takeControl(option.id)}
+									onFocus={() => takeControl(option.id)}
+									className={`group relative flex w-full items-baseline gap-4 pt-4 pb-7 text-left transition-opacity duration-500 focus-visible:outline-none motion-reduce:transition-none lg:gap-6 lg:pt-3 lg:pb-6 ${
+										dimmed ? "opacity-30" : "opacity-100"
+									}`}
+								>
+									<span
+										className={`flex w-10 shrink-0 items-center gap-2 font-mono text-xs transition-colors duration-500 lg:w-14 ${
+											isLit ? "text-(--accent)" : "text-brand-mist"
+										}`}
+									>
+										0{index + 1}
+										<svg
 											aria-hidden
-											className="relative col-start-2 row-start-1 font-display text-2xl leading-none text-(--accent) transition duration-500 motion-reduce:transition-none lg:order-last lg:-translate-x-4 lg:self-center lg:text-4xl lg:opacity-0 lg:group-hover:translate-x-0 lg:group-hover:opacity-100 lg:group-focus-visible:translate-x-0 lg:group-focus-visible:opacity-100"
+											viewBox="0 0 24 24"
+											className="h-4 w-4"
+											fill="none"
+											stroke="currentColor"
+											strokeWidth="1.75"
+											strokeLinecap="round"
+											strokeLinejoin="round"
 										>
-											→
-										</span>
+											{option.icon}
+										</svg>
+									</span>
 
-										<span className="relative col-span-2 row-start-2 min-w-0 self-end lg:flex-1">
-											<span className="block font-display text-[clamp(1.75rem,8.5vw,4.5rem)] font-medium uppercase leading-[1.05] tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-hover:text-(--accent) group-focus-visible:text-(--accent) group-active:text-(--accent) lg:text-[clamp(2rem,min(5vw,10vh),5.5rem)] lg:group-focus-visible:underline xl:whitespace-nowrap">
-												{t(`experience.profiles.${id}.title`)}
-											</span>
-											<span className="mt-2 block text-sm leading-relaxed text-brand-mist sm:text-base lg:sr-only">
-												{t(`experience.profiles.${id}.description`)}
-											</span>
+									<span className="min-w-0 flex-1">
+										<span
+											className={`block font-display text-[clamp(1.75rem,8vw,4.5rem)] font-medium uppercase leading-[1.05] tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-focus-visible:underline lg:text-[clamp(2rem,min(5vw,9vh),5.5rem)] xl:whitespace-nowrap ${
+												isLit
+													? option.outline
+														? "text-transparent [-webkit-text-stroke:2px_var(--color-brand-ivory)]"
+														: "text-(--accent)"
+													: ""
+											}`}
+										>
+											{t(`experience.profiles.${option.id}.title`)}
 										</span>
-									</button>
-								</li>
-							);
-						})}
-					</ul>
+										<span className="sr-only">
+											{t(`experience.profiles.${option.id}.description`)}
+										</span>
+									</span>
 
-					<div aria-hidden className="mt-10 hidden min-h-12 pl-20 lg:block">
-						{highlighted && (
-							<p
-								key={highlighted}
-								className="max-w-md text-brand-mist transition duration-500 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
-							>
-								{t(`experience.profiles.${highlighted}.description`)}
-							</p>
-						)}
-					</div>
-				</div>
+									<span
+										aria-hidden
+										className={`self-center font-display text-2xl text-(--accent) transition duration-500 motion-reduce:transition-none lg:text-4xl ${
+											isLit
+												? "translate-x-0 opacity-100"
+												: "-translate-x-3 opacity-0"
+										}`}
+									>
+										→
+									</span>
+								</button>
+							</li>
+						);
+					})}
+				</ul>
+			</div>
+
+			<div
+				ref={burstRef}
+				aria-hidden
+				className="pointer-events-none fixed inset-0 z-10 flex items-center justify-center p-8 text-center text-brand-charcoal"
+				style={{
+					clipPath: "circle(0px at 50% 50%)",
+					backgroundColor: burst ? `var(${burst.option.color})` : "transparent",
+				}}
+			>
+				{burst && (
+					<span
+						className={
+							burst.option.outline
+								? "font-serif text-[clamp(2.5rem,10vw,7rem)] italic leading-none"
+								: "font-display text-[clamp(2rem,8vw,6rem)] font-medium uppercase leading-none tracking-tight"
+						}
+					>
+						{t(`experience.profiles.${burst.option.id}.title`)} →
+					</span>
+				)}
 			</div>
 		</dialog>
 	);

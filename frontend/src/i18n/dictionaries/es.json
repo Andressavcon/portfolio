@@ -37,15 +37,18 @@
 		"profiles": {
 			"quick": {
 				"title": "Tengo 30 segundos",
-				"description": "Directo al grano: lo esencial y las pruebas a un clic."
+				"description": "Directo al grano: lo esencial y las pruebas a un clic.",
+				"texture": "RESUMEN · PRUEBAS · CONTACTO"
 			},
 			"dev": {
 				"title": "Soy dev",
-				"description": "Código, endpoints, pruebas y decisiones de arquitectura."
+				"description": "Código, endpoints, pruebas y decisiones de arquitectura.",
+				"texture": "ENDPOINTS · PRUEBAS · CÓDIGO · LOGS"
 			},
 			"curious": {
 				"title": "Soy curioso(a)",
-				"description": "Explicaciones simples, con ejemplos del día a día."
+				"description": "Explicaciones simples, con ejemplos del día a día.",
+				"texture": "DÍA A DÍA · SIN JERGA · EJEMPLOS"
 			}
 		},
 		"intro": "Elige un perfil arriba y ajusto las explicaciones para ti.",
