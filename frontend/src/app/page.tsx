@@ -1,5 +1,7 @@
 import Image from "next/image";
 
+import { ContadorAfirmacoes } from "@/components/ContadorAfirmacoes";
+
 export default function Home() {
 	return (
 		<main className="flex min-h-screen flex-col">
@@ -13,7 +15,7 @@ export default function Home() {
 				/>
 
 				<p className="font-mono text-xs tracking-widest text-nevoa">
-					AFIRMAÇÕES VERIFICADAS 0 / 12
+					AFIRMAÇÕES VERIFICADAS <ContadorAfirmacoes />
 				</p>
 
 				<h1 className="font-display text-4xl leading-[1.05] font-medium tracking-tight md:text-6xl">
