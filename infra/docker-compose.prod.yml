@@ -4,6 +4,25 @@ services:
     container_name: prova-api
     restart: unless-stopped
     env_file: .env
-    ports:
-      - "80:8080"
+    expose:
+      - "8080"
     mem_limit: 600m
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: prova-caddy
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    depends_on:
+      - api
+    mem_limit: 128m
+
+volumes:
+  caddy_data:
+  caddy_config:

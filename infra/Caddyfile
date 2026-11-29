@@ -1,0 +1,4 @@
+api.andressavcon.com.br {
+	encode gzip
+	reverse_proxy api:8080
+}
