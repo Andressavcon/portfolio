@@ -1,5 +1,6 @@
 {
 	"home": {
+		"scroll": "Desliza a los ensayos",
 		"counter": "AFIRMACIONES VERIFICADAS",
 		"titleLine1": "NO CREAS EN MI CURRÍCULUM.",
 		"titleLine2": "PRUÉBALO.",
@@ -64,5 +65,67 @@
 		"intro_quick": "Perfecto. Voy directo a lo esencial: la afirmación, la prueba y dónde probarla.",
 		"intro_dev": "Bienvenido(a). En cada afirmación verás el endpoint, el código en GitHub y la prueba que la cubre.",
 		"intro_curious": "¡Qué bueno tenerte aquí! Voy a explicar todo con ejemplos del día a día, sin palabras difíciles."
+	},
+	"claimsSection": {
+		"eyebrow": "Informe de ensayos",
+		"title": "{{count}} afirmaciones.",
+		"titleAccent": "Pruébalas.",
+		"intro": "Cada línea de mi currículum se convirtió en un ensayo. Las disponibles ya corren en el sistema real; las demás llegan pronto.",
+		"status": { "available": "Disponible", "soon": "Pronto" },
+		"run": "Ensayar",
+		"code": "Código",
+		"endpoint": "Endpoint",
+		"test": "Prueba",
+		"soonNote": "Ensayo en construcción. Llega pronto."
+	},
+	"claims": {
+		"api-rest": {
+			"title": "APIs REST",
+			"method": "Abre Swagger y haz una llamada real a la API en producción."
+		},
+		"fila-estados": {
+			"title": "Cola + máquina de estados",
+			"method": "Lanza un job, sigue cada estado y hazlo fallar a propósito."
+		},
+		"versoes-envers": {
+			"title": "Versiones y reversión",
+			"method": "Edita un texto, compara las versiones y vuelve en el tiempo."
+		},
+		"seguranca-rbac": {
+			"title": "Seguridad y perfiles",
+			"method": "Cambia de perfil y mira cómo la API responde 403 cuando no puede."
+		},
+		"ia-glossario": {
+			"title": "IA con glosario",
+			"method": "Traduce una frase técnica sin y con glosario, lado a lado."
+		},
+		"similaridade": {
+			"title": "Similitud semántica",
+			"method": "Compara dos textos y ve el porcentaje de similitud."
+		},
+		"regras": {
+			"title": "Clasificación por reglas",
+			"method": "Envía un ítem y mira qué regla lo clasificó, y por qué."
+		},
+		"agendamento": {
+			"title": "Tareas programadas",
+			"method": "Mira la próxima ejecución y el historial de las últimas."
+		},
+		"front-end": {
+			"title": "Front-end cuidado",
+			"method": "Estás en él: cambia el idioma, el perfil y la versión obra, y mira el código."
+		},
+		"observabilidade": {
+			"title": "Observabilidad",
+			"method": "Mira el log que tu clic acaba de generar."
+		},
+		"testes": {
+			"title": "Pruebas automatizadas",
+			"method": "Abre el pipeline y mira las pruebas corriendo en cada commit."
+		},
+		"docker-ci-cd": {
+			"title": "Docker y CI/CD",
+			"method": "Revisa la salud de la API y el pipeline que hizo el deploy."
+		}
 	}
 }

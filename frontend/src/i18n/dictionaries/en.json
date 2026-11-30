@@ -1,5 +1,6 @@
 {
 	"home": {
+		"scroll": "Scroll to the tests",
 		"counter": "VERIFIED CLAIMS",
 		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
 		"titleLine2": "TEST IT.",
@@ -64,5 +65,67 @@
 		"intro_quick": "Got it. Straight to the essentials: the claim, the proof and where to test it.",
 		"intro_dev": "Welcome. For each claim you'll see the endpoint, the code on GitHub and the test that covers it.",
 		"intro_curious": "So glad you're here! I'll explain everything with everyday examples, no jargon."
+	},
+	"claimsSection": {
+		"eyebrow": "Test report",
+		"title": "{{count}} claims.",
+		"titleAccent": "Test them.",
+		"intro": "Every line of my résumé became a test. The available ones run on the real system; the others are coming soon.",
+		"status": { "available": "Available", "soon": "Coming soon" },
+		"run": "Run test",
+		"code": "Code",
+		"endpoint": "Endpoint",
+		"test": "Test",
+		"soonNote": "Test under construction. Coming soon."
+	},
+	"claims": {
+		"api-rest": {
+			"title": "REST APIs",
+			"method": "Open Swagger and make a real call to the live API."
+		},
+		"fila-estados": {
+			"title": "Queue + state machine",
+			"method": "Fire a job, follow each state and make it fail on purpose."
+		},
+		"versoes-envers": {
+			"title": "Versions and rollback",
+			"method": "Edit a text, compare versions and go back in time."
+		},
+		"seguranca-rbac": {
+			"title": "Security and roles",
+			"method": "Switch roles and watch the API answer 403 when it should."
+		},
+		"ia-glossario": {
+			"title": "AI with glossary",
+			"method": "Translate a technical sentence without and with a glossary, side by side."
+		},
+		"similaridade": {
+			"title": "Semantic similarity",
+			"method": "Compare two texts and see how similar they are."
+		},
+		"regras": {
+			"title": "Rule-based classification",
+			"method": "Send an item and see which rule classified it, and why."
+		},
+		"agendamento": {
+			"title": "Scheduled tasks",
+			"method": "See the next run and the history of the latest ones."
+		},
+		"front-end": {
+			"title": "Polished front-end",
+			"method": "You're in it: switch language, profile and construction mode, then see the code."
+		},
+		"observabilidade": {
+			"title": "Observability",
+			"method": "See the log your click just generated."
+		},
+		"testes": {
+			"title": "Automated tests",
+			"method": "Open the pipeline and watch the tests run on every commit."
+		},
+		"docker-ci-cd": {
+			"title": "Docker and CI/CD",
+			"method": "Check the API health and the pipeline that deployed it."
+		}
 	}
 }

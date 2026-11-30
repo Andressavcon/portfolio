@@ -11,7 +11,7 @@
 	--color-brand-cyan: #5ee6d0;
 	--color-brand-alert: #ff5c5c;
 	--color-brand-lime: #c6f432;
-  
+
 	--animate-marquee: marquee 40s linear infinite;
 
 	@keyframes marquee {
@@ -46,4 +46,14 @@ html[data-intro="pending"] body::before {
 	inset: 0;
 	z-index: 50;
 	background: var(--color-brand-charcoal);
+}
+
+html {
+	scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html {
+		scroll-behavior: auto;
+	}
 }
