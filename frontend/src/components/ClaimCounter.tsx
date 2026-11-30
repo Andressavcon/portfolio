@@ -20,7 +20,7 @@ export function ClaimCounter({ total }: ClaimCounterProps) {
 			>
 				{count}
 			</span>
-			/ {total}
+			{` / ${total}`}
 		</span>
 	);
 }
