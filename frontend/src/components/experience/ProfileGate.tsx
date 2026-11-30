@@ -89,6 +89,18 @@ function Gate() {
 	}, []);
 
 	useEffect(() => {
+		const root = document.documentElement;
+		const previousOverflow = root.style.overflow;
+		const previousOverscroll = root.style.overscrollBehavior;
+		root.style.overflow = "hidden";
+		root.style.overscrollBehavior = "none";
+		return () => {
+			root.style.overflow = previousOverflow;
+			root.style.overscrollBehavior = previousOverscroll;
+		};
+	}, []);
+
+	useEffect(() => {
 		if (leaving) revealSite();
 	}, [leaving]);
 
@@ -170,7 +182,7 @@ function Gate() {
 			onTransitionEnd={(event) => {
 				if (leaving && event.target === event.currentTarget) dismissIntro();
 			}}
-			className={`fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-charcoal p-0 text-brand-ivory transition duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] backdrop:bg-transparent starting:opacity-0 motion-reduce:transition-none ${
+			className={`fixed inset-0 m-0 h-dvh max-h-none w-full max-w-none overflow-hidden overscroll-none bg-brand-charcoal p-0 text-brand-ivory transition duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] backdrop:bg-transparent starting:opacity-0 motion-reduce:transition-none ${
 				leaving ? "-translate-y-full" : ""
 			}`}
 		>
