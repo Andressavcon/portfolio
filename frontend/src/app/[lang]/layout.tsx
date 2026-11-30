@@ -45,6 +45,8 @@ export function generateStaticParams() {
 	return locales.map((lang) => ({ lang }));
 }
 
+const INTRO_SCRIPT = `try{if(localStorage.getItem("prova.introSeen")!=="true")document.documentElement.dataset.intro="pending"}catch(e){}`;
+
 export default async function RootLayout({
 	children,
 	params,
@@ -57,7 +59,12 @@ export default async function RootLayout({
 		<html
 			lang={lang === "pt" ? "pt-BR" : lang}
 			className={`${unbounded.variable} ${instrumentSerif.variable} ${geist.variable} ${geistMono.variable}`}
+			suppressHydrationWarning
 		>
+			<head>
+				<script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+			</head>
+
 			<body suppressHydrationWarning>
 				<ExperienceProvider lang={lang} dictionary={dictionary}>
 					<ProfileGate />

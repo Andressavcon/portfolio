@@ -53,6 +53,10 @@ function prefersReducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 }
 
+function revealSite() {
+	delete document.documentElement.dataset.intro;
+}
+
 export function ProfileGate() {
 	const hydrated = useHydrated();
 	const { introSeen } = useExperience();
@@ -85,6 +89,10 @@ function Gate() {
 	}, []);
 
 	useEffect(() => {
+		if (leaving) revealSite();
+	}, [leaving]);
+
+	useEffect(() => {
 		if (!autoplay || burst || prefersReducedMotion()) return;
 		const interval = window.setInterval(() => {
 			setHighlighted((current) => {
@@ -113,9 +121,14 @@ function Gate() {
 		setHighlighted(id);
 	}
 
+	function closeNow() {
+		revealSite();
+		dismissIntro();
+	}
+
 	function skip() {
 		if (prefersReducedMotion()) {
-			dismissIntro();
+			closeNow();
 			return;
 		}
 		setLeaving(true);
@@ -126,7 +139,7 @@ function Gate() {
 		chooseProfile(option.id);
 		setHighlighted(option.id);
 		if (prefersReducedMotion()) {
-			dismissIntro();
+			closeNow();
 			return;
 		}
 		const rect = event.currentTarget.getBoundingClientRect();
@@ -157,7 +170,7 @@ function Gate() {
 			onTransitionEnd={(event) => {
 				if (leaving && event.target === event.currentTarget) dismissIntro();
 			}}
-			className={`fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overscroll-contain bg-brand-charcoal p-0 text-brand-ivory transition duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] backdrop:bg-transparent starting:opacity-0 motion-reduce:transition-none ${
+			className={`fixed inset-0 m-0 h-dvh max-h-none w-screen max-w-none overflow-y-auto overflow-x-hidden overscroll-contain bg-brand-charcoal p-0 text-brand-ivory transition duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] backdrop:bg-transparent starting:opacity-0 motion-reduce:transition-none ${
 				leaving ? "-translate-y-full" : ""
 			}`}
 		>
@@ -173,7 +186,7 @@ function Gate() {
 				/>
 			))}
 
-			<div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col px-6 py-8 md:px-14 md:py-12">
+			<div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col px-6 py-6 md:px-14 md:py-12">
 				<div className="flex justify-end">
 					<button
 						type="button"
@@ -188,7 +201,7 @@ function Gate() {
 					id="profile-gate-title"
 					ref={titleRef}
 					tabIndex={-1}
-					className="mt-8 font-display text-[clamp(3rem,15vw,5rem)] font-medium uppercase leading-[0.95] tracking-tight outline-none lg:mt-4 lg:text-[clamp(3rem,min(6vw,11vh),7rem)]"
+					className="mt-6 font-display text-[clamp(2.5rem,min(15vw,8vh),5rem)] font-medium uppercase leading-[0.95] tracking-tight outline-none lg:mt-4 lg:text-[clamp(3rem,min(6vw,11vh),7rem)]"
 				>
 					<span className="sr-only">{question}</span>
 					<span aria-hidden>
@@ -211,7 +224,10 @@ function Gate() {
 				</h2>
 
 				<p className="sr-only">{t("experience.subtitle")}</p>
-				<p aria-hidden className="mt-6 min-h-14 max-w-md text-brand-mist">
+				<p
+					aria-hidden
+					className="mt-4 min-h-12 max-w-md text-brand-mist lg:mt-6"
+				>
 					<span
 						key={highlighted ?? "subtitle"}
 						className="block transition duration-500 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
@@ -222,7 +238,10 @@ function Gate() {
 					</span>
 				</p>
 
-				<ul className="mt-auto pt-10" onMouseLeave={() => setHighlighted(null)}>
+				<ul
+					className="mt-auto pt-6 lg:pt-10"
+					onMouseLeave={() => setHighlighted(null)}
+				>
 					{OPTIONS.map((option, index) => {
 						const isLit = highlighted === option.id;
 						const dimmed = !autoplay && highlighted !== null && !isLit;
@@ -258,7 +277,7 @@ function Gate() {
 									onClick={(event) => choose(option, event)}
 									onMouseEnter={() => takeControl(option.id)}
 									onFocus={() => takeControl(option.id)}
-									className={`group relative flex w-full items-baseline gap-4 pt-4 pb-7 text-left transition-opacity duration-500 focus-visible:outline-none motion-reduce:transition-none lg:gap-6 lg:pt-3 lg:pb-6 ${
+									className={`group relative flex w-full items-baseline gap-4 pt-3 pb-6 text-left transition-opacity duration-500 focus-visible:outline-none motion-reduce:transition-none lg:gap-6 lg:pt-3 lg:pb-6 ${
 										dimmed ? "opacity-30" : "opacity-100"
 									}`}
 								>
@@ -284,7 +303,7 @@ function Gate() {
 
 									<span className="min-w-0 flex-1">
 										<span
-											className={`block font-display text-[clamp(1.75rem,8vw,4.5rem)] font-medium uppercase leading-[1.05] tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-focus-visible:underline lg:text-[clamp(2rem,min(5vw,9vh),5.5rem)] xl:whitespace-nowrap ${
+											className={`block font-display text-[clamp(1.5rem,min(8vw,4.5vh),4.5rem)] font-medium uppercase leading-[1.05] tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-focus-visible:underline lg:whitespace-nowrap lg:text-[clamp(2rem,min(4.6vw,9vh),5.5rem)] ${
 												isLit
 													? option.outline
 														? "text-transparent [-webkit-text-stroke:2px_var(--color-brand-ivory)]"
