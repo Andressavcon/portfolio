@@ -1,11 +1,14 @@
 import Image from "next/image";
 import { notFound } from "next/navigation";
+
 import { ClaimCounter } from "@/components/ClaimCounter";
-import { HelpDrawer } from "@/components/HelpDrawer";
+import { ConstructionToggle } from "@/components/experience/ConstructionToggle";
+import { CounterHelp } from "@/components/experience/CounterHelp";
+import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
+import { ProfileSwitcher } from "@/components/experience/ProfileSwitcher";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
 	const { lang } = await params;
@@ -16,7 +19,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 	return (
 		<main className="flex min-h-screen flex-col">
 			<header className="flex justify-end px-6 pt-6 md:px-14">
-				<LanguageSwitcher current={lang} label={t.languages.label} />
+				<div className="flex items-center gap-5 md:gap-8">
+					<ProfileSwitcher
+						languages={
+							<LanguageSwitcher current={lang} label={t.languages.label} />
+						}
+					/>
+					<ConstructionToggle />
+					<div className="hidden sm:block">
+						<LanguageSwitcher current={lang} label={t.languages.label} />
+					</div>
+				</div>
 			</header>
 
 			<section className="flex max-w-6xl flex-1 flex-col justify-center gap-6 px-6 md:px-14">
@@ -33,14 +46,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 					<p className="font-mono text-xs tracking-widest text-brand-mist">
 						{t.home.counter} <ClaimCounter />
 					</p>
-					<HelpDrawer
-						title={t.counterHelp.title}
-						onSite={t.counterHelp.onSite}
-						labels={t.help}
-					>
-						<p>{t.counterHelp.text1}</p>
-						<p>{t.counterHelp.text2}</p>
-					</HelpDrawer>
+					<CounterHelp />
 				</div>
 
 				<h1 className="font-display text-4xl leading-[1.05] font-medium tracking-tight md:text-6xl">

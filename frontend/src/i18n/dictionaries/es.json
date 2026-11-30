@@ -6,10 +6,11 @@
 		"subtitle": "Andressa Vargas Conrado — desarrolladora full stack Java + React.",
 		"start": "Empezar a verificar →",
 		"summary": "Resumen en 30 s",
-		"footer": "● EN CONSTRUCCIÓN · CONSTRUYENDO EN PÚBLICO",
+		"footer": "● EN CONSTRUCCIÓN · VERSIÓN 0.1",
 		"logoAlt": "Monograma AV"
 	},
 	"counterHelp": {
+		"everyday": "Es como la barra de progreso de un curso en línea: muestra cuántas clases ya completaste y cuántas faltan.",
 		"title": "Afirmaciones verificadas",
 		"text1": "Cada línea de mi currículum se convierte en un experimento que funciona de verdad, en el back-end real.",
 		"text2": "Este contador muestra cuántas ya probaste.",
@@ -19,6 +20,7 @@
 		"label": "Idioma"
 	},
 	"help": {
+		"everyday": "EN EL DÍA A DÍA",
 		"onSite": "EN LA OBRA",
 		"label": "AYUDA",
 		"open": "Ayuda",
@@ -31,21 +33,28 @@
 		"description": "No creas en mi currículum. Pruébalo."
 	},
 	"experience": {
+		"viewAs": "Ver como",
+		"noProfile": "Elegir",
+		"replayIntro": "Ver la apertura otra vez",
+		"constructionMode": "Versión obra",
 		"skip": "Saltar",
 		"question": "¿Quién está ahí?",
 		"subtitle": "Elige cómo prefieres ver el sitio. Puedes cambiarlo cuando quieras.",
 		"profiles": {
 			"quick": {
+				"short": "30s",
 				"title": "Tengo 30 segundos",
 				"description": "Directo al grano: lo esencial y las pruebas a un clic.",
 				"texture": "RESUMEN · PRUEBAS · CONTACTO"
 			},
 			"dev": {
+				"short": "Dev",
 				"title": "Soy dev",
 				"description": "Código, endpoints, pruebas y decisiones de arquitectura.",
 				"texture": "ENDPOINTS · PRUEBAS · CÓDIGO · LOGS"
 			},
 			"curious": {
+				"short": "Curioso(a)",
 				"title": "Soy curioso(a)",
 				"description": "Explicaciones simples, con ejemplos del día a día.",
 				"texture": "DÍA A DÍA · SIN JERGA · EJEMPLOS"

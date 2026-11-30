@@ -6,10 +6,11 @@
 		"subtitle": "Andressa Vargas Conrado — full stack developer, Java + React.",
 		"start": "Start verifying →",
 		"summary": "30-second summary",
-		"footer": "● UNDER CONSTRUCTION · BUILDING IN PUBLIC",
+		"footer": "● UNDER CONSTRUCTION · VERSION 0.1",
 		"logoAlt": "AV monogram"
 	},
 	"counterHelp": {
+		"everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
 		"title": "Verified claims",
 		"text1": "Every line of my résumé becomes an experiment that actually runs, on the real back end.",
 		"text2": "This counter shows how many you have already tested.",
@@ -19,6 +20,7 @@
 		"label": "Language"
 	},
 	"help": {
+		"everyday": "IN EVERYDAY LIFE",
 		"onSite": "ON SITE",
 		"label": "HELP",
 		"open": "Help",
@@ -31,21 +33,28 @@
 		"description": "Don't believe my résumé. Test it."
 	},
 	"experience": {
+		"viewAs": "View as",
+		"noProfile": "Choose",
+		"replayIntro": "Replay the intro",
+		"constructionMode": "Construction mode",
 		"skip": "Skip",
 		"question": "Who's there?",
 		"subtitle": "Choose how you'd like to see the site. You can switch anytime.",
 		"profiles": {
 			"quick": {
+				"short": "30s",
 				"title": "I have 30 seconds",
 				"description": "Straight to the point: the essentials, with proof one click away.",
 				"texture": "SUMMARY · PROOF · CONTACT"
 			},
 			"dev": {
+				"short": "Dev",
 				"title": "I'm a dev",
 				"description": "Code, endpoints, tests and architecture decisions.",
 				"texture": "ENDPOINTS · TESTS · CODE · LOGS"
 			},
 			"curious": {
+				"short": "Curious",
 				"title": "I'm curious",
 				"description": "Simple explanations, with everyday examples.",
 				"texture": "EVERYDAY · NO JARGON · EXAMPLES"

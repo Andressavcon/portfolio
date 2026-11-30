@@ -15,6 +15,7 @@ type Experience = {
 	toggleConstructionMode: () => void;
 	introSeen: boolean;
 	dismissIntro: () => void;
+	  replayIntro: () => void;
 };
 
 const PROFILE_KEY = "prova.profile";
@@ -62,6 +63,7 @@ export function ExperienceProvider({
 			storeValue(CONSTRUCTION_MODE_KEY, String(!constructionMode)),
 		introSeen,
 		dismissIntro: () => storeValue(INTRO_KEY, "true"),
+		replayIntro: () => storeValue(INTRO_KEY, "false"),
 	};
 
 	return (
