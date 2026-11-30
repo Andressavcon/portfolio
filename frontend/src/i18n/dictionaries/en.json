@@ -71,7 +71,11 @@
 		"title": "{{count}} claims.",
 		"titleAccent": "Test them.",
 		"intro": "Every line of my résumé became a test. The available ones run on the real system; the others are coming soon.",
-		"status": { "available": "Available", "soon": "Coming soon" },
+		"status": {
+			"available": "Available",
+			"soon": "Coming soon",
+			"verified": "Verified"
+		},
 		"run": "Run test",
 		"code": "Code",
 		"endpoint": "Endpoint",

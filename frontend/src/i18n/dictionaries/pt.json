@@ -71,7 +71,11 @@
 		"title": "{{count}} afirmações.",
 		"titleAccent": "Teste.",
 		"intro": "Cada linha do meu currículo virou um ensaio. As disponíveis já rodam no sistema real; as outras chegam em breve.",
-		"status": { "available": "Disponível", "soon": "Em breve" },
+		"status": {
+			"available": "Disponível",
+			"soon": "Em breve",
+			"verified": "Verificado"
+		},
 		"run": "Ensaiar",
 		"code": "Código",
 		"endpoint": "Endpoint",

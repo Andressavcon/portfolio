@@ -1,18 +1,26 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { fetchClaims } from "@/lib/api";
+import { useExperience } from "@/components/experience/ExperienceProvider";
 
-const DEFAULT_TOTAL = 12;
+type ClaimCounterProps = {
+	total: number;
+};
 
-export function ClaimCounter() {
-	const [total, setTotal] = useState(DEFAULT_TOTAL);
+export function ClaimCounter({ total }: ClaimCounterProps) {
+	const { verified } = useExperience();
+	const count = Math.min(verified.length, total);
 
-	useEffect(() => {
-		fetchClaims()
-			.then((claims) => setTotal(claims.length))
-			.catch(() => setTotal(DEFAULT_TOTAL));
-	}, []);
-
-	return <>0 / {total}</>;
+	return (
+		<span className="tabular-nums">
+			<span
+				key={count}
+				className={`inline-block transition duration-500 starting:scale-150 starting:text-brand-amber-light motion-reduce:transition-none ${
+					count > 0 ? "text-brand-amber" : ""
+				}`}
+			>
+				{count}
+			</span>
+			/ {total}
+		</span>
+	);
 }

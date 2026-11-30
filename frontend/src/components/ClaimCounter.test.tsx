@@ -1,37 +1,43 @@
-import { cleanup, render, screen } from "@testing-library/react";
-import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render } from "@testing-library/react";
+import { afterEach, beforeEach, describe, expect, it } from "vitest";
+
+import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
+import pt from "@/i18n/dictionaries/pt.json";
+
 import { ClaimCounter } from "./ClaimCounter";
-import { fetchClaims } from "@/lib/api";
 
-vi.mock("@/lib/api", () => ({
-  fetchClaims: vi.fn(),
-}));
+function renderCounter(total = 12) {
+	return render(
+		<ExperienceProvider lang="pt" dictionary={pt}>
+			<ClaimCounter total={total} />
+		</ExperienceProvider>,
+	);
+}
 
-const fetchClaimsMock = vi.mocked(fetchClaims);
+beforeEach(() => {
+	localStorage.clear();
+});
+
+afterEach(cleanup);
 
 describe("ClaimCounter", () => {
-  afterEach(() => {
-    cleanup();
-    vi.resetAllMocks();
-  });
+	it("starts with no verified claims", () => {
+		const { container } = renderCounter();
+		expect(container.textContent).toBe("0 / 12");
+	});
 
-  it("shows the claim total from the API", async () => {
-    fetchClaimsMock.mockResolvedValue([
-      { slug: "api-rest", titulo: "APIs REST", ordem: 1 },
-      { slug: "testing", titulo: "Testing", ordem: 2 },
-    ]);
+	it("counts the claims verified in this browser", () => {
+		localStorage.setItem(
+			"prova.verified",
+			JSON.stringify(["api-rest", "testes"]),
+		);
+		const { container } = renderCounter();
+		expect(container.textContent).toBe("2 / 12");
+	});
 
-    render(<ClaimCounter />);
-
-    expect(await screen.findByText("0 / 2")).toBeTruthy();
-  });
-
-  it("shows the default total when the API fails", async () => {
-    fetchClaimsMock.mockRejectedValue(new Error("API unavailable"));
-
-    render(<ClaimCounter />);
-
-    expect(await screen.findByText("0 / 12")).toBeTruthy();
-    expect(fetchClaimsMock).toHaveBeenCalledOnce();
-  });
+	it("ignores corrupted storage", () => {
+		localStorage.setItem("prova.verified", "{oops");
+		const { container } = renderCounter();
+		expect(container.textContent).toBe("0 / 12");
+	});
 });

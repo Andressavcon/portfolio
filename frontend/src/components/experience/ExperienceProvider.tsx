@@ -1,12 +1,20 @@
 "use client";
 
 import { createInstance } from "i18next";
-import { createContext, useContext, useState, type ReactNode } from "react";
+import {
+	createContext,
+	useContext,
+	useMemo,
+	useState,
+	type ReactNode,
+} from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 
 import { storeValue, useStoredValue } from "@/lib/storage";
 
 export type Profile = "quick" | "dev" | "curious";
+
+type VerifiedMap = Record<string, string>;
 
 type Experience = {
 	profile: Profile | null;
@@ -15,17 +23,45 @@ type Experience = {
 	toggleConstructionMode: () => void;
 	introSeen: boolean;
 	dismissIntro: () => void;
-	  replayIntro: () => void;
+	replayIntro: () => void;
+	verified: string[];
+	verifiedAt: VerifiedMap;
+	markVerified: (slug: string) => void;
 };
 
 const PROFILE_KEY = "prova.profile";
 const CONSTRUCTION_MODE_KEY = "prova.constructionMode";
 const INTRO_KEY = "prova.introSeen";
+const VERIFIED_KEY = "prova.verified";
 
 const ExperienceContext = createContext<Experience | null>(null);
 
 function isProfile(value: string | null): value is Profile {
 	return value === "quick" || value === "dev" || value === "curious";
+}
+
+function parseVerified(raw: string | null): VerifiedMap {
+	if (!raw) return {};
+	try {
+		const value: unknown = JSON.parse(raw);
+		if (Array.isArray(value)) {
+			return Object.fromEntries(
+				value
+					.filter((item): item is string => typeof item === "string")
+					.map((slug) => [slug, ""]),
+			);
+		}
+		if (value && typeof value === "object") {
+			return Object.fromEntries(
+				Object.entries(value).filter(
+					(entry): entry is [string, string] => typeof entry[1] === "string",
+				),
+			);
+		}
+		return {};
+	} catch {
+		return {};
+	}
 }
 
 type ExperienceProviderProps = {
@@ -54,6 +90,9 @@ export function ExperienceProvider({
 	const profile = isProfile(storedProfile) ? storedProfile : null;
 	const constructionMode = useStoredValue(CONSTRUCTION_MODE_KEY) === "true";
 	const introSeen = useStoredValue(INTRO_KEY) === "true";
+	const verifiedRaw = useStoredValue(VERIFIED_KEY);
+	const verifiedAt = useMemo(() => parseVerified(verifiedRaw), [verifiedRaw]);
+	const verified = useMemo(() => Object.keys(verifiedAt), [verifiedAt]);
 
 	const experience: Experience = {
 		profile,
@@ -64,6 +103,15 @@ export function ExperienceProvider({
 		introSeen,
 		dismissIntro: () => storeValue(INTRO_KEY, "true"),
 		replayIntro: () => storeValue(INTRO_KEY, "false"),
+		verified,
+		verifiedAt,
+		markVerified: (slug) => {
+			if (slug in verifiedAt) return;
+			storeValue(
+				VERIFIED_KEY,
+				JSON.stringify({ ...verifiedAt, [slug]: new Date().toISOString() }),
+			);
+		},
 	};
 
 	return (

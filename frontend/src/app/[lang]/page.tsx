@@ -50,7 +50,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
 				<div className="flex items-center gap-2">
 					<p className="font-mono text-xs tracking-widest text-brand-mist">
-						{t.home.counter} <ClaimCounter />
+						{t.home.counter} <ClaimCounter total={claims.length} />
 					</p>
 					<CounterHelp />
 				</div>
