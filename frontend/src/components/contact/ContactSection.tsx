@@ -10,6 +10,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 
+import { ConstructionTape } from "@/components/ConstructionTape";
 import { CONTACT } from "@/lib/contact";
 
 type ChannelId = "email" | "linkedin" | "github";
@@ -28,28 +29,9 @@ const CHANNELS: Channel[] = [
 
 const AUTOPLAY_INTERVAL = 1800;
 const STAGE_EASING = "cubic-bezier(0.76, 0, 0.24, 1)";
-const STRIPES =
-	"repeating-linear-gradient(-45deg, var(--color-brand-charcoal) 0 6px, var(--color-brand-amber) 6px 12px)";
 
 function prefersReducedMotion() {
 	return window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-}
-
-function Tape({ text }: { text: string }) {
-	const content = Array.from({ length: 6 }, () => `${text} ✦ `).join("");
-
-	return (
-		<div aria-hidden className="relative overflow-hidden bg-brand-amber">
-			<div className="h-1.5" style={{ backgroundImage: STRIPES }} />
-			<div className="flex overflow-hidden py-1.5 md:py-2">
-				<div className="flex shrink-0 animate-marquee whitespace-nowrap font-mono text-[11px] font-bold uppercase tracking-[0.25em] text-brand-charcoal [animation-duration:120s] motion-reduce:animate-none md:text-xs">
-					<span>{content}</span>
-					<span>{content}</span>
-				</div>
-			</div>
-			<div className="h-1.5" style={{ backgroundImage: STRIPES }} />
-		</div>
-	);
 }
 
 export function ContactSection() {
@@ -177,40 +159,40 @@ export function ContactSection() {
 				/>
 			))}
 
-			<Tape text={`${t("contact.tapeTop")} ✦ ${t("contact.tapeBottom")}`} />
+			<ConstructionTape size="lg" label={t("contact.tapeLabel")} />
 
-			<div className="relative mx-auto w-full max-w-7xl px-6 pt-20 pb-16 md:px-14 md:pt-28 lg:pb-24">
+			<div className="shell @container relative pt-(--space-block) pb-(--space-block)">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
 					{t("contact.eyebrow")}
 				</p>
 				<h2
 					id="contact-title"
-					className="mt-4 max-w-md font-mono text-sm uppercase leading-relaxed tracking-[0.2em] text-brand-mist"
+					className="mt-3 font-display text-display-t font-medium tracking-tight text-balance uppercase md:mt-4"
 				>
 					{t("contact.titleLine1")}
 					<br />
-					<span className="text-brand-ivory">{t("contact.titleLine2")}</span>
+					<span className="text-brand-amber">{t("contact.titleLine2")}</span>
 				</h2>
 
-				<ul className="mt-12 lg:mt-16">
+				<ul className="mt-(--space-block)">
 					{CHANNELS.map((channel, index) => {
 						const isLit = highlighted === channel.id;
 						const dimmed = !autoplay && !isLit;
 						const word = wordOf(channel.id);
-						const className = `group relative flex w-full items-center gap-4 py-4 text-left transition-opacity duration-500 focus-visible:outline-none motion-reduce:transition-none lg:gap-6 lg:py-5 ${
+						const className = `group relative flex w-full items-center gap-3 py-4 text-left transition-opacity duration-500 focus-visible:outline-none motion-reduce:transition-none md:gap-4 md:py-5 lg:gap-6 ${
 							dimmed ? "opacity-30" : "opacity-100"
 						}`;
 						const inner = (
 							<>
 								<span
-									className={`w-10 shrink-0 font-mono text-xs transition-colors duration-500 lg:w-14 ${
+									className={`w-8 shrink-0 font-mono text-xs transition-colors duration-500 md:w-10 lg:w-14 ${
 										isLit ? "text-(--accent)" : "text-brand-mist"
 									}`}
 								>
 									{String(index + 1).padStart(2, "0")}
 								</span>
 								<span
-									className={`min-w-0 flex-1 font-display text-[clamp(2rem,9vw,4.5rem)] font-medium uppercase leading-none tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-focus-visible:underline lg:text-[clamp(3rem,6.5vw,7rem)] ${
+									className={`min-w-0 flex-1 font-display text-display-l font-medium uppercase tracking-tight decoration-2 underline-offset-8 transition-colors duration-500 group-focus-visible:underline ${
 										isLit ? "text-(--accent)" : ""
 									}`}
 								>
@@ -280,7 +262,7 @@ export function ContactSection() {
 			<div
 				ref={burstRef}
 				aria-hidden
-				className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-brand-amber px-6 text-center text-brand-charcoal"
+				className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center gap-4 bg-brand-amber px-(--gutter) text-center text-brand-charcoal"
 				style={{ clipPath: "circle(0px at 50% 50%)" }}
 			>
 				<span className="font-mono text-xs uppercase tracking-[0.3em]">✓</span>

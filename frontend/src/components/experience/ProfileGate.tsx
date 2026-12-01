@@ -2,6 +2,7 @@
 
 import {
 	useEffect,
+	useLayoutEffect,
 	useRef,
 	useState,
 	type CSSProperties,
@@ -11,6 +12,7 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 
+import { markIntroPending } from "@/lib/intro";
 import { useHydrated } from "@/lib/useHydrated";
 import { useScrambleText } from "@/lib/useScrambleText";
 
@@ -60,6 +62,8 @@ function revealSite() {
 export function ProfileGate() {
 	const hydrated = useHydrated();
 	const { introSeen } = useExperience();
+
+	useLayoutEffect(markIntroPending, []);
 
 	if (!hydrated || introSeen) return null;
 	return <Gate />;
@@ -198,7 +202,7 @@ function Gate() {
 				/>
 			))}
 
-			<div className="relative mx-auto flex min-h-dvh max-w-7xl flex-col px-6 py-6 md:px-14 md:py-12">
+			<div className="shell relative flex min-h-dvh flex-col py-6 md:py-12">
 				<div className="flex justify-end">
 					<button
 						type="button"

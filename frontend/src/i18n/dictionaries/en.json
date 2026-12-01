@@ -5,10 +5,13 @@
 		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
 		"titleLine2": "TEST IT.",
 		"subtitle": "Andressa Vargas Conrado — full stack developer, Java + React.",
-		"start": "Start verifying →",
+		"start": "Start verifying",
 		"summary": "30-second summary",
 		"footer": "● UNDER CONSTRUCTION · VERSION 0.1",
-		"logoAlt": "AV monogram"
+		"logoAlt": "AV monogram",
+		"tape": "Test area ✦ Step in and test it",
+		"scrollIdle": "{{count}} tests",
+		"scrollProgress": "{{verified}}/{{total}} verified"
 	},
 	"counterHelp": {
 		"everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
@@ -69,8 +72,8 @@
 	"claimsSection": {
 		"eyebrow": "Test report",
 		"title": "{{count}} claims.",
-		"titleAccent": "Test them.",
-		"intro": "Every line of my résumé became a test. The available ones run on the real system; the others are coming soon.",
+		"titleAccent": "Pick one.",
+		"intro": "Every line of my résumé became a test. The available ones run on the real system.",
 		"status": {
 			"available": "Available",
 			"soon": "Coming soon",
@@ -142,7 +145,6 @@
 		"opensNewTab": "Opens in a new tab",
 		"emailCopiedTitle": "Email copied",
 		"copiedNotice": "Email copied to the clipboard.",
-		"tapeTop": "Area cleared ✦ Let's talk",
-		"tapeBottom": "Contact ✦ Get in touch"
+		"tapeLabel": "Contact ✦ Area cleared"
 	}
 }

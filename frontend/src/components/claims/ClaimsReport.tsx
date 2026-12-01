@@ -4,6 +4,7 @@ import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react"
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
+import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
 import type { Claim } from "@/lib/api";
 import { CLAIM_META, type ClaimMeta, type ClaimStatus } from "@/lib/claims";
 import { useInView } from "@/lib/useInView";
@@ -217,19 +218,23 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 		<section
 			id="ensaios"
 			aria-labelledby="claims-title"
-			className="mx-auto w-full max-w-7xl scroll-mt-8 px-6 py-24 md:px-14 lg:py-32"
+			className="shell scroll-mt-8 pt-(--space-block) pb-(--space-block)"
 		>
+			<div className="@container">
 			<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
 				{t("claimsSection.eyebrow")}
 			</p>
 			<h2
 				id="claims-title"
-				className="mt-4 font-display text-[clamp(2.5rem,8vw,6rem)] font-medium uppercase leading-[0.95] tracking-tight"
+				className="mt-4 font-display text-display-m font-medium uppercase tracking-tight text-balance"
 			>
 				{t("claimsSection.title", { count: ordered.length })}{" "}
-				<span className="text-brand-amber">{t("claimsSection.titleAccent")}</span>
+				<span className="text-brand-mist">{t("claimsSection.titleAccent")}</span>
 			</h2>
 			<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">{t("claimsSection.intro")}</p>
+			<div className="mt-3">
+				<ProfileGreeting />
+			</div>
 
 			<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-brand-mist">
 				<li>
@@ -242,8 +247,9 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 					<span aria-hidden className="text-brand-amber">✓</span> {t("claimsSection.status.verified")}
 				</li>
 			</ul>
+			</div>
 
-			<div className="mt-14 lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
+			<div className="mt-(--space-block) lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
 				<ol className="border-b border-brand-line">
 					{ordered.map((claim, index) => {
 						const meta = CLAIM_META[claim.slug];
@@ -260,7 +266,7 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 						return (
 							<li
 								key={claim.slug}
-								className={`relative -mx-6 border-t border-brand-line px-6 transition-colors duration-300 md:-mx-4 md:px-4 ${
+								className={`bleed-x relative border-t border-brand-line transition-colors duration-300 md:-mx-4 md:px-4 ${
 									isOpen ? "bg-brand-graphite" : ""
 								} ${isFocused ? "lg:bg-brand-graphite" : "lg:bg-transparent"}`}
 							>

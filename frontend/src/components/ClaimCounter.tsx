@@ -11,7 +11,7 @@ export function ClaimCounter({ total }: ClaimCounterProps) {
 	const count = Math.min(verified.length, total);
 
 	return (
-		<span className="tabular-nums">
+		<span className="whitespace-nowrap tabular-nums">
 			<span
 				key={count}
 				className={`inline-block transition duration-500 starting:scale-150 starting:text-brand-amber-light motion-reduce:transition-none ${

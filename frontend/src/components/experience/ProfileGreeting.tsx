@@ -9,13 +9,13 @@ export function ProfileGreeting() {
   const { profile } = useExperience();
 
   return (
-    <div aria-live="polite" className="min-h-6">
+    <div aria-live="polite">
       {profile && (
         <p
           key={profile}
-          className="font-mono text-sm text-brand-amber transition duration-700 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
+          className="max-w-[60ch] text-base leading-relaxed text-brand-ivory/80 transition duration-700 starting:translate-y-1 starting:opacity-0 motion-reduce:transition-none"
         >
-          → {t("experience.intro", { context: profile })}
+          {t("experience.intro", { context: profile })}
         </p>
       )}
     </div>

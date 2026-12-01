@@ -4,12 +4,15 @@ import { createInstance } from "i18next";
 import {
 	createContext,
 	useContext,
+	useEffect,
 	useMemo,
+	useRef,
 	useState,
 	type ReactNode,
 } from "react";
 import { I18nextProvider, initReactI18next } from "react-i18next";
 
+import { INTRO_KEY } from "@/lib/intro";
 import { storeValue, useStoredValue } from "@/lib/storage";
 
 export type Profile = "quick" | "dev" | "curious";
@@ -31,7 +34,6 @@ type Experience = {
 
 const PROFILE_KEY = "prova.profile";
 const CONSTRUCTION_MODE_KEY = "prova.constructionMode";
-const INTRO_KEY = "prova.introSeen";
 const VERIFIED_KEY = "prova.verified";
 
 const ExperienceContext = createContext<Experience | null>(null);
@@ -81,10 +83,20 @@ export function ExperienceProvider({
 			lng: lang,
 			resources: { [lang]: { translation: dictionary } },
 			interpolation: { escapeValue: false },
+			react: { bindI18nStore: "added" },
 			initAsync: false,
 		});
 		return instance;
 	});
+
+	const loadedRef = useRef(dictionary);
+
+	useEffect(() => {
+		if (loadedRef.current === dictionary && i18n.language === lang) return;
+		loadedRef.current = dictionary;
+		i18n.addResourceBundle(lang, "translation", dictionary, false, true);
+		if (i18n.language !== lang) void i18n.changeLanguage(lang);
+	}, [i18n, lang, dictionary]);
 
 	const storedProfile = useStoredValue(PROFILE_KEY);
 	const profile = isProfile(storedProfile) ? storedProfile : null;

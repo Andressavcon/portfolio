@@ -5,10 +5,13 @@
 		"titleLine1": "NÃO ACREDITE NO MEU CURRÍCULO.",
 		"titleLine2": "TESTE.",
 		"subtitle": "Andressa Vargas Conrado — desenvolvedora full stack Java + React.",
-		"start": "Começar a verificar →",
+		"start": "Começar a verificar",
 		"summary": "Resumo em 30s",
 		"footer": "● EM CONSTRUÇÃO · VERSÃO 0.1",
-		"logoAlt": "Monograma AV"
+		"logoAlt": "Monograma AV",
+		"tape": "Área de ensaios ✦ Entre e teste",
+		"scrollIdle": "{{count}} ensaios",
+		"scrollProgress": "{{verified}}/{{total}} verificados"
 	},
 	"counterHelp": {
 		"everyday": "É como a barra de progresso de um curso online: mostra quantas aulas você já concluiu e quanto falta.",
@@ -69,8 +72,8 @@
 	"claimsSection": {
 		"eyebrow": "Relatório de ensaios",
 		"title": "{{count}} afirmações.",
-		"titleAccent": "Teste.",
-		"intro": "Cada linha do meu currículo virou um ensaio. As disponíveis já rodam no sistema real; as outras chegam em breve.",
+		"titleAccent": "Escolha uma.",
+		"intro": "Cada linha do meu currículo virou um ensaio. Os disponíveis rodam no sistema real.",
 		"status": {
 			"available": "Disponível",
 			"soon": "Em breve",
@@ -142,7 +145,6 @@
 		"opensNewTab": "Abre em uma nova aba",
 		"emailCopiedTitle": "E-mail copiado",
 		"copiedNotice": "E-mail copiado para a área de transferência.",
-		"tapeTop": "Área liberada ✦ Me chama",
-		"tapeBottom": "Contato ✦ Vamos conversar"
+		"tapeLabel": "Contato ✦ Área liberada"
 	}
 }

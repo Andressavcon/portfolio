@@ -11,6 +11,8 @@ import { getDictionary } from "@/i18n/dictionaries";
 import { notFound } from "next/navigation";
 import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { ProfileGate } from "@/components/experience/ProfileGate";
+import { InlineScript } from "@/components/InlineScript";
+import { INTRO_SCRIPT } from "@/lib/intro";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -45,7 +47,6 @@ export function generateStaticParams() {
 	return locales.map((lang) => ({ lang }));
 }
 
-const INTRO_SCRIPT = `try{if(localStorage.getItem("prova.introSeen")!=="true")document.documentElement.dataset.intro="pending"}catch(e){}`;
 
 export default async function RootLayout({
 	children,
@@ -62,7 +63,7 @@ export default async function RootLayout({
 			suppressHydrationWarning
 		>
 			<head>
-				<script dangerouslySetInnerHTML={{ __html: INTRO_SCRIPT }} />
+				<InlineScript html={INTRO_SCRIPT} />
 			</head>
 
 			<body suppressHydrationWarning>
