@@ -10,17 +10,14 @@ import { ProfileSwitcher } from "@/components/experience/ProfileSwitcher";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
-import { fetchClaims } from "@/lib/api";
-import { FALLBACK_CLAIMS } from "@/lib/claims";
+import { getClaims } from "@/lib/claimsData";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
 	const { lang } = await params;
 	if (!hasLocale(lang)) notFound();
 
 	const t = await getDictionary(lang);
-	const claims = await fetchClaims({ next: { revalidate: 3600 } }).catch(
-		() => FALLBACK_CLAIMS,
-	);
+	const claims = await getClaims();
 
 	return (
 		<main className="flex min-h-screen flex-col">
