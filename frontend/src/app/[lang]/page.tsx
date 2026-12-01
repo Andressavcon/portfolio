@@ -11,6 +11,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getClaims } from "@/lib/claimsData";
+import { ContactSection } from "@/components/contact/ContactSection";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
 	const { lang } = await params;
@@ -93,6 +94,8 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 			</section>
 
 			<ClaimsReport claims={claims} />
+
+			<ContactSection />
 
 			<footer className="overflow-hidden border-t border-brand-line px-6 py-3 font-mono text-xs whitespace-nowrap text-brand-cyan md:px-14">
 				{t.home.footer}

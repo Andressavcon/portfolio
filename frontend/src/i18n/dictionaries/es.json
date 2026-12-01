@@ -131,5 +131,18 @@
 			"title": "Docker y CI/CD",
 			"method": "Revisa la salud de la API y el pipeline que hizo el deploy."
 		}
+	},
+	"contact": {
+		"eyebrow": "Siguiente etapa →",
+		"titleLine1": "¿Te quedó alguna duda?",
+		"titleLine2": "Escríbeme.",
+		"email": "Correo",
+		"copy": "Copiar",
+		"copyHint": "Toca el correo para copiarlo",
+		"opensNewTab": "Abre en una pestaña nueva",
+		"emailCopiedTitle": "Correo copiado",
+		"copiedNotice": "Correo copiado al portapapeles.",
+		"tapeTop": "Área liberada ✦ Escríbeme",
+		"tapeBottom": "Contacto ✦ Hablemos"
 	}
 }
