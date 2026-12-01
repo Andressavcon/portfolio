@@ -57,7 +57,10 @@ jobs:
       - run: npx next typegen
       - run: npx tsc --noEmit
       - run: npm test
-      - run: npm run build
+      - name: Build
+        run: npm run build
+        env:
+          NEXT_PUBLIC_API_URL: https://api.andressavcon.com.br
 
   publish-api:
     name: Publicar imagem da API
