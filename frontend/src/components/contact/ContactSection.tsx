@@ -178,7 +178,7 @@ export function ContactSection() {
 			))}
 
 			<Tape text={`${t("contact.tapeTop")} ✦ ${t("contact.tapeBottom")}`} />
-giti 
+
 			<div className="relative mx-auto w-full max-w-7xl px-6 pt-20 pb-16 md:px-14 md:pt-28 lg:pb-24">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
 					{t("contact.eyebrow")}
