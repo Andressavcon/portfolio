@@ -146,5 +146,26 @@
 		"emailCopiedTitle": "Email copied",
 		"copiedNotice": "Email copied to the clipboard.",
 		"tapeLabel": "Contact ✦ Area cleared"
+	},
+	"summary": {
+		"metaTitle": "30-second summary — Andressa Vargas Conrado",
+		"metaDescription": "Java + React full stack developer: experience, stack, verified tests and résumé in PDF.",
+		"back": "Back to the site",
+		"eyebrow": "Summary · 30 s",
+		"years_one": "{{count}} year.",
+		"years_other": "{{count}} years.",
+		"roleAt": "Full stack at {{company}}",
+		"role": "Full stack",
+		"stackTitle": "Java + React.",
+		"stackDetail": "Spring · Next · PostgreSQL",
+		"edgeTitle": "From database to screen.",
+		"edgeDetail": "I came from civil engineering",
+		"quote": "I plan before I build and always deliver a little more than asked.",
+		"download": "Download résumé (PDF)",
+		"provenTitle": "Proven live",
+		"pending_one": "+ {{count}} more test on the way",
+		"pending_other": "+ {{count}} more tests on the way",
+		"seeAll": "See all tests",
+		"contactTitle": "Contact"
 	}
 }

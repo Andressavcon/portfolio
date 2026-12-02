@@ -146,5 +146,26 @@
 		"emailCopiedTitle": "E-mail copiado",
 		"copiedNotice": "E-mail copiado para a área de transferência.",
 		"tapeLabel": "Contato ✦ Área liberada"
+	},
+	"summary": {
+		"metaTitle": "Resumo em 30 segundos — Andressa Vargas Conrado",
+		"metaDescription": "Desenvolvedora full stack Java + React: experiência, stack, ensaios verificados e currículo em PDF.",
+		"back": "Voltar ao site",
+		"eyebrow": "Resumo · 30 s",
+		"years_one": "{{count}} ano.",
+		"years_other": "{{count}} anos.",
+		"roleAt": "Full stack na {{company}}",
+		"role": "Full stack",
+		"stackTitle": "Java + React.",
+		"stackDetail": "Spring · Next · PostgreSQL",
+		"edgeTitle": "Do banco à tela.",
+		"edgeDetail": "Vim da engenharia civil",
+		"quote": "Planejo antes de construir e entrego sempre um pouco além do pedido.",
+		"download": "Baixar currículo (PDF)",
+		"provenTitle": "Já provado ao vivo",
+		"pending_one": "+ {{count}} ensaio em obra",
+		"pending_other": "+ {{count}} ensaios em obra",
+		"seeAll": "Ver todos os ensaios",
+		"contactTitle": "Contato"
 	}
 }
