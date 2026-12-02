@@ -9,6 +9,7 @@ import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getYearsOfExperience } from "@/lib/careerData";
 import { getClaims } from "@/lib/claimsData";
+import { SummaryContact } from "@/components/summary/SummaryContact";
 
 export async function generateMetadata({
 	params,
@@ -20,12 +21,17 @@ export async function generateMetadata({
 	return { title: t.summary.metaTitle, description: t.summary.metaDescription };
 }
 
-export default async function SummaryPage({ params }: PageProps<"/[lang]/resumo">) {
+export default async function SummaryPage({
+	params,
+}: PageProps<"/[lang]/resumo">) {
 	const { lang } = await params;
 	if (!hasLocale(lang)) notFound();
 
 	const t = await getDictionary(lang);
-	const [years, claims] = await Promise.all([getYearsOfExperience(), getClaims()]);
+	const [years, claims] = await Promise.all([
+		getYearsOfExperience(),
+		getClaims(),
+	]);
 
 	return (
 		<main className="flex min-h-svh flex-col">
@@ -51,6 +57,7 @@ export default async function SummaryPage({ params }: PageProps<"/[lang]/resumo"
 				</div>
 				<div className="lg:border-l lg:border-brand-line lg:pl-10">
 					<SummaryProofs claims={claims} lang={lang} />
+					<SummaryContact />
 				</div>
 			</section>
 		</main>
