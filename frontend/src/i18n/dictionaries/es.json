@@ -167,5 +167,38 @@
 		"pending_other": "+ {{count}} ensayos en obra",
 		"seeAll": "Ver todos los ensayos",
 		"contactTitle": "Contacto"
+	},
+	"construction": {
+		"badge": "Obra en curso",
+		"badgeShort": "Obra",
+		"title": "Cartel de obra",
+		"version": "PROVA. · versión 0.1",
+		"startedAt": "Inicio",
+		"owner": "Responsable técnica",
+		"ownerName": "Andressa Vargas Conrado",
+		"claimsLive": "Ensayos en línea",
+		"progress": "Progreso",
+		"progressValue": "{{done}} de {{total}} h · {{percent}}%",
+		"hoursNote": "Horas registradas en Git + estimación de lo que falta",
+		"doing": "En curso",
+		"next": "Próxima entrega",
+		"countdown": "{{days}} d · {{hours}} h",
+		"finish": "Entrega prevista",
+		"allStages": "Ver todas las etapas",
+		"close": "Cerrar",
+		"stages": {
+			"foundation": "Cimientos, servidor y páginas",
+			"summary": "Ajustes finales de la página",
+			"xrayFront": "Rayos X: arma tu botón",
+			"xrayBack": "Rayos X: el viaje del dato",
+			"queue": "Cola + máquina de estados",
+			"versioningRbac": "Versiones y perfiles de acceso",
+			"launch": "Lanzamiento del MVP",
+			"ai": "IA con glosario y similitud",
+			"rulesSchedule": "Reglas y tareas programadas",
+			"keycloakAdmin": "Login y panel admin",
+			"observability": "Observabilidad",
+			"polish": "Acabado: 3D y plano del sistema"
+		}
 	}
 }

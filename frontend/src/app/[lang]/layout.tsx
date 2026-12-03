@@ -13,6 +13,7 @@ import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { ProfileGate } from "@/components/experience/ProfileGate";
 import { InlineScript } from "@/components/InlineScript";
 import { INTRO_SCRIPT } from "@/lib/intro";
+import { ConstructionBadge } from "@/components/ConstructionBadge";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -47,7 +48,6 @@ export function generateStaticParams() {
 	return locales.map((lang) => ({ lang }));
 }
 
-
 export default async function RootLayout({
 	children,
 	params,
@@ -70,6 +70,7 @@ export default async function RootLayout({
 				<ExperienceProvider lang={lang} dictionary={dictionary}>
 					<ProfileGate />
 					{children}
+					<ConstructionBadge />
 				</ExperienceProvider>
 			</body>
 		</html>

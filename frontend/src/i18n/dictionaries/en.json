@@ -167,5 +167,38 @@
 		"pending_other": "+ {{count}} more tests on the way",
 		"seeAll": "See all tests",
 		"contactTitle": "Contact"
+	},
+	"construction": {
+		"badge": "Under construction",
+		"badgeShort": "Build",
+		"title": "Construction board",
+		"version": "PROVA. · version 0.1",
+		"startedAt": "Started",
+		"owner": "Lead engineer",
+		"ownerName": "Andressa Vargas Conrado",
+		"claimsLive": "Tests live",
+		"progress": "Progress",
+		"progressValue": "{{done}} of {{total}} h · {{percent}}%",
+		"hoursNote": "Hours logged in Git + estimate of what's left",
+		"doing": "In progress",
+		"next": "Next delivery",
+		"countdown": "{{days}} d · {{hours}} h",
+		"finish": "Expected completion",
+		"allStages": "See all stages",
+		"close": "Close",
+		"stages": {
+			"foundation": "Foundation, server and pages",
+			"summary": "Final page touches",
+			"xrayFront": "X-Ray: build your button",
+			"xrayBack": "X-Ray: the data's journey",
+			"queue": "Queue + state machine",
+			"versioningRbac": "Versions and access roles",
+			"launch": "MVP launch",
+			"ai": "AI with glossary and similarity",
+			"rulesSchedule": "Rules and scheduled tasks",
+			"keycloakAdmin": "Login and admin panel",
+			"observability": "Observability",
+			"polish": "Finishing: 3D and system blueprint"
+		}
 	}
 }

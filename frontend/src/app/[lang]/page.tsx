@@ -13,6 +13,7 @@ import { LanguageSwitcher } from "@/components/LanguageSwitcher";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getClaims } from "@/lib/claimsData";
+import { ConstructionChip } from "@/components/ConstructionBadge";
 
 export default async function Home({ params }: PageProps<"/[lang]">) {
 	const { lang } = await params;
@@ -25,14 +26,17 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 		<main className="flex min-h-screen flex-col">
 			<div className="flex min-h-svh flex-col">
 				<header className="shell flex items-center justify-between gap-4 pt-6">
-					<Image
-						src="/brand/av-logo.svg"
-						alt={t.home.logoAlt}
-						width={32}
-						height={32}
-						className="h-8 w-8"
-						priority
-					/>
+					<div className="flex items-center gap-3">
+						<Image
+							src="/brand/av-logo.svg"
+							alt={t.home.logoAlt}
+							width={32}
+							height={32}
+							className="h-8 w-8"
+							priority
+						/>
+						<ConstructionChip />
+					</div>
 					<div className="flex items-center gap-5 md:gap-8">
 						<ProfileSwitcher
 							languages={

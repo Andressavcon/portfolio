@@ -167,5 +167,38 @@
 		"pending_other": "+ {{count}} ensaios em obra",
 		"seeAll": "Ver todos os ensaios",
 		"contactTitle": "Contato"
+	},
+	"construction": {
+		"badge": "Obra em andamento",
+		"badgeShort": "Obra",
+		"title": "Placa da obra",
+		"version": "PROVA. · versão 0.1",
+		"startedAt": "Início",
+		"owner": "Responsável técnica",
+		"ownerName": "Andressa Vargas Conrado",
+		"claimsLive": "Ensaios no ar",
+		"progress": "Progresso",
+		"progressValue": "{{done}} de {{total}} h · {{percent}}%",
+		"hoursNote": "Horas registradas no Git + estimativa do que falta",
+		"doing": "Em andamento",
+		"next": "Próxima entrega",
+		"countdown": "{{days}} d · {{hours}} h",
+		"finish": "Previsão de entrega",
+		"allStages": "Ver todas as etapas",
+		"close": "Fechar",
+		"stages": {
+			"foundation": "Fundação, servidor e páginas",
+			"summary": "Ajustes finais da página",
+			"xrayFront": "Raio-X: monte o seu botão",
+			"xrayBack": "Raio-X: a viagem do dado",
+			"queue": "Fila + máquina de estados",
+			"versioningRbac": "Versões e perfis de acesso",
+			"launch": "Lançamento do MVP",
+			"ai": "IA com glossário e similaridade",
+			"rulesSchedule": "Regras e tarefas agendadas",
+			"keycloakAdmin": "Login e painel admin",
+			"observability": "Observabilidade",
+			"polish": "Acabamento: 3D e planta do sistema"
+		}
 	}
 }
