@@ -11,8 +11,9 @@ import {
 	type ReactNode,
 } from "react";
 import { useTranslation } from "react-i18next";
+import { usePathname } from "next/navigation";
 
-import { markIntroPending } from "@/lib/intro";
+import { markIntroPending, shouldSkipIntro } from "@/lib/intro";
 import { useHydrated } from "@/lib/useHydrated";
 import { useScrambleText } from "@/lib/useScrambleText";
 
@@ -61,11 +62,12 @@ function revealSite() {
 
 export function ProfileGate() {
 	const hydrated = useHydrated();
+	const pathname = usePathname();
 	const { introSeen } = useExperience();
 
 	useLayoutEffect(markIntroPending, []);
 
-	if (!hydrated || introSeen) return null;
+	if (!hydrated || introSeen || shouldSkipIntro(pathname)) return null;
 	return <Gate />;
 }
 
