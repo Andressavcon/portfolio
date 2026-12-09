@@ -12,7 +12,7 @@ export const CONSTRUCTION = {
 	finishMonth: "2027-04",
 	stages: [
 		{ id: "foundation", hours: 18, status: "done" },
-		{ id: "summary", hours: 6, status: "doing" },
+		{ id: "summary", hours: 9, status: "doing" },
 		{ id: "xrayFront", hours: 6, status: "todo" },
 		{ id: "xrayBack", hours: 8, status: "todo" },
 		{ id: "queue", hours: 15, status: "todo", due: "2027-01-17" },

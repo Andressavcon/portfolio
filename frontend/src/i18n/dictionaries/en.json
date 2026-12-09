@@ -88,7 +88,10 @@
 	"claims": {
 		"api-rest": {
 			"title": "REST APIs",
-			"method": "Open Swagger and make a real call to the live API."
+			"method": "Open Swagger and make a real call to the live API.",
+			"method_quick": "API live, with open documentation. Click and make a real call in 10 seconds.",
+			"method_dev": "Java 21 + Spring Boot 4 in layers (controller → service → repository), JPA with ddl-auto validate, schema versioned with Flyway, record DTOs, public Swagger and per-IP rate limiting with Bucket4j.",
+			"method_curious": "It's the system's order counter: the site asks for information, the API fetches it from the database and returns it organized. Press and place a real order."
 		},
 		"fila-estados": {
 			"title": "Queue + state machine",
@@ -120,7 +123,10 @@
 		},
 		"front-end": {
 			"title": "Polished front-end",
-			"method": "You're in it: switch language, profile and construction mode, then see the code."
+			"method": "You're in it: switch language, profile and construction mode, then see the code.",
+			"method_quick": "This site is the proof: 3 languages, 3 visitor profiles and tests. Switch the language and see.",
+			"method_dev": "Next.js 16 (App Router) + TypeScript + Tailwind v4, Server Components with revalidate and fallback, i18next with per-profile context, Popover API, accessibility and reduced motion, tested with Vitest + Testing Library.",
+			"method_curious": "It's the facade and the finishing touches: everything you see and touch here. Switch the language at the top and notice the text changes for you."
 		},
 		"observabilidade": {
 			"title": "Observability",
@@ -128,11 +134,17 @@
 		},
 		"testes": {
 			"title": "Automated tests",
-			"method": "Open the pipeline and watch the tests run on every commit."
+			"method": "Open the pipeline and watch the tests run on every commit.",
+			"method_quick": "Automated tests run on every change. See the latest result.",
+			"method_dev": "JUnit 5 + MockMvc on the back end and Vitest + Testing Library on the front end, running on GitHub Actions on every push. Testcontainers arrives with the queue phase.",
+			"method_curious": "It's the inspection before handover: on every change, a robot checks that nothing broke. See the list of inspections."
 		},
 		"docker-ci-cd": {
 			"title": "Docker and CI/CD",
-			"method": "Check the API health and the pipeline that deployed it."
+			"method": "Check the API health and the pipeline that deployed it.",
+			"method_quick": "Every change is tested and shipped to the cloud on its own. See the API live.",
+			"method_dev": "Multi-stage Dockerfile, image on GHCR, SSH deploy to a Google Cloud VM via GitHub Actions, HTTPS with Caddy and a health check at the end of the pipeline.",
+			"method_curious": "It's the site's conveyor belt: when I finish a part, it's tested, packed and delivered to the server without me carrying anything by hand. See the server responding."
 		}
 	},
 	"contact": {

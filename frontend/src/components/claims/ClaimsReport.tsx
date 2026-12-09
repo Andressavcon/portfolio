@@ -1,6 +1,12 @@
 "use client";
 
-import { useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import {
+	useEffect,
+	useMemo,
+	useRef,
+	useState,
+	type CSSProperties,
+} from "react";
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
@@ -61,7 +67,9 @@ function VerifiedStamp({ index, label, date }: VerifiedStampProps) {
 			}`}
 		>
 			<span>✓ {label}</span>
-			{date && <span className="tracking-[0.2em] text-brand-amber/80">{date}</span>}
+			{date && (
+				<span className="tracking-[0.2em] text-brand-amber/80">{date}</span>
+			)}
 		</span>
 	);
 }
@@ -74,13 +82,16 @@ type StatusTagProps = {
 };
 
 function StatusTag({ index, state, label, date }: StatusTagProps) {
-	if (state === "verified") return <VerifiedStamp index={index} label={label} date={date} />;
+	if (state === "verified")
+		return <VerifiedStamp index={index} label={label} date={date} />;
 
 	const available = state === "available";
 	return (
 		<span
 			className={`shrink-0 whitespace-nowrap rounded border px-2 py-0.5 font-mono text-[11px] uppercase tracking-[0.15em] ${
-				available ? "border-brand-amber/60 text-brand-amber" : "border-brand-line text-brand-mist"
+				available
+					? "border-brand-amber/60 text-brand-amber"
+					: "border-brand-line text-brand-mist"
 			}`}
 		>
 			{available ? "●" : "○"} {label}
@@ -108,11 +119,14 @@ type ClaimDetailProps = {
 
 function ClaimDetail({ slug, meta, onRun }: ClaimDetailProps) {
 	const { t } = useTranslation();
+	const { profile } = useExperience();
 	const links = meta?.status === "available" ? meta.links : undefined;
 
 	return (
 		<div className="space-y-5">
-			<p className="max-w-md leading-relaxed text-brand-mist">{t(`claims.${slug}.method`)}</p>
+			<p className="max-w-md leading-relaxed text-brand-mist">
+				{t(`claims.${slug}.method`, { context: profile ?? undefined })}
+			</p>
 			{meta && (
 				<p className="font-mono text-[11px] leading-relaxed tracking-[0.2em] text-brand-ivory/70">
 					{meta.stack}
@@ -157,12 +171,19 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const { verified, verifiedAt, markVerified } = useExperience();
 	const ordered = [...claims].sort((a, b) => a.ordem - b.ordem);
 	const [open, setOpen] = useState<string | null>(null);
-	const [focused, setFocused] = useState<string | null>(ordered[0]?.slug ?? null);
+	const [focused, setFocused] = useState<string | null>(
+		ordered[0]?.slug ?? null,
+	);
 	const pendingRef = useRef<string | null>(null);
 	const markVerifiedRef = useRef(markVerified);
 
 	const dateFormatter = useMemo(
-		() => new Intl.DateTimeFormat(i18n.language, { day: "2-digit", month: "2-digit", year: "2-digit" }),
+		() =>
+			new Intl.DateTimeFormat(i18n.language, {
+				day: "2-digit",
+				month: "2-digit",
+				year: "2-digit",
+			}),
 		[i18n.language],
 	);
 
@@ -181,7 +202,10 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 			if (document.visibilityState !== "visible" || !slug) return;
 			pendingRef.current = null;
 			setOpen((current) => (current === slug ? null : current));
-			timer = window.setTimeout(() => markVerifiedRef.current(slug), COLLAPSE_DELAY);
+			timer = window.setTimeout(
+				() => markVerifiedRef.current(slug),
+				COLLAPSE_DELAY,
+			);
 		}
 
 		document.addEventListener("visibilitychange", handleReturn);
@@ -202,7 +226,9 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 		const at = verifiedAt[slug];
 		if (!at) return undefined;
 		const date = new Date(at);
-		return Number.isNaN(date.getTime()) ? undefined : dateFormatter.format(date);
+		return Number.isNaN(date.getTime())
+			? undefined
+			: dateFormatter.format(date);
 	}
 
 	function toggle(slug: string) {
@@ -221,32 +247,42 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 			className="shell scroll-mt-8 pt-(--space-block) pb-(--space-block)"
 		>
 			<div className="@container">
-			<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-				{t("claimsSection.eyebrow")}
-			</p>
-			<h2
-				id="claims-title"
-				className="mt-4 font-display text-display-m font-medium uppercase tracking-tight text-balance"
-			>
-				{t("claimsSection.title", { count: ordered.length })}{" "}
-				<span className="text-brand-mist">{t("claimsSection.titleAccent")}</span>
-			</h2>
-			<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">{t("claimsSection.intro")}</p>
-			<div className="mt-3">
-				<ProfileGreeting />
-			</div>
+				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
+					{t("claimsSection.eyebrow")}
+				</p>
+				<h2
+					id="claims-title"
+					className="mt-4 font-display text-display-m font-medium uppercase tracking-tight text-balance"
+				>
+					{t("claimsSection.title", { count: ordered.length })}{" "}
+					<span className="text-brand-mist">
+						{t("claimsSection.titleAccent")}
+					</span>
+				</h2>
+				<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">
+					{t("claimsSection.intro")}
+				</p>
+				<div className="mt-3">
+					<ProfileGreeting />
+				</div>
 
-			<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-brand-mist">
-				<li>
-					<span aria-hidden className="text-brand-amber">●</span> {t("claimsSection.status.available")}
-				</li>
-				<li>
-					<span aria-hidden>○</span> {t("claimsSection.status.soon")}
-				</li>
-				<li>
-					<span aria-hidden className="text-brand-amber">✓</span> {t("claimsSection.status.verified")}
-				</li>
-			</ul>
+				<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-brand-mist">
+					<li>
+						<span aria-hidden className="text-brand-amber">
+							●
+						</span>{" "}
+						{t("claimsSection.status.available")}
+					</li>
+					<li>
+						<span aria-hidden>○</span> {t("claimsSection.status.soon")}
+					</li>
+					<li>
+						<span aria-hidden className="text-brand-amber">
+							✓
+						</span>{" "}
+						{t("claimsSection.status.verified")}
+					</li>
+				</ul>
 			</div>
 
 			<div className="mt-(--space-block) lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
@@ -261,7 +297,9 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 						const isStamped = state === "verified" && !isOpen;
 						const buttonId = `claim-${claim.slug}`;
 						const regionId = `claim-${claim.slug}-detail`;
-						const title = t(`claims.${claim.slug}.title`, { defaultValue: claim.titulo });
+						const title = t(`claims.${claim.slug}.title`, {
+							defaultValue: claim.titulo,
+						});
 
 						return (
 							<li
@@ -277,7 +315,11 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 											isOpen ? "opacity-0" : "opacity-100"
 										}`}
 									>
-										<VerifiedStamp index={index} label={stateLabel} date={date} />
+										<VerifiedStamp
+											index={index}
+											label={stateLabel}
+											date={date}
+										/>
 									</span>
 								)}
 
@@ -310,7 +352,12 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 											{title}
 										</span>
 										<span className="hidden md:inline-flex">
-											<StatusTag index={index} state={state} label={stateLabel} date={date} />
+											<StatusTag
+												index={index}
+												state={state}
+												label={stateLabel}
+												date={date}
+											/>
 										</span>
 										<span className="sr-only md:hidden">
 											{stateLabel}
@@ -323,7 +370,9 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 											<span
 												aria-hidden
 												className={`font-mono text-xs md:hidden ${
-													state === "available" ? "text-brand-amber" : "text-brand-mist"
+													state === "available"
+														? "text-brand-amber"
+														: "text-brand-mist"
 												}`}
 											>
 												{state === "available" ? "●" : "○"}
@@ -351,7 +400,11 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 								>
 									<div className="overflow-hidden">
 										<div className="pb-6 pl-12">
-											<ClaimDetail slug={claim.slug} meta={meta} onRun={() => runLater(claim.slug)} />
+											<ClaimDetail
+												slug={claim.slug}
+												meta={meta}
+												onRun={() => runLater(claim.slug)}
+											/>
 										</div>
 									</div>
 								</div>
@@ -370,12 +423,16 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 								<BigNumber value={formatNumber(focusedIndex)} />
 								<div className="flex flex-wrap items-center gap-5">
 									<h3 className="font-display text-3xl font-medium uppercase leading-tight tracking-tight">
-										{t(`claims.${focusedClaim.slug}.title`, { defaultValue: focusedClaim.titulo })}
+										{t(`claims.${focusedClaim.slug}.title`, {
+											defaultValue: focusedClaim.titulo,
+										})}
 									</h3>
 									<StatusTag
 										index={focusedIndex}
 										state={stateOf(focusedClaim.slug)}
-										label={t(`claimsSection.status.${stateOf(focusedClaim.slug)}`)}
+										label={t(
+											`claimsSection.status.${stateOf(focusedClaim.slug)}`,
+										)}
 										date={dateOf(focusedClaim.slug)}
 									/>
 								</div>

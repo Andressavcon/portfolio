@@ -88,7 +88,10 @@
 	"claims": {
 		"api-rest": {
 			"title": "APIs REST",
-			"method": "Abra o Swagger e faça uma chamada real à API que está no ar."
+			"method": "Abra o Swagger e faça uma chamada real à API que está no ar.",
+			"method_quick": "API no ar, com documentação aberta. Clique e faça uma chamada real em 10 segundos.",
+			"method_dev": "Java 21 + Spring Boot 4 em camadas (controller → service → repository), JPA com ddl-auto validate, schema versionado com Flyway, DTOs em record, Swagger público e rate limit por IP com Bucket4j.",
+			"method_curious": "É o balcão de pedidos do sistema: o site pede uma informação, a API busca no banco e devolve organizada. Aperte e faça um pedido de verdade."
 		},
 		"fila-estados": {
 			"title": "Fila + máquina de estados",
@@ -120,7 +123,10 @@
 		},
 		"front-end": {
 			"title": "Front-end caprichado",
-			"method": "Você está nele: troque o idioma, o perfil e a versão obra, e veja o código."
+			"method": "Você está nele: troque o idioma, o perfil e a versão obra, e veja o código.",
+			"method_quick": "Este site é a prova: 3 idiomas, 3 perfis de visitante e testes. Troque o idioma e veja.",
+			"method_dev": "Next.js 16 (App Router) + TypeScript + Tailwind v4, Server Components com revalidate e reserva, i18next com context por perfil, Popover API, acessibilidade e reduced-motion, testado com Vitest + Testing Library.",
+			"method_curious": "É a fachada e o acabamento: tudo o que você vê e toca aqui. Troque o idioma no topo e repare que o texto muda para você."
 		},
 		"observabilidade": {
 			"title": "Observabilidade",
@@ -128,11 +134,17 @@
 		},
 		"testes": {
 			"title": "Testes automatizados",
-			"method": "Abra o pipeline e veja os testes rodando a cada commit."
+			"method": "Abra o pipeline e veja os testes rodando a cada commit.",
+			"method_quick": "Testes automáticos rodam a cada mudança. Veja o último resultado.",
+			"method_dev": "JUnit 5 + MockMvc no back e Vitest + Testing Library no front, rodando no GitHub Actions a cada push. Testcontainers entra na fase da fila.",
+			"method_curious": "É a vistoria antes da entrega: a cada mudança, um robô confere se nada quebrou. Veja a lista de vistorias."
 		},
 		"docker-ci-cd": {
 			"title": "Docker e CI/CD",
-			"method": "Confira a saúde da API e o pipeline que fez o deploy."
+			"method": "Confira a saúde da API e o pipeline que fez o deploy.",
+			"method_quick": "Cada mudança é testada e publicada sozinha na nuvem. Veja a API no ar.",
+			"method_dev": "Dockerfile multi-stage, imagem no GHCR, deploy por SSH numa VM do Google Cloud via GitHub Actions, HTTPS com Caddy e health check no fim do pipeline.",
+			"method_curious": "É a esteira da obra: quando termino uma parte, ela é testada, embalada e entregue no servidor sem eu carregar nada na mão. Veja o servidor respondendo."
 		}
 	},
 	"contact": {
