@@ -118,15 +118,24 @@ type ClaimDetailProps = {
 };
 
 function ClaimDetail({ slug, meta, onRun }: ClaimDetailProps) {
-	const { t } = useTranslation();
-	const { profile } = useExperience();
+	const { t, i18n } = useTranslation();
+	const { profile, constructionMode } = useExperience();
 	const links = meta?.status === "available" ? meta.links : undefined;
+	const analogyKey = `claims.${slug}.analogy`;
 
 	return (
 		<div className="space-y-5">
 			<p className="max-w-md leading-relaxed text-brand-mist">
 				{t(`claims.${slug}.method`, { context: profile ?? undefined })}
 			</p>
+			{constructionMode && i18n.exists(analogyKey) && (
+				<p className="max-w-md border-l-2 border-brand-amber pl-4 leading-relaxed text-brand-ivory/85">
+					<span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-brand-amber">
+						{t("claimsSection.analogyLabel")}
+					</span>
+					{t(analogyKey)}
+				</p>
+			)}
 			{meta && (
 				<p className="font-mono text-[11px] leading-relaxed tracking-[0.2em] text-brand-ivory/70">
 					{meta.stack}
@@ -168,9 +177,10 @@ function ClaimDetail({ slug, meta, onRun }: ClaimDetailProps) {
 
 export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const { t, i18n } = useTranslation();
-	const { verified, verifiedAt, markVerified } = useExperience();
+	const { profile, verified, verifiedAt, markVerified } = useExperience();
 	const ordered = [...claims].sort((a, b) => a.ordem - b.ordem);
 	const [open, setOpen] = useState<string | null>(null);
+	const [showComing, setShowComing] = useState(false);
 	const [focused, setFocused] = useState<string | null>(
 		ordered[0]?.slug ?? null,
 	);
@@ -240,6 +250,130 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 		pendingRef.current = slug;
 	}
 
+	const compact = profile === "quick";
+	const entries = ordered.map((claim, index) => ({ claim, index }));
+	const ready = entries.filter(({ claim }) => stateOf(claim.slug) !== "soon");
+	const coming = entries.filter(({ claim }) => stateOf(claim.slug) === "soon");
+
+	function renderItem({ claim, index }: { claim: Claim; index: number }) {
+		const meta = CLAIM_META[claim.slug];
+		const state = stateOf(claim.slug);
+		const stateLabel = t(`claimsSection.status.${state}`);
+		const date = dateOf(claim.slug);
+		const isOpen = open === claim.slug;
+		const isFocused = focused === claim.slug;
+		const isStamped = state === "verified" && !isOpen;
+		const buttonId = `claim-${claim.slug}`;
+		const regionId = `claim-${claim.slug}-detail`;
+		const title = t(`claims.${claim.slug}.title`, {
+			defaultValue: claim.titulo,
+		});
+
+		return (
+			<li
+				key={claim.slug}
+				className={`bleed-x relative border-t border-brand-line transition-colors duration-300 md:-mx-4 md:px-4 ${
+					isOpen ? "bg-brand-graphite" : ""
+				} ${isFocused ? "lg:bg-brand-graphite" : "lg:bg-transparent"}`}
+			>
+				{state === "verified" && (
+					<span
+						aria-hidden
+						className={`pointer-events-none absolute top-8 right-12 z-10 -translate-y-1/2 transition-opacity duration-300 motion-reduce:transition-none md:hidden ${
+							isOpen ? "opacity-0" : "opacity-100"
+						}`}
+					>
+						<VerifiedStamp index={index} label={stateLabel} date={date} />
+					</span>
+				)}
+
+				<button
+					id={buttonId}
+					type="button"
+					aria-expanded={isOpen}
+					aria-controls={regionId}
+					onClick={() => toggle(claim.slug)}
+					onMouseEnter={() => setFocused(claim.slug)}
+					onFocus={() => setFocused(claim.slug)}
+					className="group flex w-full items-start gap-4 py-5 text-left focus-visible:outline-none md:items-center lg:py-4"
+				>
+					<span
+						className={`w-8 shrink-0 pt-1.5 font-mono text-xs transition-colors md:pt-0 ${
+							isOpen ? "text-brand-lime" : "text-brand-mist"
+						} ${isFocused ? "lg:text-brand-lime" : "lg:text-brand-mist"}`}
+					>
+						{formatNumber(index)}
+					</span>
+
+					<span className="flex min-w-0 flex-1 items-center gap-4">
+						<span
+							className={`min-w-0 flex-1 break-words font-display text-lg font-medium uppercase leading-tight tracking-tight decoration-2 underline-offset-4 transition duration-300 group-focus-visible:underline md:text-2xl md:opacity-100 ${
+								isOpen ? "text-brand-lime" : ""
+							} ${isStamped ? "opacity-30" : "opacity-100"} ${
+								isFocused ? "lg:text-brand-lime" : "lg:text-brand-ivory"
+							}`}
+						>
+							{title}
+						</span>
+						<span className="hidden md:inline-flex">
+							<StatusTag
+								index={index}
+								state={state}
+								label={stateLabel}
+								date={date}
+							/>
+						</span>
+						<span className="sr-only md:hidden">
+							{stateLabel}
+							{date ? ` ${date}` : ""}
+						</span>
+					</span>
+
+					<span className="flex shrink-0 items-center gap-3 pt-0.5 md:pt-0">
+						{state !== "verified" && (
+							<span
+								aria-hidden
+								className={`font-mono text-xs md:hidden ${
+									state === "available" ? "text-brand-amber" : "text-brand-mist"
+								}`}
+							>
+								{state === "available" ? "●" : "○"}
+							</span>
+						)}
+						<span
+							aria-hidden
+							className={`font-mono text-lg transition duration-300 motion-reduce:transition-none lg:hidden ${
+								isOpen ? "rotate-45 text-brand-lime" : "text-brand-mist"
+							}`}
+						>
+							+
+						</span>
+					</span>
+				</button>
+
+				<div
+					id={regionId}
+					role="region"
+					aria-labelledby={buttonId}
+					inert={!isOpen}
+					className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none lg:hidden ${
+						isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+					}`}
+				>
+					<div className="overflow-hidden">
+						<div className="pb-6 pl-12">
+							<ClaimDetail
+								slug={claim.slug}
+								meta={meta}
+								onRun={() => runLater(claim.slug)}
+							/>
+						</div>
+					</div>
+				</div>
+			</li>
+		);
+	}
+
 	return (
 		<section
 			id="ensaios"
@@ -260,7 +394,7 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 					</span>
 				</h2>
 				<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">
-					{t("claimsSection.intro")}
+					{t("claimsSection.intro", { context: profile ?? undefined })}
 				</p>
 				<div className="mt-3">
 					<ProfileGreeting />
@@ -286,132 +420,48 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 			</div>
 
 			<div className="mt-(--space-block) lg:grid lg:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)] lg:gap-16">
-				<ol className="border-b border-brand-line">
-					{ordered.map((claim, index) => {
-						const meta = CLAIM_META[claim.slug];
-						const state = stateOf(claim.slug);
-						const stateLabel = t(`claimsSection.status.${state}`);
-						const date = dateOf(claim.slug);
-						const isOpen = open === claim.slug;
-						const isFocused = focused === claim.slug;
-						const isStamped = state === "verified" && !isOpen;
-						const buttonId = `claim-${claim.slug}`;
-						const regionId = `claim-${claim.slug}-detail`;
-						const title = t(`claims.${claim.slug}.title`, {
-							defaultValue: claim.titulo,
-						});
-
-						return (
-							<li
-								key={claim.slug}
-								className={`bleed-x relative border-t border-brand-line transition-colors duration-300 md:-mx-4 md:px-4 ${
-									isOpen ? "bg-brand-graphite" : ""
-								} ${isFocused ? "lg:bg-brand-graphite" : "lg:bg-transparent"}`}
+				<div>
+					{compact && (
+						<p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
+							{t("claimsSection.startHere", { count: ready.length })}
+						</p>
+					)}
+					<ol className={compact ? "" : "border-b border-brand-line"}>
+						{(compact ? ready : entries).map(renderItem)}
+					</ol>
+					{compact && coming.length > 0 && (
+						<div className="border-b border-brand-line">
+							<button
+								type="button"
+								aria-expanded={showComing}
+								aria-controls="claims-coming"
+								onClick={() => setShowComing((value) => !value)}
+								className="my-4 flex w-full items-center justify-between rounded border border-dashed border-brand-line px-4 py-3 font-mono text-xs uppercase tracking-[0.2em] text-brand-mist transition-colors hover:border-brand-amber hover:text-brand-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
 							>
-								{state === "verified" && (
-									<span
-										aria-hidden
-										className={`pointer-events-none absolute top-8 right-12 z-10 -translate-y-1/2 transition-opacity duration-300 motion-reduce:transition-none md:hidden ${
-											isOpen ? "opacity-0" : "opacity-100"
-										}`}
-									>
-										<VerifiedStamp
-											index={index}
-											label={stateLabel}
-											date={date}
-										/>
-									</span>
-								)}
-
-								<button
-									id={buttonId}
-									type="button"
-									aria-expanded={isOpen}
-									aria-controls={regionId}
-									onClick={() => toggle(claim.slug)}
-									onMouseEnter={() => setFocused(claim.slug)}
-									onFocus={() => setFocused(claim.slug)}
-									className="group flex w-full items-start gap-4 py-5 text-left focus-visible:outline-none md:items-center lg:py-4"
+								<span>
+									{showComing
+										? t("claimsSection.hideComing")
+										: t("claimsSection.moreComing", { count: coming.length })}
+								</span>
+								<span
+									aria-hidden
+									className={`transition duration-300 motion-reduce:transition-none ${showComing ? "rotate-180" : ""}`}
 								>
-									<span
-										className={`w-8 shrink-0 pt-1.5 font-mono text-xs transition-colors md:pt-0 ${
-											isOpen ? "text-brand-lime" : "text-brand-mist"
-										} ${isFocused ? "lg:text-brand-lime" : "lg:text-brand-mist"}`}
-									>
-										{formatNumber(index)}
-									</span>
-
-									<span className="flex min-w-0 flex-1 items-center gap-4">
-										<span
-											className={`min-w-0 flex-1 break-words font-display text-lg font-medium uppercase leading-tight tracking-tight decoration-2 underline-offset-4 transition duration-300 group-focus-visible:underline md:text-2xl md:opacity-100 ${
-												isOpen ? "text-brand-lime" : ""
-											} ${isStamped ? "opacity-30" : "opacity-100"} ${
-												isFocused ? "lg:text-brand-lime" : "lg:text-brand-ivory"
-											}`}
-										>
-											{title}
-										</span>
-										<span className="hidden md:inline-flex">
-											<StatusTag
-												index={index}
-												state={state}
-												label={stateLabel}
-												date={date}
-											/>
-										</span>
-										<span className="sr-only md:hidden">
-											{stateLabel}
-											{date ? ` ${date}` : ""}
-										</span>
-									</span>
-
-									<span className="flex shrink-0 items-center gap-3 pt-0.5 md:pt-0">
-										{state !== "verified" && (
-											<span
-												aria-hidden
-												className={`font-mono text-xs md:hidden ${
-													state === "available"
-														? "text-brand-amber"
-														: "text-brand-mist"
-												}`}
-											>
-												{state === "available" ? "●" : "○"}
-											</span>
-										)}
-										<span
-											aria-hidden
-											className={`font-mono text-lg transition duration-300 motion-reduce:transition-none lg:hidden ${
-												isOpen ? "rotate-45 text-brand-lime" : "text-brand-mist"
-											}`}
-										>
-											+
-										</span>
-									</span>
-								</button>
-
-								<div
-									id={regionId}
-									role="region"
-									aria-labelledby={buttonId}
-									inert={!isOpen}
-									className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none lg:hidden ${
-										isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-									}`}
-								>
-									<div className="overflow-hidden">
-										<div className="pb-6 pl-12">
-											<ClaimDetail
-												slug={claim.slug}
-												meta={meta}
-												onRun={() => runLater(claim.slug)}
-											/>
-										</div>
-									</div>
-								</div>
-							</li>
-						);
-					})}
-				</ol>
+									▾
+								</span>
+							</button>
+							<div
+								id="claims-coming"
+								inert={!showComing}
+								className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${
+									showComing ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+								}`}
+							>
+								<ol className="overflow-hidden">{coming.map(renderItem)}</ol>
+							</div>
+						</div>
+					)}
+				</div>
 
 				<aside aria-live="polite" className="hidden lg:block">
 					<div className="sticky top-24">

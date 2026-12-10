@@ -83,7 +83,14 @@
 		"code": "Código",
 		"endpoint": "Endpoint",
 		"test": "Teste",
-		"soonNote": "Ensaio em construção. Chega em breve."
+		"soonNote": "Ensaio em construção. Chega em breve.",
+		"intro_quick": "Os prontos vêm primeiro. O resto está em obra, guardado na gaveta.",
+		"startHere_one": "Comece por aqui · {{count}} ensaio pronto",
+		"startHere_other": "Comece por aqui · {{count}} ensaios prontos",
+		"moreComing_one": "+ {{count}} ensaio chegando",
+		"moreComing_other": "+ {{count}} ensaios chegando",
+		"hideComing": "Esconder os que estão em obra",
+		"analogyLabel": "🏗️ Na obra"
 	},
 	"claims": {
 		"api-rest": {
@@ -91,60 +98,72 @@
 			"method": "Abra o Swagger e faça uma chamada real à API que está no ar.",
 			"method_quick": "API no ar, com documentação aberta. Clique e faça uma chamada real em 10 segundos.",
 			"method_dev": "Java 21 + Spring Boot 4 em camadas (controller → service → repository), JPA com ddl-auto validate, schema versionado com Flyway, DTOs em record, Swagger público e rate limit por IP com Bucket4j.",
-			"method_curious": "É o balcão de pedidos do sistema: o site pede uma informação, a API busca no banco e devolve organizada. Aperte e faça um pedido de verdade."
+			"method_curious": "É o balcão de pedidos do sistema: o site pede uma informação, a API busca no banco e devolve organizada. Aperte e faça um pedido de verdade.",
+			"analogy": "A recepção da obra: você faz o pedido no balcão, o engenheiro confere e o almoxarifado entrega a peça."
 		},
 		"fila-estados": {
 			"title": "Fila + máquina de estados",
-			"method": "Dispare um job, acompanhe cada estado e faça ele falhar de propósito."
+			"method": "Dispare um job, acompanhe cada estado e faça ele falhar de propósito.",
+			"analogy": "A fila de caminhões de concreto: cada um espera a vez e, se a bomba trava, volta para a fila sem perder a carga."
 		},
 		"versoes-envers": {
 			"title": "Versões e reversão",
-			"method": "Edite um texto, compare as versões e volte no tempo."
+			"method": "Edite um texto, compare as versões e volte no tempo.",
+			"analogy": "As revisões da planta: R0, R1, R2. Nenhuma vai para o lixo, e dá para voltar a qualquer uma."
 		},
 		"seguranca-rbac": {
 			"title": "Segurança e perfis",
-			"method": "Troque de perfil e veja a API responder 403 quando não pode."
+			"method": "Troque de perfil e veja a API responder 403 quando não pode.",
+			"analogy": "O crachá da obra: o visitante olha, o mestre de obras mexe e só o engenheiro assina."
 		},
 		"ia-glossario": {
 			"title": "IA com glossário",
-			"method": "Traduza uma frase técnica sem e com glossário, lado a lado."
+			"method": "Traduza uma frase técnica sem e com glossário, lado a lado.",
+			"analogy": "O tradutor que recebe o caderno de termos técnicos antes de traduzir o projeto."
 		},
 		"similaridade": {
 			"title": "Similaridade semântica",
-			"method": "Compare dois textos e veja a porcentagem de semelhança."
+			"method": "Compare dois textos e veja a porcentagem de semelhança.",
+			"analogy": "Dois memoriais escritos por pessoas diferentes que descrevem a mesma laje."
 		},
 		"relatorios": {
 			"title": "Relatórios em PDF e Excel",
-			"method": "Gere um relatório e baixe em PDF ou Excel, montado na hora pelo back-end."
+			"method": "Gere um relatório e baixe em PDF ou Excel, montado na hora pelo back-end.",
+			"analogy": "O laudo emitido na hora: pronto, formatado e para levar."
 		},
 		"agendamento": {
 			"title": "Tarefas agendadas",
-			"method": "Veja a próxima execução e o histórico das últimas."
+			"method": "Veja a próxima execução e o histórico das últimas.",
+			"analogy": "A cura do concreto: tem hora certa para molhar, e ninguém precisa lembrar."
 		},
 		"front-end": {
 			"title": "Front-end caprichado",
 			"method": "Você está nele: troque o idioma, o perfil e a versão obra, e veja o código.",
 			"method_quick": "Este site é a prova: 3 idiomas, 3 perfis de visitante e testes. Troque o idioma e veja.",
 			"method_dev": "Next.js 16 (App Router) + TypeScript + Tailwind v4, Server Components com revalidate e reserva, i18next com context por perfil, Popover API, acessibilidade e reduced-motion, testado com Vitest + Testing Library.",
-			"method_curious": "É a fachada e o acabamento: tudo o que você vê e toca aqui. Troque o idioma no topo e repare que o texto muda para você."
+			"method_curious": "É a fachada e o acabamento: tudo o que você vê e toca aqui. Troque o idioma no topo e repare que o texto muda para você.",
+			"analogy": "A fachada e o acabamento: é o que todo mundo vê e toca."
 		},
 		"observabilidade": {
 			"title": "Observabilidade",
-			"method": "Veja o log que o seu clique acabou de gerar."
+			"method": "Veja o log que o seu clique acabou de gerar.",
+			"analogy": "O diário de obra: tudo o que aconteceu, com data e hora, para entender um problema depois."
 		},
 		"testes": {
 			"title": "Testes automatizados",
 			"method": "Abra o pipeline e veja os testes rodando a cada commit.",
 			"method_quick": "Testes automáticos rodam a cada mudança. Veja o último resultado.",
 			"method_dev": "JUnit 5 + MockMvc no back e Vitest + Testing Library no front, rodando no GitHub Actions a cada push. Testcontainers entra na fase da fila.",
-			"method_curious": "É a vistoria antes da entrega: a cada mudança, um robô confere se nada quebrou. Veja a lista de vistorias."
+			"method_curious": "É a vistoria antes da entrega: a cada mudança, um robô confere se nada quebrou. Veja a lista de vistorias.",
+			"analogy": "O ensaio do corpo de prova: nada vai para a estrutura sem passar no teste."
 		},
 		"docker-ci-cd": {
 			"title": "Docker e CI/CD",
 			"method": "Confira a saúde da API e o pipeline que fez o deploy.",
 			"method_quick": "Cada mudança é testada e publicada sozinha na nuvem. Veja a API no ar.",
 			"method_dev": "Dockerfile multi-stage, imagem no GHCR, deploy por SSH numa VM do Google Cloud via GitHub Actions, HTTPS com Caddy e health check no fim do pipeline.",
-			"method_curious": "É a esteira da obra: quando termino uma parte, ela é testada, embalada e entregue no servidor sem eu carregar nada na mão. Veja o servidor respondendo."
+			"method_curious": "É a esteira da obra: quando termino uma parte, ela é testada, embalada e entregue no servidor sem eu carregar nada na mão. Veja o servidor respondendo.",
+			"analogy": "O pré-moldado: sai pronto da fábrica e é montado igual em qualquer terreno."
 		}
 	},
 	"contact": {
