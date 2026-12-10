@@ -113,9 +113,9 @@
 			"title": "Similaridade semântica",
 			"method": "Compare dois textos e veja a porcentagem de semelhança."
 		},
-		"regras": {
-			"title": "Classificação por regras",
-			"method": "Envie um item e veja qual regra o classificou, e por quê."
+		"relatorios": {
+			"title": "Relatórios em PDF e Excel",
+			"method": "Gere um relatório e baixe em PDF ou Excel, montado na hora pelo back-end."
 		},
 		"agendamento": {
 			"title": "Tarefas agendadas",
@@ -207,7 +207,7 @@
 			"versioningRbac": "Versões e perfis de acesso",
 			"launch": "Lançamento do MVP",
 			"ai": "IA com glossário e similaridade",
-			"rulesSchedule": "Regras e tarefas agendadas",
+			"reportsSchedule": "Relatórios e tarefas agendadas",
 			"keycloakAdmin": "Login e painel admin",
 			"observability": "Observabilidade",
 			"polish": "Acabamento: 3D e planta do sistema"

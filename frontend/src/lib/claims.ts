@@ -35,7 +35,7 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 	"seguranca-rbac": { stack: "KEYCLOAK · OAUTH2 · JWT · RBAC", status: "soon" },
 	"ia-glossario": { stack: "GENAI · CONTEXT · RATE LIMIT", status: "soon" },
 	similaridade: { stack: "EMBEDDINGS · PGVECTOR", status: "soon" },
-	regras: { stack: "BUSINESS RULES · EXPLAINABLE", status: "soon" },
+	relatorios: { stack: "OPENPDF · APACHE POI · PDF · EXCEL", status: "soon" },
 	agendamento: { stack: "@SCHEDULED · SHEDLOCK", status: "soon" },
 	"front-end": {
 		stack: "REACT · NEXT.JS · TYPESCRIPT · TAILWIND · I18NEXT",
@@ -46,7 +46,10 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 			test: `${BLOB}/frontend/src/components/experience/ProfileGate.test.tsx`,
 		},
 	},
-	observabilidade: { stack: "LOGS · METRICS · TRACEID · MONGODB", status: "soon" },
+	observabilidade: {
+		stack: "LOGS · METRICS · TRACEID · MONGODB",
+		status: "soon",
+	},
 	testes: {
 		stack: "JUNIT 5 · MOCKITO · TESTCONTAINERS · VITEST",
 		status: "available",
@@ -68,8 +71,10 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 	},
 };
 
-export const FALLBACK_CLAIMS: Claim[] = Object.keys(CLAIM_META).map((slug, index) => ({
-	slug,
-	titulo: slug,
-	ordem: index + 1,
-}));
+export const FALLBACK_CLAIMS: Claim[] = Object.keys(CLAIM_META).map(
+	(slug, index) => ({
+		slug,
+		titulo: slug,
+		ordem: index + 1,
+	}),
+);
