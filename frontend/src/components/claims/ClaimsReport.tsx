@@ -120,23 +120,14 @@ type ClaimDetailProps = {
 
 function ClaimDetail({ slug, meta, onRun }: ClaimDetailProps) {
 	const { t, i18n } = useTranslation();
-	const { profile, constructionMode } = useExperience();
+	const { profile } = useExperience();
 	const links = meta?.status === "available" ? meta.links : undefined;
-	const analogyKey = `claims.${slug}.analogy`;
 
 	return (
 		<div className="space-y-5">
 			<p className="max-w-md leading-relaxed text-brand-mist">
 				{t(`claims.${slug}.method`, { context: profile ?? undefined })}
 			</p>
-			{constructionMode && i18n.exists(analogyKey) && (
-				<p className="max-w-md border-l-2 border-brand-amber pl-4 leading-relaxed text-brand-ivory/85">
-					<span className="block font-mono text-[11px] uppercase tracking-[0.2em] text-brand-amber">
-						{t("claimsSection.analogyLabel")}
-					</span>
-					{t(analogyKey)}
-				</p>
-			)}
 			{meta && (
 				<p className="font-mono text-[11px] leading-relaxed tracking-[0.2em] text-brand-ivory/70">
 					{meta.stack}

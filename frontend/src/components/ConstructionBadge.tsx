@@ -1,12 +1,6 @@
 "use client";
 
-import { usePathname } from "next/navigation";
-import {
-	useEffect,
-	useState,
-	useSyncExternalStore,
-	type ReactNode,
-} from "react";
+import { useSyncExternalStore, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { CLAIM_META } from "@/lib/claims";
@@ -105,45 +99,28 @@ export function ConstructionChip() {
 			id={CHIP_ID}
 			type="button"
 			popoverTarget={PANEL_ID}
-			className="group relative flex flex-col overflow-hidden rounded-md bg-brand-amber font-mono text-[10px] font-bold tracking-[0.15em] text-brand-charcoal uppercase transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber after:absolute after:-inset-2 after:content-[''] print:hidden md:text-[11px]"
+			className="group relative flex flex-col overflow-hidden rounded-md bg-brand-amber font-mono text-[10px] font-bold tracking-[0.1em] whitespace-nowrap md:tracking-[0.15em] text-brand-charcoal uppercase transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber after:absolute after:-inset-2 after:content-[''] print:hidden md:text-[11px]"
 		>
 			<BadgeFace stripe="h-1" padding="px-2.5 py-1">
-				{t("construction.badgeShort")} · {CLAIMS_LIVE}/{CLAIMS_TOTAL}
+				<span>
+					<span className="sr-only sm:not-sr-only">
+						{t("construction.badgeShort")}
+						{" · "}
+					</span>
+					{CLAIMS_LIVE}/{CLAIMS_TOTAL}
+				</span>
 			</BadgeFace>
 		</button>
 	);
 }
 
-const FOCUS_PAGE = /\/raio-x\/?$/;
-
-function useFloatingVisible() {
-	const pathname = usePathname();
-	const [visible, setVisible] = useState(false);
-
-	useEffect(() => {
-		const chip = document.getElementById(CHIP_ID);
-		if (!chip || typeof IntersectionObserver === "undefined") {
-			const frame = window.requestAnimationFrame(() => setVisible(true));
-			return () => window.cancelAnimationFrame(frame);
-		}
-		const observer = new IntersectionObserver(([entry]) =>
-			setVisible(!entry.isIntersecting),
-		);
-		observer.observe(chip);
-		return () => observer.disconnect();
-	}, [pathname]);
-
-	return visible && !FOCUS_PAGE.test(pathname ?? "");
-}
-
-export function ConstructionBadge() {
+export function ConstructionPlate() {
 	const { t, i18n } = useTranslation();
 	const minute = useSyncExternalStore(
 		subscribeClock,
 		getMinute,
 		getServerMinute,
 	);
-	const floatingVisible = useFloatingVisible();
 
 	const { stages, startedAt, finishMonth } = CONSTRUCTION;
 	const { total, done, doing } = sumHours(stages);
@@ -166,32 +143,12 @@ export function ConstructionBadge() {
 
 	return (
 		<>
-			<button
-				type="button"
-				popoverTarget={PANEL_ID}
-				inert={!floatingVisible}
-				aria-hidden={!floatingVisible}
-				className={`group fixed right-4 bottom-4 z-40 flex flex-col overflow-hidden rounded-lg bg-brand-amber font-mono text-[11px] font-bold tracking-[0.15em] text-brand-charcoal uppercase shadow-lg shadow-black/40 transition duration-300 hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber motion-reduce:transition-none print:hidden md:right-6 md:bottom-6 ${
-					floatingVisible
-						? "translate-y-0 opacity-100"
-						: "pointer-events-none translate-y-4 opacity-0"
-				}`}
-			>
-				<BadgeFace stripe="h-1.5" padding="min-h-9 px-3">
-					<span className="md:hidden">{t("construction.badgeShort")}</span>
-					<span className="hidden md:inline">{t("construction.badge")}</span>
-					<span>
-						· {CLAIMS_LIVE}/{CLAIMS_TOTAL}
-					</span>
-				</BadgeFace>
-			</button>
-
 			<div
 				id={PANEL_ID}
 				popover="auto"
 				role="dialog"
 				aria-labelledby={`${PANEL_ID}-title`}
-				className="fixed inset-auto right-4 bottom-20 m-0 max-h-[min(34rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain [scrollbar-color:var(--color-brand-line)_transparent] [scrollbar-width:thin] rounded-xl border border-brand-line bg-brand-graphite p-0 text-brand-ivory shadow-2xl shadow-black/60 backdrop:bg-brand-charcoal/70 backdrop:backdrop-blur-sm md:right-6 md:bottom-24"
+				className="fixed inset-auto top-16 left-4 m-0 max-h-[min(34rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain [scrollbar-color:var(--color-brand-line)_transparent] [scrollbar-width:thin] rounded-xl border border-brand-line bg-brand-graphite p-0 text-brand-ivory shadow-2xl shadow-black/60 backdrop:bg-brand-charcoal/70 backdrop:backdrop-blur-sm md:top-20 md:left-6"
 			>
 				<div aria-hidden className="h-2" style={{ backgroundImage: STRIPES }} />
 

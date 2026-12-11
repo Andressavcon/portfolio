@@ -13,7 +13,7 @@ import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { ProfileGate } from "@/components/experience/ProfileGate";
 import { InlineScript } from "@/components/InlineScript";
 import { INTRO_SCRIPT } from "@/lib/intro";
-import { ConstructionBadge } from "@/components/ConstructionBadge";
+import { ConstructionPlate } from "@/components/ConstructionBadge";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],
@@ -70,7 +70,7 @@ export default async function RootLayout({
 				<ExperienceProvider lang={lang} dictionary={dictionary}>
 					<ProfileGate />
 					{children}
-					<ConstructionBadge />
+					<ConstructionPlate />
 				</ExperienceProvider>
 			</body>
 		</html>

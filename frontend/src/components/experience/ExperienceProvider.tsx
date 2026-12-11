@@ -22,8 +22,6 @@ type VerifiedMap = Record<string, string>;
 type Experience = {
 	profile: Profile | null;
 	chooseProfile: (profile: Profile) => void;
-	constructionMode: boolean;
-	toggleConstructionMode: () => void;
 	introSeen: boolean;
 	dismissIntro: () => void;
 	replayIntro: () => void;
@@ -33,7 +31,6 @@ type Experience = {
 };
 
 const PROFILE_KEY = "prova.profile";
-const CONSTRUCTION_MODE_KEY = "prova.constructionMode";
 const VERIFIED_KEY = "prova.verified";
 
 const ExperienceContext = createContext<Experience | null>(null);
@@ -100,7 +97,6 @@ export function ExperienceProvider({
 
 	const storedProfile = useStoredValue(PROFILE_KEY);
 	const profile = isProfile(storedProfile) ? storedProfile : null;
-	const constructionMode = useStoredValue(CONSTRUCTION_MODE_KEY) === "true";
 	const introSeen = useStoredValue(INTRO_KEY) === "true";
 	const verifiedRaw = useStoredValue(VERIFIED_KEY);
 	const verifiedAt = useMemo(() => parseVerified(verifiedRaw), [verifiedRaw]);
@@ -109,9 +105,6 @@ export function ExperienceProvider({
 	const experience: Experience = {
 		profile,
 		chooseProfile: (next) => storeValue(PROFILE_KEY, next),
-		constructionMode,
-		toggleConstructionMode: () =>
-			storeValue(CONSTRUCTION_MODE_KEY, String(!constructionMode)),
 		introSeen,
 		dismissIntro: () => storeValue(INTRO_KEY, "true"),
 		replayIntro: () => storeValue(INTRO_KEY, "false"),
