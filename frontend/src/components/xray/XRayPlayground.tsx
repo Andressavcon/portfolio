@@ -32,6 +32,7 @@ import {
 } from "@/lib/xray";
 
 const CLAIM_SLUG = "front-end";
+const HAND_KEY = "prova.freeModeHintSeen";
 const HIGHLIGHT_MS = 1100;
 const COPIED_MS = 2000;
 const MOBILE = "(max-width: 1023px)";
@@ -135,17 +136,25 @@ function ColorValue({ value }: { value: string }) {
 }
 
 const hitArea =
-	"inline-block min-h-8 rounded-sm leading-8 hover:bg-brand-lime/15 focus-visible:outline-2 focus-visible:outline-brand-lime";
+	"relative inline-block min-h-8 rounded-sm bg-brand-amber/10 leading-8 decoration-brand-amber hover:bg-brand-amber/20 focus-visible:outline-2 focus-visible:outline-brand-amber motion-safe:animate-pop";
+
+const CASCADE_MS = 90;
 
 function PxSlider({
 	value,
 	index,
 	label,
+	order,
+	hand,
+	onHandEnd,
 	onChange,
 }: {
 	value: string;
 	index: number;
 	label: string;
+	order: number;
+	hand: boolean;
+	onHandEnd: () => void;
 	onChange: (value: string) => void;
 }) {
 	const [min, max] = LIMITS[label.split(" ")[0]] ?? [0, 999];
@@ -191,9 +200,19 @@ function PxSlider({
 				event.preventDefault();
 				onChange(nudgePx(value, index, delta, min, max));
 			}}
+			style={{ animationDelay: `${order * CASCADE_MS}ms` }}
 			className={`${hitArea} cursor-ew-resize touch-none select-none underline decoration-dashed decoration-1 underline-offset-4`}
 		>
 			{number}px
+			{hand && (
+				<span
+					aria-hidden
+					onAnimationEnd={onHandEnd}
+					className="pointer-events-none absolute top-full left-1/2 -mt-2 -ml-2 text-base leading-none no-underline opacity-0 animate-hand motion-reduce:hidden"
+				>
+					👆
+				</span>
+			)}
 		</span>
 	);
 }
@@ -201,10 +220,12 @@ function PxSlider({
 function HexPicker({
 	hex,
 	label,
+	order,
 	onChange,
 }: {
 	hex: string;
 	label: string;
+	order: number;
 	onChange: (hex: string) => void;
 }) {
 	const input = useRef<HTMLInputElement>(null);
@@ -225,6 +246,7 @@ function HexPicker({
 				type="button"
 				onClick={open}
 				aria-label={`${label}: ${hex}`}
+				style={{ animationDelay: `${order * CASCADE_MS}ms` }}
 				className={`${hitArea} cursor-pointer`}
 			>
 				<span
@@ -232,10 +254,7 @@ function HexPicker({
 					className="mr-1 inline-block h-2.5 w-2.5 rounded-[2px] align-middle ring-1 ring-white/25"
 					style={{ background: hex }}
 				/>
-				<span
-					className="underline decoration-2 underline-offset-4"
-					style={{ textDecorationColor: hex }}
-				>
+				<span className="underline decoration-dashed decoration-1 underline-offset-4">
 					{hex}
 				</span>
 			</button>
@@ -254,25 +273,43 @@ function HexPicker({
 	);
 }
 
+function countControls(value: string) {
+	return value.split(TOKEN).filter((part) => TOKEN.test(part)).length;
+}
+
 function TweakValue({
 	property,
 	value,
+	order,
+	hand,
+	onHandEnd,
 	onChange,
 	onColor,
 }: {
 	property: string;
 	value: string;
+	order: number;
+	hand: boolean;
+	onHandEnd: () => void;
 	onChange: (value: string) => void;
 	onColor: (hex: string) => void;
 }) {
 	const total = pxNumbers(value).length;
 	const parts: ReactNode[] = [];
 	let pxIndex = 0;
+	let control = order;
 	value.split(TOKEN).forEach((part, key) => {
 		if (isHex(part)) {
 			parts.push(
-				<HexPicker key={key} hex={part} label={property} onChange={onColor} />,
+				<HexPicker
+					key={key}
+					hex={part}
+					label={property}
+					order={control}
+					onChange={onColor}
+				/>,
 			);
+			control += 1;
 		} else if (/^-?\d+px$/.test(part)) {
 			parts.push(
 				<PxSlider
@@ -280,10 +317,14 @@ function TweakValue({
 					value={value}
 					index={pxIndex}
 					label={total > 1 ? `${property} ${pxIndex + 1}/${total}` : property}
+					order={control}
+					hand={hand && pxIndex === 0}
+					onHandEnd={onHandEnd}
 					onChange={onChange}
 				/>,
 			);
 			pxIndex += 1;
+			control += 1;
 		} else if (part) {
 			parts.push(part);
 		}
@@ -342,7 +383,12 @@ export function XRayPlayground() {
 	const [copied, setCopied] = useState(false);
 	const [tab, setTab] = useState<Tab>("css");
 	const [started, setStarted] = useState(false);
+	const [free, setFree] = useState(false);
+	const [hand, setHand] = useState(false);
+	const [notice, setNotice] = useState("");
 	const buttonRef = useRef<HTMLButtonElement>(null);
+	const doneRef = useRef<HTMLButtonElement>(null);
+	const inviteRef = useRef<HTMLButtonElement>(null);
 	const codeRef = useRef<HTMLDivElement>(null);
 	const closeRef = useRef<HTMLButtonElement>(null);
 	const startRef = useRef<HTMLButtonElement>(null);
@@ -353,16 +399,25 @@ export function XRayPlayground() {
 	const isLast = step === XRAY_STEPS.length - 1;
 	const source = buildSource(state);
 	const tweakCount = countTweaks(state);
-	const freeMode = finished && tab === "css";
+	const freeMode = finished && free;
+	const editing = freeMode && tab === "css";
 
 	const keys: (string | undefined)[] = [];
+	const orders: number[] = [];
 	const effective = new Map<string, string>();
 	let selector = "";
-	for (const line of lines) {
+	let controls = 0;
+	let handLine = -1;
+	for (const [index, line] of lines.entries()) {
 		if (line.kind === "open") selector = line.selector;
 		const key =
 			line.kind === "decl" ? tweakKey(selector, line.property) : undefined;
-		if (key && line.kind === "decl") effective.set(key, line.value);
+		orders.push(controls);
+		if (key && line.kind === "decl") {
+			effective.set(key, line.value);
+			controls += countControls(line.value);
+			if (handLine < 0 && pxNumbers(line.value).length > 0) handLine = index;
+		}
 		keys.push(key);
 	}
 	const read = (rule: string, property: string) =>
@@ -455,6 +510,29 @@ export function XRayPlayground() {
 		setState((previous) => ({ ...previous, tweaks: {} }));
 	}
 
+	function enterFree() {
+		setFree(true);
+		setTab("css");
+		setNotice(t("xray.freeOn"));
+		let seen = true;
+		try {
+			seen = window.localStorage.getItem(HAND_KEY) === "true";
+			window.localStorage.setItem(HAND_KEY, "true");
+		} catch {}
+		const reduce = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		setHand(!seen && !reduce);
+		window.setTimeout(() => doneRef.current?.focus(), 0);
+	}
+
+	function leaveFree() {
+		setFree(false);
+		setHand(false);
+		setNotice(t("xray.freeOff"));
+		window.setTimeout(() => inviteRef.current?.focus(), 0);
+	}
+
 	function next() {
 		if (!answered) return;
 		if (!isLast) {
@@ -482,6 +560,9 @@ export function XRayPlayground() {
 		setDraft("");
 		setCopied(false);
 		setTab("css");
+		setFree(false);
+		setHand(false);
+		setNotice("");
 	}
 
 	async function copy() {
@@ -572,29 +653,47 @@ export function XRayPlayground() {
 						>
 							✕
 						</button>
-						<span className="hidden font-mono text-[11px] uppercase tracking-[0.25em] text-brand-amber lg:inline">
+						<span
+							className={`hidden font-mono text-[11px] uppercase tracking-[0.25em] text-brand-amber ${freeMode ? "" : "lg:inline"}`}
+						>
 							{t("xray.eyebrow")}
 						</span>
-						<ol
-							aria-label={t("xray.missionOf", {
-								current: step + 1,
-								total: XRAY_STEPS.length,
-							})}
-							className="flex flex-1 gap-1.5"
-						>
-							{XRAY_STEPS.map((id, index) => (
-								<li
-									key={id}
-									className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${
-										finished || index < step
-											? "bg-brand-lime"
-											: index === step
-												? "bg-brand-amber"
-												: "bg-brand-line"
-									}`}
-								/>
-							))}
-						</ol>
+						{freeMode ? (
+							<>
+								<span className="min-w-0 flex-1 truncate font-mono text-[11px] uppercase tracking-[0.2em] text-brand-amber">
+									{t("xray.freeMode")}
+								</span>
+								<button
+									ref={doneRef}
+									type="button"
+									onClick={leaveFree}
+									className="min-h-8 shrink-0 whitespace-nowrap rounded-full bg-brand-amber px-4 py-1.5 lg:-my-1.5 font-mono text-[11px] uppercase tracking-[0.12em] text-brand-charcoal transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-amber"
+								>
+									{t("xray.freeDone")}
+								</button>
+							</>
+						) : (
+							<ol
+								aria-label={t("xray.missionOf", {
+									current: step + 1,
+									total: XRAY_STEPS.length,
+								})}
+								className="flex flex-1 gap-1.5"
+							>
+								{XRAY_STEPS.map((id, index) => (
+									<li
+										key={id}
+										className={`h-[3px] flex-1 rounded-full transition-colors duration-500 ${
+											finished || index < step
+												? "bg-brand-lime"
+												: index === step
+													? "bg-brand-amber"
+													: "bg-brand-line"
+										}`}
+									/>
+								))}
+							</ol>
+						)}
 						{!finished && <span className="lg:hidden">{nextButton}</span>}
 					</div>
 
@@ -748,7 +847,28 @@ export function XRayPlayground() {
 							</div>
 						)}
 
-						{finished && (
+						{freeMode && (
+							<div className="flex flex-col items-start gap-1 font-mono text-[11px] text-brand-mist">
+								<p className="flex flex-wrap gap-x-3">
+									<span>{t("xray.freeHint")}</span>
+									{tweakCount > 0 && (
+										<span className="text-brand-amber">
+											{t("xray.tweaks", { count: tweakCount })}
+										</span>
+									)}
+								</p>
+								<button
+									type="button"
+									onClick={resetTweaks}
+									disabled={tweakCount === 0}
+									className="-ml-1 min-h-8 rounded-full px-1 text-brand-ivory transition-colors hover:text-brand-amber disabled:text-brand-mist/50 disabled:hover:text-brand-mist/50 focus-visible:outline-2 focus-visible:outline-brand-amber"
+								>
+									{t("xray.resetTweaks")}
+								</button>
+							</div>
+						)}
+
+						{finished && !freeMode && (
 							<div className="flex flex-col gap-3">
 								<p className="hidden text-sm text-brand-ivory/85 lg:block">
 									{t("xray.outText")}
@@ -773,11 +893,42 @@ export function XRayPlayground() {
 										{t("xray.restart")}
 									</button>
 								</div>
-								<span role="status" className="sr-only">
-									{copied ? t("xray.copiedNotice") : ""}
-								</span>
+								<button
+									ref={inviteRef}
+									type="button"
+									onClick={enterFree}
+									className="group relative flex w-full items-center gap-3 overflow-hidden rounded-xl border border-brand-amber/70 bg-brand-amber/[0.06] px-3 py-2.5 text-left transition hover:bg-brand-amber/[0.12] focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-amber"
+								>
+									<span
+										aria-hidden
+										className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-brand-amber text-sm text-brand-charcoal"
+									>
+										✎
+									</span>
+									<span className="min-w-0 flex-1">
+										<span className="block text-balance font-display text-xs font-medium uppercase leading-tight text-brand-ivory">
+											{t("xray.freeInviteTitle")}
+										</span>
+										<span className="mt-0.5 block font-mono text-[11px] text-brand-mist">
+											{t("xray.freeInviteText")}
+										</span>
+									</span>
+									<span
+										aria-hidden
+										className="shrink-0 font-mono text-brand-amber transition-transform group-hover:translate-x-0.5"
+									>
+										→
+									</span>
+									<span
+										aria-hidden
+										className="pointer-events-none absolute inset-y-0 left-0 w-1/4 -skew-x-12 bg-linear-to-r from-transparent via-brand-amber/25 to-transparent motion-safe:animate-shine motion-reduce:hidden"
+									/>
+								</button>
 							</div>
 						)}
+						<span role="status" className="sr-only">
+							{copied ? t("xray.copiedNotice") : notice}
+						</span>
 					</div>
 
 					<div className="hidden items-center justify-between gap-3 border-t border-brand-line px-5 py-3 lg:flex">
@@ -786,7 +937,7 @@ export function XRayPlayground() {
 								{t("xray.lines", { count: lineCount })}
 							</span>
 							<br />
-							{finished && tweakCount > 0
+							{freeMode && tweakCount > 0
 								? t("xray.tweaks", { count: tweakCount })
 								: t("xray.typed")}
 						</p>
@@ -826,36 +977,12 @@ export function XRayPlayground() {
 								{t("xray.fileFull")}
 							</button>
 						)}
-						{!(finished && tweakCount > 0) && (
+						{!(freeMode && tweakCount > 0) && (
 							<span className="ml-auto whitespace-nowrap pl-2 text-brand-mist lg:hidden">
 								{t("xray.linesShort", { count: lineCount })}
 							</span>
 						)}
 					</div>
-					{freeMode && (
-						<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-brand-line px-3 py-1.5 font-mono text-[11px]">
-							<span className="shrink-0 rounded-full border border-brand-lime/60 px-2 py-0.5 text-brand-lime">
-								{t("xray.freeMode")}
-							</span>
-							<span className="min-w-0 text-brand-mist">
-								{t("xray.freeHint")}
-							</span>
-							{tweakCount > 0 && (
-								<>
-									<span className="text-brand-lime lg:hidden">
-										{t("xray.tweaks", { count: tweakCount })}
-									</span>
-									<button
-										type="button"
-										onClick={resetTweaks}
-										className="ml-auto min-h-8 whitespace-nowrap rounded-full px-2 text-brand-ivory transition-colors hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
-									>
-										{t("xray.resetTweaks")}
-									</button>
-								</>
-							)}
-						</div>
-					)}
 					<div
 						ref={codeRef}
 						className="relative flex-1 overflow-x-hidden overflow-y-auto py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] font-mono text-[11.5px] leading-[1.7] lg:overflow-auto lg:py-3 lg:text-[12.5px] lg:leading-[1.8]"
@@ -880,10 +1007,13 @@ export function XRayPlayground() {
 										>
 											{renderLine(
 												line,
-												freeMode && key && line.kind === "decl" ? (
+												editing && key && line.kind === "decl" ? (
 													<TweakValue
 														property={line.property}
 														value={line.value}
+														order={orders[index]}
+														hand={hand && index === handLine}
+														onHandEnd={() => setHand(false)}
 														onChange={(value) => tweak(key, value)}
 														onColor={(hex) =>
 															tweakColor(key, line.property, hex)
@@ -991,7 +1121,9 @@ export function XRayPlayground() {
 						{hint}
 					</span>
 					{finished && (
-						<span className="absolute top-4 right-4 rotate-[-9deg] border-2 border-brand-lime px-2.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-brand-lime outline outline-offset-[3px] outline-brand-lime transition duration-400 ease-[cubic-bezier(0.5,1.8,0.6,1)] starting:scale-[2.4] starting:opacity-0 motion-reduce:transition-none">
+						<span
+							className={`absolute top-4 right-4 rotate-[-9deg] ${freeMode ? "opacity-15" : ""} border-2 border-brand-lime px-2.5 py-1 font-mono text-xs uppercase tracking-[0.2em] text-brand-lime outline outline-offset-[3px] outline-brand-lime transition duration-400 ease-[cubic-bezier(0.5,1.8,0.6,1)] starting:scale-[2.4] starting:opacity-0 motion-reduce:transition-none`}
+						>
 							✓ {t("xray.verified")}
 						</span>
 					)}

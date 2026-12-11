@@ -25,6 +25,55 @@
 
 	--animate-marquee: marquee 40s linear infinite;
 	--animate-sway: sway 7s ease-in-out infinite alternate;
+	--animate-shine: shine 2.6s ease-in-out infinite;
+	--animate-pop: pop 0.6s ease-out;
+	--animate-hand: hand 2.6s ease-in-out forwards;
+
+	@keyframes shine {
+		from {
+			translate: -100% 0;
+		}
+		60%,
+		to {
+			translate: 420% 0;
+		}
+	}
+
+	@keyframes pop {
+		from {
+			background-color: color-mix(
+				in srgb,
+				var(--color-brand-amber) 55%,
+				transparent
+			);
+			box-shadow: 0 0 0 3px
+				color-mix(in srgb, var(--color-brand-amber) 35%, transparent);
+		}
+	}
+
+	@keyframes hand {
+		0% {
+			opacity: 0;
+			translate: 0 0;
+		}
+		10%,
+		50% {
+			opacity: 1;
+			translate: 0 0;
+		}
+		30%,
+		70% {
+			translate: 26px 0;
+		}
+		88% {
+			opacity: 1;
+			translate: 0 0;
+		}
+		to {
+			opacity: 0;
+			translate: 0 0;
+		}
+	}
 
 	@keyframes sway {
 		from {
