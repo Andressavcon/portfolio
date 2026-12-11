@@ -231,5 +231,79 @@
 			"observability": "Observabilidad",
 			"polish": "Acabado: 3D y plano del sistema"
 		}
+	},
+	"xray": {
+		"metaTitle": "Rayos X — arma un botón y mira el código",
+		"metaDescription": "Arma un botón en 5 misiones y mira cada línea de código aparecer en vivo.",
+		"back": "Volver a los ensayos",
+		"pageEyebrow": "Ensayo 09 · Front-end",
+		"title": "Arma un botón.",
+		"titleAccent": "Mira el código.",
+		"intro": "Cinco misiones, ninguna línea escrita. Con cada elección, el código aparece y el botón cambia al instante.",
+		"eyebrow": "🩻 Rayos X",
+		"missionOf": "Misión {{current}} de {{total}}",
+		"defaultText": "Botón",
+		"missions": {
+			"color": {
+				"title": "Dale un color",
+				"description": "Elige la pintura. Una línea de código pinta todo el botón."
+			},
+			"shape": {
+				"title": "Elige la forma",
+				"description": "Esquina viva, redondeada o píldora. Cambia un solo número."
+			},
+			"size": {
+				"title": "Elige el tamaño",
+				"description": "Más o menos espacio dentro del botón. Es una sola línea: el padding."
+			},
+			"text": {
+				"title": "Escribe el texto",
+				"description": "Lo que aparece en el botón. Puede ser tu apodo."
+			},
+			"depth": {
+				"title": "Dale profundidad",
+				"description": "Un botón de verdad tiene borde y sombra, y se hunde cuando lo presionas. Presiónalo y siéntelo."
+			}
+		},
+		"colors": {
+			"lime": "Lima",
+			"amber": "Ámbar",
+			"coral": "Coral",
+			"ivory": "Marfil"
+		},
+		"shapes": {
+			"square": "Cuadrado",
+			"rounded": "Redondeado",
+			"pill": "Píldora"
+		},
+		"textLabel": "Texto del botón",
+		"textPlaceholder": "Marea",
+		"write": "Escribir",
+		"textError": "Escribe al menos una letra.",
+		"depthOn": "Activar el 3D",
+		"next": "Siguiente →",
+		"stampAction": "Sellar ✓",
+		"file": "boton.css",
+		"result": "Resultado",
+		"hintTap": "toca el botón",
+		"hintPress": "presiona el botón y siéntelo",
+		"lines_one": "{{count}} línea escrita",
+		"lines_other": "{{count}} líneas escritas",
+		"typed": "0 escritas por ti",
+		"doneEyebrow": "Misiones completadas",
+		"doneTitle": "Botón listo.",
+		"doneText": "Fácil, ¿no? Color, forma, tamaño, texto y profundidad. Cada elección se volvió código de verdad.",
+		"verified": "Verificado",
+		"outText": "Es el mismo código del editor, línea por línea. Cópialo, pégalo en un archivo .html y ábrelo: tu botón va a estar ahí.",
+		"copied": "Copiado",
+		"copiedNotice": "Código copiado al portapapeles.",
+		"restart": "Armar otro",
+		"fileFull": "boton.html",
+		"sizes": {
+			"small": "Pequeño",
+			"medium": "Mediano",
+			"large": "Grande"
+		},
+		"copy": "Copiar código"
 	}
 }

@@ -7,6 +7,7 @@ import {
 	useState,
 	type CSSProperties,
 } from "react";
+import Link from "next/link";
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
@@ -143,15 +144,24 @@ function ClaimDetail({ slug, meta, onRun }: ClaimDetailProps) {
 			)}
 			{links ? (
 				<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-					<a
-						href={links.run}
-						target="_blank"
-						rel="noreferrer"
-						onClick={onRun}
-						className="rounded-full bg-brand-lime px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-brand-charcoal transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
-					>
-						{t("claimsSection.run")} →
-					</a>
+					{links.run.startsWith("/") ? (
+						<Link
+							href={`/${i18n.language}${links.run}`}
+							className="rounded-full bg-brand-lime px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-brand-charcoal transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+						>
+							{t("claimsSection.run")} →
+						</Link>
+					) : (
+						<a
+							href={links.run}
+							target="_blank"
+							rel="noreferrer"
+							onClick={onRun}
+							className="rounded-full bg-brand-lime px-5 py-2.5 font-mono text-xs uppercase tracking-[0.2em] text-brand-charcoal transition-opacity hover:opacity-85 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+						>
+							{t("claimsSection.run")} →
+						</a>
+					)}
 					{(["code", "endpoint", "test"] as const).map((key) =>
 						links[key] ? (
 							<a

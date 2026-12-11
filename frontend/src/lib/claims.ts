@@ -41,9 +41,9 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 		stack: "REACT · NEXT.JS · TYPESCRIPT · TAILWIND · I18NEXT",
 		status: "available",
 		links: {
-			run: `${BLOB}/frontend/src/components/experience/ProfileGate.tsx`,
-			code: `${TREE}/frontend/src`,
-			test: `${BLOB}/frontend/src/components/experience/ProfileGate.test.tsx`,
+			run: "/raio-x",
+			code: `${BLOB}/frontend/src/components/xray/XRayPlayground.tsx`,
+			test: `${BLOB}/frontend/src/lib/xray.test.ts`,
 		},
 	},
 	observabilidade: {

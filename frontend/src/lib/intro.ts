@@ -1,6 +1,6 @@
 export const INTRO_KEY = "prova.introSeen";
 
-const SKIP_INTRO_PATTERN = "/resumo/?$";
+const SKIP_INTRO_PATTERN = "/(resumo|raio-x)/?$";
 
 export function shouldSkipIntro(pathname: string | null) {
 	return new RegExp(SKIP_INTRO_PATTERN).test(pathname ?? "");

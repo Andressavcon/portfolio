@@ -6,6 +6,7 @@ describe("shouldSkipIntro", () => {
 	it("skips the intro on the summary page in any language", () => {
 		expect(shouldSkipIntro("/pt/resumo")).toBe(true);
 		expect(shouldSkipIntro("/en/resumo/")).toBe(true);
+		expect(shouldSkipIntro("/es/raio-x")).toBe(true);
 	});
 
 	it("keeps the intro on the home page", () => {

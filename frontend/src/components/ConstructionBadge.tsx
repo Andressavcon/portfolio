@@ -60,9 +60,16 @@ function BadgeFace({
 }) {
 	return (
 		<>
-			<span aria-hidden className={`w-full ${stripe}`} style={{ backgroundImage: STRIPES }} />
+			<span
+				aria-hidden
+				className={`w-full ${stripe}`}
+				style={{ backgroundImage: STRIPES }}
+			/>
 			<span className={`flex items-center gap-2 ${padding}`}>
-				<span aria-hidden className="h-2 w-2 rounded-full bg-brand-charcoal motion-safe:animate-pulse" />
+				<span
+					aria-hidden
+					className="h-2 w-2 rounded-full bg-brand-charcoal motion-safe:animate-pulse"
+				/>
 				{children}
 				<span
 					aria-hidden
@@ -81,7 +88,11 @@ function BadgeFace({
 					</svg>
 				</span>
 			</span>
-			<span aria-hidden className={`w-full ${stripe}`} style={{ backgroundImage: STRIPES }} />
+			<span
+				aria-hidden
+				className={`w-full ${stripe}`}
+				style={{ backgroundImage: STRIPES }}
+			/>
 		</>
 	);
 }
@@ -103,6 +114,8 @@ export function ConstructionChip() {
 	);
 }
 
+const FOCUS_PAGE = /\/raio-x\/?$/;
+
 function useFloatingVisible() {
 	const pathname = usePathname();
 	const [visible, setVisible] = useState(false);
@@ -120,7 +133,7 @@ function useFloatingVisible() {
 		return () => observer.disconnect();
 	}, [pathname]);
 
-	return visible;
+	return visible && !FOCUS_PAGE.test(pathname ?? "");
 }
 
 export function ConstructionBadge() {
