@@ -330,7 +330,7 @@ export function XRayPlayground() {
 				</button>
 			)}
 			<div
-				className={`${started ? "fixed inset-0 z-40 flex h-dvh" : "hidden"} flex-col overflow-clip bg-brand-charcoal lg:static lg:z-auto lg:grid lg:h-full lg:max-h-[52rem] lg:min-h-[26rem] lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1.15fr)_minmax(0,1fr)] lg:rounded-2xl lg:border lg:border-brand-line`}
+				className={`${started ? "fixed inset-0 z-40 flex h-dvh w-full max-w-[100vw]" : "hidden"} flex-col overflow-clip bg-brand-charcoal lg:static lg:z-auto lg:grid lg:h-full lg:max-h-[52rem] lg:min-h-[26rem] lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1.15fr)_minmax(0,1fr)] lg:rounded-2xl lg:border lg:border-brand-line`}
 			>
 				<div className="flex shrink-0 flex-col pt-[env(safe-area-inset-top)] lg:min-h-0 lg:shrink lg:border-r lg:border-brand-line lg:pt-0">
 					<div className="flex items-center gap-3 border-b border-brand-line px-4 py-2.5 lg:gap-4 lg:px-5 lg:py-3.5">

@@ -4,7 +4,6 @@ import { notFound } from "next/navigation";
 import { ClaimCounter } from "@/components/ClaimCounter";
 import { ClaimsReport } from "@/components/claims/ClaimsReport";
 import { ContactSection } from "@/components/contact/ContactSection";
-import { ConstructionToggle } from "@/components/experience/ConstructionToggle";
 import { CounterHelp } from "@/components/experience/CounterHelp";
 import { ProfileSwitcher } from "@/components/experience/ProfileSwitcher";
 import { HeroActions } from "@/components/hero/HeroActions";
@@ -23,10 +22,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 	const claims = await getClaims();
 
 	return (
-		<main className="flex min-h-screen flex-col">
+		<main className="flex min-h-screen flex-col overflow-x-clip">
 			<div className="flex min-h-svh flex-col">
 				<header className="shell flex items-center justify-between gap-4 pt-6">
-					<div className="flex items-center gap-3">
+					<div className="flex min-w-0 items-center gap-3">
 						<Image
 							src="/brand/av-logo.svg"
 							alt={t.home.logoAlt}
@@ -37,13 +36,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 						/>
 						<ConstructionChip />
 					</div>
-					<div className="flex items-center gap-5 md:gap-8">
+					<div className="flex shrink-0 items-center gap-5 md:gap-8">
 						<ProfileSwitcher
 							languages={
 								<LanguageSwitcher current={lang} label={t.languages.label} />
 							}
 						/>
-						<ConstructionToggle />
 						<div className="hidden sm:block">
 							<LanguageSwitcher current={lang} label={t.languages.label} />
 						</div>
@@ -85,12 +83,6 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 			<ClaimsReport claims={claims} />
 
 			<ContactSection />
-
-			<footer className="border-t border-brand-line">
-				<p className="shell py-3 font-mono text-xs text-brand-cyan">
-					{t.home.footer}
-				</p>
-			</footer>
 		</main>
 	);
 }

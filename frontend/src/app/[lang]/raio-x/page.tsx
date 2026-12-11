@@ -26,7 +26,7 @@ export default async function XRayPage({
 	const t = await getDictionary(lang);
 
 	return (
-		<main className="flex min-h-svh flex-col lg:h-svh">
+		<main className="flex min-h-svh flex-col overflow-x-clip lg:h-svh">
 			<header className="shell flex items-center justify-between gap-4 pt-6">
 				<Link
 					href={`/${lang}#ensaios`}
