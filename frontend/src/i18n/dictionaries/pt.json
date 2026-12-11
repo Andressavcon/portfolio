@@ -276,7 +276,7 @@
 		"doneTitle": "Botão pronto.",
 		"doneText": "Fácil, né? Cor, forma, tamanho, texto e profundidade. Cada escolha virou código de verdade.",
 		"verified": "Verificado",
-		"outText": "É o mesmo código do editor, linha por linha. Copie, cole num arquivo .html e abra: o seu botão vai estar lá.",
+		"outText": "Ajuste os valores no editor e copie: cole num arquivo .html, abra, e o seu botão vai estar lá.",
 		"copied": "Copiado",
 		"copiedNotice": "Código copiado para a área de transferência.",
 		"restart": "Montar outro",
@@ -291,6 +291,11 @@
 		"start": "Iniciar ensaio",
 		"close": "Sair do ensaio",
 		"linesShort_one": "{{count}} linha · 0 digitadas",
-		"linesShort_other": "{{count}} linhas · 0 digitadas"
+		"linesShort_other": "{{count}} linhas · 0 digitadas",
+		"freeMode": "✎ Modo livre",
+		"freeHint": "arraste os números ↔ · toque nas cores",
+		"tweaks_one": "{{count}} ajuste feito por você",
+		"tweaks_other": "{{count}} ajustes feitos por você",
+		"resetTweaks": "↺ Voltar ao meu botão"
 	}
 }
