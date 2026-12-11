@@ -228,48 +228,32 @@ function HexPicker({
 	order: number;
 	onChange: (hex: string) => void;
 }) {
-	const input = useRef<HTMLInputElement>(null);
-
-	function open() {
-		const element = input.current;
-		if (!element) return;
-		try {
-			element.showPicker();
-		} catch {
-			element.click();
-		}
-	}
-
 	return (
-		<>
-			<button
-				type="button"
-				onClick={open}
-				aria-label={`${label}: ${hex}`}
-				style={{ animationDelay: `${order * CASCADE_MS}ms` }}
-				className={`${hitArea} cursor-pointer`}
-			>
-				<span
-					aria-hidden
-					className="mr-1 inline-block h-2.5 w-2.5 rounded-[2px] align-middle ring-1 ring-white/25"
-					style={{ background: hex }}
-				/>
-				<span className="underline decoration-dashed decoration-1 underline-offset-4">
-					{hex}
-				</span>
-			</button>
-			<input
-				ref={input}
-				type="color"
-				tabIndex={-1}
+		<label
+			style={{ animationDelay: `${order * CASCADE_MS}ms` }}
+			className={`${hitArea} cursor-pointer has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-brand-amber`}
+		>
+			<span
 				aria-hidden
+				className="mr-1 inline-block h-2.5 w-2.5 rounded-[2px] align-middle ring-1 ring-white/25"
+				style={{ background: hex }}
+			/>
+			<span
+				aria-hidden
+				className="underline decoration-dashed decoration-1 underline-offset-4"
+			>
+				{hex}
+			</span>
+			<input
+				type="color"
+				aria-label={`${label}: ${hex}`}
 				value={hex.toLowerCase()}
 				onChange={(event) => {
 					if (isHex(event.target.value)) onChange(event.target.value);
 				}}
-				className="pointer-events-none inline-block size-0 border-0 p-0 align-top opacity-0"
+				className="absolute inset-0 h-full w-full cursor-pointer appearance-none border-0 p-0 opacity-0"
 			/>
-		</>
+		</label>
 	);
 }
 
