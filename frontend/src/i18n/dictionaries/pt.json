@@ -278,7 +278,6 @@
 		},
 		"textLabel": "Texto do botão",
 		"textPlaceholder": "Maré",
-		"write": "Escrever",
 		"textError": "Escreva pelo menos uma letra.",
 		"depthOn": "Ligar o 3D",
 		"next": "Próxima →",
@@ -305,6 +304,10 @@
 			"large": "Grande"
 		},
 		"copy": "Copiar código",
-		"edgeTag": "borda 6px"
+		"edgeTag": "borda 6px",
+		"start": "Iniciar ensaio",
+		"close": "Sair do ensaio",
+		"linesShort_one": "{{count}} linha · 0 digitadas",
+		"linesShort_other": "{{count}} linhas · 0 digitadas"
 	}
 }

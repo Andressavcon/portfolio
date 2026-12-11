@@ -1,310 +1,313 @@
 {
-  "home": {
-    "scroll": "Scroll to the tests",
-    "counter": "VERIFIED CLAIMS",
-    "titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
-    "titleLine2": "TEST IT.",
-    "subtitle": "Andressa Vargas Conrado — Full stack developer, Java + React.",
-    "start": "Start verifying",
-    "summary": "30-second summary",
-    "footer": "● UNDER CONSTRUCTION · VERSION 0.1",
-    "logoAlt": "AV monogram",
-    "tape": "Test area ✦ Step in and test it",
-    "scrollIdle": "{{count}} tests",
-    "scrollProgress": "{{verified}}/{{total}} verified"
-  },
-  "counterHelp": {
-    "everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
-    "title": "Verified claims",
-    "text1": "Every line of my résumé becomes an experiment that actually runs, on the real back end.",
-    "text2": "This counter shows how many you have already tested.",
-    "onSite": "Nobody trusts a building just because the blueprint looks good: there are tests, inspection reports and load tests. Same here."
-  },
-  "languages": {
-    "label": "Language"
-  },
-  "help": {
-    "everyday": "IN EVERYDAY LIFE",
-    "onSite": "ON SITE",
-    "label": "HELP",
-    "open": "Help",
-    "close": "Close help",
-    "docs": "SEE FULL DOCUMENTATION →",
-    "comingSoon": "FULL DOCUMENTATION COMING SOON"
-  },
-  "meta": {
-    "title": "Andressa Vargas Conrado — PROVA.",
-    "description": "Don't believe my résumé. Test it."
-  },
-  "experience": {
-    "viewAs": "View as",
-    "noProfile": "Choose",
-    "replayIntro": "Replay the intro",
-    "constructionMode": "Construction mode",
-    "skip": "Skip",
-    "question": "Who's there?",
-    "subtitle": "Choose how you'd like to see the site. You can switch anytime.",
-    "profiles": {
-      "quick": {
-        "short": "30s",
-        "title": "I have 30 seconds",
-        "description": "Straight to the point: the essentials, with proof one click away.",
-        "texture": "SUMMARY · PROOF · CONTACT"
-      },
-      "dev": {
-        "short": "Dev",
-        "title": "I'm a dev",
-        "description": "Code, endpoints, tests and architecture decisions.",
-        "texture": "ENDPOINTS · TESTS · CODE · LOGS"
-      },
-      "curious": {
-        "short": "Curious",
-        "title": "I'm curious",
-        "description": "Simple explanations, with everyday examples.",
-        "texture": "EVERYDAY · NO JARGON · EXAMPLES"
-      }
-    },
-    "intro": "Pick a profile above, and I'll tailor the explanations for you.",
-    "intro_quick": "Got it. Straight to the essentials: the claim, the proof and where to test it.",
-    "intro_dev": "Welcome. For each claim you'll see the endpoint, the code on GitHub and the test that covers it.",
-    "intro_curious": "So glad you're here! I'll explain everything with everyday examples, no jargon."
-  },
-  "claimsSection": {
-    "eyebrow": "Test report",
-    "title": "{{count}} claims.",
-    "titleAccent": "Pick one.",
-    "intro": "Every line of my résumé became a test. The available ones run on the real system.",
-    "status": {
-      "available": "Available",
-      "soon": "Coming soon",
-      "verified": "Verified"
-    },
-    "run": "Run test",
-    "code": "Code",
-    "endpoint": "Endpoint",
-    "test": "Test",
-    "soonNote": "Test under construction. Coming soon.",
-    "intro_quick": "Ready ones come first. The rest is under construction, tucked in the drawer.",
-    "startHere_one": "Start here · {{count}} test ready",
-    "startHere_other": "Start here · {{count}} tests ready",
-    "moreComing_one": "+ {{count}} test on the way",
-    "moreComing_other": "+ {{count}} tests on the way",
-    "hideComing": "Hide the ones under construction",
-    "analogyLabel": "🏗️ On the job site"
-  },
-  "claims": {
-    "api-rest": {
-      "title": "REST APIs",
-      "method": "Open Swagger and make a real call to the live API.",
-      "method_quick": "API live, with open documentation. Click and make a real call in 10 seconds.",
-      "method_dev": "Java 21 + Spring Boot 4 in layers (controller → service → repository), JPA with ddl-auto validate, schema versioned with Flyway, record DTOs, public Swagger and per-IP rate limiting with Bucket4j.",
-      "method_curious": "It's the system's order counter: the site asks for information, the API fetches it from the database and returns it organized. Press and place a real order.",
-      "analogy": "The job site front desk: you place the order, the engineer checks it and the storeroom hands over the part."
-    },
-    "fila-estados": {
-      "title": "Queue + state machine",
-      "method": "Fire a job, follow each state and make it fail on purpose.",
-      "analogy": "The line of concrete trucks: each one waits its turn and, if the pump jams, goes back in line without losing the load."
-    },
-    "versoes-envers": {
-      "title": "Versions and rollback",
-      "method": "Edit a text, compare versions and go back in time.",
-      "analogy": "The drawing revisions: R0, R1, R2. None gets thrown away, and you can go back to any of them."
-    },
-    "seguranca-rbac": {
-      "title": "Security and roles",
-      "method": "Switch roles and watch the API answer 403 when it should.",
-      "analogy": "The job site badge: visitors look, the foreman works and only the engineer signs off."
-    },
-    "ia-glossario": {
-      "title": "AI with glossary",
-      "method": "Translate a technical sentence without and with a glossary, side by side.",
-      "analogy": "The translator who gets the technical glossary before translating the project."
-    },
-    "similaridade": {
-      "title": "Semantic similarity",
-      "method": "Compare two texts and see how similar they are.",
-      "analogy": "Two specifications written by different people that describe the same slab."
-    },
-    "relatorios": {
-      "title": "Reports in PDF and Excel",
-      "method": "Generate a report and download it as PDF or Excel, built on the fly by the back end.",
-      "analogy": "The inspection report issued on the spot: ready, formatted and yours to take."
-    },
-    "agendamento": {
-      "title": "Scheduled tasks",
-      "method": "See the next run and the history of the latest ones.",
-      "analogy": "Concrete curing: there is a set time to water it, and nobody has to remember."
-    },
-    "front-end": {
-      "title": "Polished front-end",
-      "method": "You're in it: switch language, profile and construction mode, then see the code.",
-      "method_quick": "This site is the proof: 3 languages, 3 visitor profiles and tests. Switch the language and see.",
-      "method_dev": "Next.js 16 (App Router) + TypeScript + Tailwind v4, Server Components with revalidate and fallback, i18next with per-profile context, Popover API, accessibility and reduced motion, tested with Vitest + Testing Library.",
-      "method_curious": "It's the facade and the finishing touches: everything you see and touch here. Switch the language at the top and notice the text changes for you.",
-      "analogy": "The facade and the finishing: what everyone sees and touches."
-    },
-    "observabilidade": {
-      "title": "Observability",
-      "method": "See the log your click just generated.",
-      "analogy": "The site log: everything that happened, with date and time, to understand a problem later."
-    },
-    "testes": {
-      "title": "Automated tests",
-      "method": "Open the pipeline and watch the tests run on every commit.",
-      "method_quick": "Automated tests run on every change. See the latest result.",
-      "method_dev": "JUnit 5 + MockMvc on the back end and Vitest + Testing Library on the front end, running on GitHub Actions on every push. Testcontainers arrives with the queue phase.",
-      "method_curious": "It's the inspection before handover: on every change, a robot checks that nothing broke. See the list of inspections.",
-      "analogy": "The concrete test sample: nothing goes into the structure without passing the test."
-    },
-    "docker-ci-cd": {
-      "title": "Docker and CI/CD",
-      "method": "Check the API health and the pipeline that deployed it.",
-      "method_quick": "Every change is tested and shipped to the cloud on its own. See the API live.",
-      "method_dev": "Multi-stage Dockerfile, image on GHCR, SSH deploy to a Google Cloud VM via GitHub Actions, HTTPS with Caddy and a health check at the end of the pipeline.",
-      "method_curious": "It's the site's conveyor belt: when I finish a part, it's tested, packed and delivered to the server without me carrying anything by hand. See the server responding.",
-      "analogy": "The precast piece: it leaves the factory ready and is assembled the same way on any site."
-    }
-  },
-  "contact": {
-    "eyebrow": "Next step →",
-    "titleLine1": "Any questions?",
-    "titleLine2": "Let's talk.",
-    "email": "Email",
-    "copy": "Copy",
-    "copyHint": "Tap the email to copy it",
-    "opensNewTab": "Opens in a new tab",
-    "emailCopiedTitle": "Email copied",
-    "copiedNotice": "Email copied to the clipboard.",
-    "tapeLabel": "Contact ✦ Area cleared"
-  },
-  "summary": {
-    "metaTitle": "30-second summary — Andressa Vargas Conrado",
-    "metaDescription": "Java + React full stack developer: experience, stack, verified tests and résumé in PDF.",
-    "back": "Back to the site",
-    "eyebrow": "Summary · 30 s",
-    "years_one": "{{count}} year.",
-    "years_other": "{{count}} years.",
-    "roleAt": "Full stack at {{company}}",
-    "role": "Full stack",
-    "stackTitle": "Java + React.",
-    "stackDetail": "Spring · Next · PostgreSQL",
-    "edgeTitle": "From database to screen.",
-    "edgeDetail": "I came from civil engineering",
-    "quote": "I plan before I build and always deliver a little more than asked.",
-    "download": "Download résumé (PDF)",
-    "provenTitle": "Proven live",
-    "pending_one": "+ {{count}} more test on the way",
-    "pending_other": "+ {{count}} more tests on the way",
-    "seeAll": "See all tests",
-    "contactTitle": "Contact"
-  },
-  "construction": {
-    "badge": "Under construction",
-    "badgeShort": "Build",
-    "title": "Construction board",
-    "version": "PROVA. · version 0.1",
-    "startedAt": "Started",
-    "owner": "Lead engineer",
-    "ownerName": "Andressa Vargas Conrado",
-    "claimsLive": "Tests live",
-    "progress": "Progress",
-    "progressValue": "{{done}} of {{total}} h · {{percent}}%",
-    "hoursNote": "Hours logged in Git + estimate of what's left",
-    "doing": "In progress",
-    "next": "Next delivery",
-    "countdown": "{{days}} d · {{hours}} h",
-    "finish": "Expected completion",
-    "allStages": "See all stages",
-    "close": "Close",
-    "stages": {
-      "foundation": "Foundation, server and pages",
-      "summary": "Final page touches",
-      "xrayFront": "X-Ray: build your button",
-      "xrayBack": "X-Ray: the data's journey",
-      "queue": "Queue + state machine",
-      "versioningRbac": "Versions and access roles",
-      "launch": "MVP launch",
-      "ai": "AI with glossary and similarity",
-      "reportsSchedule": "Reports and scheduled tasks",
-      "keycloakAdmin": "Login and admin panel",
-      "observability": "Observability",
-      "polish": "Finishing: 3D and system blueprint"
-    }
-  },
-  "xray": {
-    "metaTitle": "X-Ray — build a button and see the code",
-    "metaDescription": "Build a button in 5 missions and watch every line of code appear live.",
-    "back": "Back to the tests",
-    "pageEyebrow": "Test 09 · Front end",
-    "title": "Build a button.",
-    "titleAccent": "See the code.",
-    "intro": "Five missions, zero lines typed. With each choice, the code appears and the button changes right away.",
-    "eyebrow": "🩻 X-Ray",
-    "missionOf": "Mission {{current}} of {{total}}",
-    "defaultText": "Button",
-    "missions": {
-      "color": {
-        "title": "Pick a color",
-        "description": "Choose the paint. One line of code colors the whole button."
-      },
-      "shape": {
-        "title": "Pick a shape",
-        "description": "Sharp corner, rounded or pill. Only one number changes."
-      },
-      "size": {
-        "title": "Pick a size",
-        "description": "More or less space inside the button. It's a single line: the padding."
-      },
-      "text": {
-        "title": "Write the label",
-        "description": "What shows on the button. It can be your nickname."
-      },
-      "depth": {
-        "title": "Add depth",
-        "description": "A real button has an edge and a shadow, and it sinks when you press it. Press it and feel it."
-      }
-    },
-    "colors": {
-      "lime": "Lime",
-      "amber": "Amber",
-      "coral": "Coral",
-      "ivory": "Ivory"
-    },
-    "shapes": {
-      "square": "Square",
-      "rounded": "Rounded",
-      "pill": "Pill"
-    },
-    "textLabel": "Button label",
-    "textPlaceholder": "Tide",
-    "write": "Write",
-    "textError": "Type at least one letter.",
-    "depthOn": "Turn on 3D",
-    "next": "Next →",
-    "stampAction": "Stamp it ✓",
-    "file": "button.css",
-    "result": "Result",
-    "hintTap": "tap the button",
-    "hintPress": "press the button and feel it",
-    "lines_one": "{{count}} line written",
-    "lines_other": "{{count}} lines written",
-    "typed": "0 typed by you",
-    "doneEyebrow": "Missions complete",
-    "doneTitle": "Button ready.",
-    "doneText": "Easy, right? Color, shape, size, label and depth. Every choice became real code.",
-    "verified": "Verified",
-    "outText": "It's the same code as the editor, line by line. Copy it, paste it into an .html file and open it: your button will be there.",
-    "copied": "Copied",
-    "copiedNotice": "Code copied to the clipboard.",
-    "restart": "Build another",
-    "fileFull": "button.html",
-    "sizes": {
-      "small": "Small",
-      "medium": "Medium",
-      "large": "Large"
-    },
-    "copy": "Copy code",
-    "edgeTag": "6px edge"
-  }
+	"home": {
+		"scroll": "Scroll to the tests",
+		"counter": "VERIFIED CLAIMS",
+		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
+		"titleLine2": "TEST IT.",
+		"subtitle": "Andressa Vargas Conrado — Full stack developer, Java + React.",
+		"start": "Start verifying",
+		"summary": "30-second summary",
+		"footer": "● UNDER CONSTRUCTION · VERSION 0.1",
+		"logoAlt": "AV monogram",
+		"tape": "Test area ✦ Step in and test it",
+		"scrollIdle": "{{count}} tests",
+		"scrollProgress": "{{verified}}/{{total}} verified"
+	},
+	"counterHelp": {
+		"everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
+		"title": "Verified claims",
+		"text1": "Every line of my résumé becomes an experiment that actually runs, on the real back end.",
+		"text2": "This counter shows how many you have already tested.",
+		"onSite": "Nobody trusts a building just because the blueprint looks good: there are tests, inspection reports and load tests. Same here."
+	},
+	"languages": {
+		"label": "Language"
+	},
+	"help": {
+		"everyday": "IN EVERYDAY LIFE",
+		"onSite": "ON SITE",
+		"label": "HELP",
+		"open": "Help",
+		"close": "Close help",
+		"docs": "SEE FULL DOCUMENTATION →",
+		"comingSoon": "FULL DOCUMENTATION COMING SOON"
+	},
+	"meta": {
+		"title": "Andressa Vargas Conrado — PROVA.",
+		"description": "Don't believe my résumé. Test it."
+	},
+	"experience": {
+		"viewAs": "View as",
+		"noProfile": "Choose",
+		"replayIntro": "Replay the intro",
+		"constructionMode": "Construction mode",
+		"skip": "Skip",
+		"question": "Who's there?",
+		"subtitle": "Choose how you'd like to see the site. You can switch anytime.",
+		"profiles": {
+			"quick": {
+				"short": "30s",
+				"title": "I have 30 seconds",
+				"description": "Straight to the point: the essentials, with proof one click away.",
+				"texture": "SUMMARY · PROOF · CONTACT"
+			},
+			"dev": {
+				"short": "Dev",
+				"title": "I'm a dev",
+				"description": "Code, endpoints, tests and architecture decisions.",
+				"texture": "ENDPOINTS · TESTS · CODE · LOGS"
+			},
+			"curious": {
+				"short": "Curious",
+				"title": "I'm curious",
+				"description": "Simple explanations, with everyday examples.",
+				"texture": "EVERYDAY · NO JARGON · EXAMPLES"
+			}
+		},
+		"intro": "Pick a profile above, and I'll tailor the explanations for you.",
+		"intro_quick": "Got it. Straight to the essentials: the claim, the proof and where to test it.",
+		"intro_dev": "Welcome. For each claim you'll see the endpoint, the code on GitHub and the test that covers it.",
+		"intro_curious": "So glad you're here! I'll explain everything with everyday examples, no jargon."
+	},
+	"claimsSection": {
+		"eyebrow": "Test report",
+		"title": "{{count}} claims.",
+		"titleAccent": "Pick one.",
+		"intro": "Every line of my résumé became a test. The available ones run on the real system.",
+		"status": {
+			"available": "Available",
+			"soon": "Coming soon",
+			"verified": "Verified"
+		},
+		"run": "Run test",
+		"code": "Code",
+		"endpoint": "Endpoint",
+		"test": "Test",
+		"soonNote": "Test under construction. Coming soon.",
+		"intro_quick": "Ready ones come first. The rest is under construction, tucked in the drawer.",
+		"startHere_one": "Start here · {{count}} test ready",
+		"startHere_other": "Start here · {{count}} tests ready",
+		"moreComing_one": "+ {{count}} test on the way",
+		"moreComing_other": "+ {{count}} tests on the way",
+		"hideComing": "Hide the ones under construction",
+		"analogyLabel": "🏗️ On the job site"
+	},
+	"claims": {
+		"api-rest": {
+			"title": "REST APIs",
+			"method": "Open Swagger and make a real call to the live API.",
+			"method_quick": "API live, with open documentation. Click and make a real call in 10 seconds.",
+			"method_dev": "Java 21 + Spring Boot 4 in layers (controller → service → repository), JPA with ddl-auto validate, schema versioned with Flyway, record DTOs, public Swagger and per-IP rate limiting with Bucket4j.",
+			"method_curious": "It's the system's order counter: the site asks for information, the API fetches it from the database and returns it organized. Press and place a real order.",
+			"analogy": "The job site front desk: you place the order, the engineer checks it and the storeroom hands over the part."
+		},
+		"fila-estados": {
+			"title": "Queue + state machine",
+			"method": "Fire a job, follow each state and make it fail on purpose.",
+			"analogy": "The line of concrete trucks: each one waits its turn and, if the pump jams, goes back in line without losing the load."
+		},
+		"versoes-envers": {
+			"title": "Versions and rollback",
+			"method": "Edit a text, compare versions and go back in time.",
+			"analogy": "The drawing revisions: R0, R1, R2. None gets thrown away, and you can go back to any of them."
+		},
+		"seguranca-rbac": {
+			"title": "Security and roles",
+			"method": "Switch roles and watch the API answer 403 when it should.",
+			"analogy": "The job site badge: visitors look, the foreman works and only the engineer signs off."
+		},
+		"ia-glossario": {
+			"title": "AI with glossary",
+			"method": "Translate a technical sentence without and with a glossary, side by side.",
+			"analogy": "The translator who gets the technical glossary before translating the project."
+		},
+		"similaridade": {
+			"title": "Semantic similarity",
+			"method": "Compare two texts and see how similar they are.",
+			"analogy": "Two specifications written by different people that describe the same slab."
+		},
+		"relatorios": {
+			"title": "Reports in PDF and Excel",
+			"method": "Generate a report and download it as PDF or Excel, built on the fly by the back end.",
+			"analogy": "The inspection report issued on the spot: ready, formatted and yours to take."
+		},
+		"agendamento": {
+			"title": "Scheduled tasks",
+			"method": "See the next run and the history of the latest ones.",
+			"analogy": "Concrete curing: there is a set time to water it, and nobody has to remember."
+		},
+		"front-end": {
+			"title": "Polished front-end",
+			"method": "You're in it: switch language, profile and construction mode, then see the code.",
+			"method_quick": "This site is the proof: 3 languages, 3 visitor profiles and tests. Switch the language and see.",
+			"method_dev": "Next.js 16 (App Router) + TypeScript + Tailwind v4, Server Components with revalidate and fallback, i18next with per-profile context, Popover API, accessibility and reduced motion, tested with Vitest + Testing Library.",
+			"method_curious": "It's the facade and the finishing touches: everything you see and touch here. Switch the language at the top and notice the text changes for you.",
+			"analogy": "The facade and the finishing: what everyone sees and touches."
+		},
+		"observabilidade": {
+			"title": "Observability",
+			"method": "See the log your click just generated.",
+			"analogy": "The site log: everything that happened, with date and time, to understand a problem later."
+		},
+		"testes": {
+			"title": "Automated tests",
+			"method": "Open the pipeline and watch the tests run on every commit.",
+			"method_quick": "Automated tests run on every change. See the latest result.",
+			"method_dev": "JUnit 5 + MockMvc on the back end and Vitest + Testing Library on the front end, running on GitHub Actions on every push. Testcontainers arrives with the queue phase.",
+			"method_curious": "It's the inspection before handover: on every change, a robot checks that nothing broke. See the list of inspections.",
+			"analogy": "The concrete test sample: nothing goes into the structure without passing the test."
+		},
+		"docker-ci-cd": {
+			"title": "Docker and CI/CD",
+			"method": "Check the API health and the pipeline that deployed it.",
+			"method_quick": "Every change is tested and shipped to the cloud on its own. See the API live.",
+			"method_dev": "Multi-stage Dockerfile, image on GHCR, SSH deploy to a Google Cloud VM via GitHub Actions, HTTPS with Caddy and a health check at the end of the pipeline.",
+			"method_curious": "It's the site's conveyor belt: when I finish a part, it's tested, packed and delivered to the server without me carrying anything by hand. See the server responding.",
+			"analogy": "The precast piece: it leaves the factory ready and is assembled the same way on any site."
+		}
+	},
+	"contact": {
+		"eyebrow": "Next step →",
+		"titleLine1": "Any questions?",
+		"titleLine2": "Let's talk.",
+		"email": "Email",
+		"copy": "Copy",
+		"copyHint": "Tap the email to copy it",
+		"opensNewTab": "Opens in a new tab",
+		"emailCopiedTitle": "Email copied",
+		"copiedNotice": "Email copied to the clipboard.",
+		"tapeLabel": "Contact ✦ Area cleared"
+	},
+	"summary": {
+		"metaTitle": "30-second summary — Andressa Vargas Conrado",
+		"metaDescription": "Java + React full stack developer: experience, stack, verified tests and résumé in PDF.",
+		"back": "Back to the site",
+		"eyebrow": "Summary · 30 s",
+		"years_one": "{{count}} year.",
+		"years_other": "{{count}} years.",
+		"roleAt": "Full stack at {{company}}",
+		"role": "Full stack",
+		"stackTitle": "Java + React.",
+		"stackDetail": "Spring · Next · PostgreSQL",
+		"edgeTitle": "From database to screen.",
+		"edgeDetail": "I came from civil engineering",
+		"quote": "I plan before I build and always deliver a little more than asked.",
+		"download": "Download résumé (PDF)",
+		"provenTitle": "Proven live",
+		"pending_one": "+ {{count}} more test on the way",
+		"pending_other": "+ {{count}} more tests on the way",
+		"seeAll": "See all tests",
+		"contactTitle": "Contact"
+	},
+	"construction": {
+		"badge": "Under construction",
+		"badgeShort": "Build",
+		"title": "Construction board",
+		"version": "PROVA. · version 0.1",
+		"startedAt": "Started",
+		"owner": "Lead engineer",
+		"ownerName": "Andressa Vargas Conrado",
+		"claimsLive": "Tests live",
+		"progress": "Progress",
+		"progressValue": "{{done}} of {{total}} h · {{percent}}%",
+		"hoursNote": "Hours logged in Git + estimate of what's left",
+		"doing": "In progress",
+		"next": "Next delivery",
+		"countdown": "{{days}} d · {{hours}} h",
+		"finish": "Expected completion",
+		"allStages": "See all stages",
+		"close": "Close",
+		"stages": {
+			"foundation": "Foundation, server and pages",
+			"summary": "Final page touches",
+			"xrayFront": "X-Ray: build your button",
+			"xrayBack": "X-Ray: the data's journey",
+			"queue": "Queue + state machine",
+			"versioningRbac": "Versions and access roles",
+			"launch": "MVP launch",
+			"ai": "AI with glossary and similarity",
+			"reportsSchedule": "Reports and scheduled tasks",
+			"keycloakAdmin": "Login and admin panel",
+			"observability": "Observability",
+			"polish": "Finishing: 3D and system blueprint"
+		}
+	},
+	"xray": {
+		"metaTitle": "X-Ray — build a button and see the code",
+		"metaDescription": "Build a button in 5 missions and watch every line of code appear live.",
+		"back": "Back to the tests",
+		"pageEyebrow": "Test 09 · Front end",
+		"title": "Build a button.",
+		"titleAccent": "See the code.",
+		"intro": "Five missions, zero lines typed. With each choice, the code appears and the button changes right away.",
+		"eyebrow": "🩻 X-Ray",
+		"missionOf": "Mission {{current}} of {{total}}",
+		"defaultText": "Button",
+		"missions": {
+			"color": {
+				"title": "Pick a color",
+				"description": "Choose the paint. One line of code colors the whole button."
+			},
+			"shape": {
+				"title": "Pick a shape",
+				"description": "Sharp corner, rounded or pill. Only one number changes."
+			},
+			"size": {
+				"title": "Pick a size",
+				"description": "More or less space inside the button. It's a single line: the padding."
+			},
+			"text": {
+				"title": "Write the label",
+				"description": "What shows on the button. It can be your nickname."
+			},
+			"depth": {
+				"title": "Add depth",
+				"description": "A real button has an edge and a shadow, and it sinks when you press it. Press it and feel it."
+			}
+		},
+		"colors": {
+			"lime": "Lime",
+			"amber": "Amber",
+			"coral": "Coral",
+			"ivory": "Ivory"
+		},
+		"shapes": {
+			"square": "Square",
+			"rounded": "Rounded",
+			"pill": "Pill"
+		},
+		"textLabel": "Button label",
+		"textPlaceholder": "Tide",
+		"textError": "Type at least one letter.",
+		"depthOn": "Turn on 3D",
+		"next": "Next →",
+		"stampAction": "Stamp it ✓",
+		"file": "button.css",
+		"result": "Result",
+		"hintTap": "tap the button",
+		"hintPress": "press the button and feel it",
+		"lines_one": "{{count}} line written",
+		"lines_other": "{{count}} lines written",
+		"typed": "0 typed by you",
+		"doneEyebrow": "Missions complete",
+		"doneTitle": "Button ready.",
+		"doneText": "Easy, right? Color, shape, size, label and depth. Every choice became real code.",
+		"verified": "Verified",
+		"outText": "It's the same code as the editor, line by line. Copy it, paste it into an .html file and open it: your button will be there.",
+		"copied": "Copied",
+		"copiedNotice": "Code copied to the clipboard.",
+		"restart": "Build another",
+		"fileFull": "button.html",
+		"sizes": {
+			"small": "Small",
+			"medium": "Medium",
+			"large": "Large"
+		},
+		"copy": "Copy code",
+		"edgeTag": "6px edge",
+		"start": "Start the test",
+		"close": "Leave the test",
+		"linesShort_one": "{{count}} line · 0 typed",
+		"linesShort_other": "{{count}} lines · 0 typed"
+	}
 }

@@ -43,13 +43,13 @@ export default async function XRayPage({
 				/>
 			</header>
 
-			<section className="shell flex flex-1 flex-col pt-8 pb-3 lg:min-h-0 lg:pt-5 lg:pb-6">
+			<section className="shell flex flex-1 flex-col justify-center pt-8 pb-16 lg:min-h-0 lg:justify-start lg:pt-5 lg:pb-6">
 				<div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
 					<div>
 						<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
 							{t.xray.pageEyebrow}
 						</p>
-						<h1 className="mt-3 font-display text-[clamp(1.75rem,4vw,3rem)] leading-[0.95] font-medium uppercase tracking-tight">
+						<h1 className="mt-3 font-display text-[2.6rem] md:text-6xl lg:text-[clamp(1.75rem,4vw,3rem)] leading-[0.95] font-medium uppercase tracking-tight">
 							{t.xray.title}
 							<span className="block text-brand-mist">
 								{t.xray.titleAccent}
@@ -60,7 +60,7 @@ export default async function XRayPage({
 						{t.xray.intro}
 					</p>
 				</div>
-				<div className="mt-6 lg:mt-6 lg:min-h-0 lg:flex-1">
+				<div className="mt-10 lg:mt-6 lg:min-h-0 lg:flex-1">
 					<XRayPlayground />
 				</div>
 			</section>

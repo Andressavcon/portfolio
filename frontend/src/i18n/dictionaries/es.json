@@ -278,7 +278,6 @@
 		},
 		"textLabel": "Texto del botón",
 		"textPlaceholder": "Marea",
-		"write": "Escribir",
 		"textError": "Escribe al menos una letra.",
 		"depthOn": "Activar el 3D",
 		"next": "Siguiente →",
@@ -305,6 +304,10 @@
 			"large": "Grande"
 		},
 		"copy": "Copiar código",
-		"edgeTag": "borde 6px"
+		"edgeTag": "borde 6px",
+		"start": "Iniciar el ensayo",
+		"close": "Salir del ensayo",
+		"linesShort_one": "{{count}} línea · 0 escritas",
+		"linesShort_other": "{{count}} líneas · 0 escritas"
 	}
 }
