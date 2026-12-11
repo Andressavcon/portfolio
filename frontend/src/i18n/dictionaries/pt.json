@@ -293,9 +293,14 @@
 		"linesShort_one": "{{count}} linha · 0 digitadas",
 		"linesShort_other": "{{count}} linhas · 0 digitadas",
 		"freeMode": "✎ Modo livre",
-		"freeHint": "arraste os números ↔ · toque nas cores",
+		"freeHint": "arraste ↔ · toque na cor",
 		"tweaks_one": "{{count}} ajuste feito por você",
 		"tweaks_other": "{{count}} ajustes feitos por você",
-		"resetTweaks": "↺ Voltar ao meu botão"
+		"resetTweaks": "↺ Voltar ao meu botão",
+		"freeInviteTitle": "Mexer no código à mão",
+		"freeInviteText": "arraste os números, troque as cores",
+		"freeDone": "Pronto ✓",
+		"freeOn": "Modo livre ativado",
+		"freeOff": "Modo livre desativado"
 	}
 }

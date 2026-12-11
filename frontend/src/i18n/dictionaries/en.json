@@ -293,9 +293,14 @@
 		"linesShort_one": "{{count}} line · 0 typed",
 		"linesShort_other": "{{count}} lines · 0 typed",
 		"freeMode": "✎ Free mode",
-		"freeHint": "drag the numbers ↔ · tap the colors",
+		"freeHint": "drag ↔ · tap a color",
 		"tweaks_one": "{{count}} tweak by you",
 		"tweaks_other": "{{count}} tweaks by you",
-		"resetTweaks": "↺ Back to my button"
+		"resetTweaks": "↺ Back to my button",
+		"freeInviteTitle": "Tweak the code by hand",
+		"freeInviteText": "drag the numbers, swap the colors",
+		"freeDone": "Done ✓",
+		"freeOn": "Free mode on",
+		"freeOff": "Free mode off"
 	}
 }
