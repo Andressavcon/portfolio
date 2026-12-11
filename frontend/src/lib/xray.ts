@@ -42,12 +42,15 @@ export const DEFAULT_PADDING = "14px 38px";
 
 export const XRAY_TEXT_MAX = 16;
 
+export type XrayTweaks = Record<string, string>;
+
 export type XrayState = {
 	color: XrayColor | null;
 	shape: XrayShape | null;
 	size: XraySize | null;
 	text: string;
 	depth: boolean;
+	tweaks: XrayTweaks;
 };
 
 export type XrayGroup = "color" | "shape" | "size" | "depth";
@@ -59,6 +62,49 @@ export type XrayLine =
 
 export function cleanText(value: string) {
 	return value.trim().slice(0, XRAY_TEXT_MAX);
+}
+
+const PX = /-?\d+px/g;
+const HEX_ANY = /#[0-9a-f]{6}/gi;
+
+export function isHex(value: string) {
+	return /^#[0-9a-f]{6}$/i.test(value);
+}
+
+export function pxNumbers(value: string) {
+	return [...value.matchAll(PX)].map((match) => parseInt(match[0], 10));
+}
+
+export function nudgePx(
+	value: string,
+	index: number,
+	delta: number,
+	min = 0,
+	max = 999,
+) {
+	let position = -1;
+	return value.replace(PX, (match) => {
+		position += 1;
+		if (position !== index) return match;
+		const next = Math.min(max, Math.max(min, parseInt(match, 10) + delta));
+		return `${next}px`;
+	});
+}
+
+export function replaceHex(value: string, hex: string) {
+	if (!isHex(hex)) return value;
+	return value.replace(HEX_ANY, hex.toLowerCase());
+}
+
+export function firstHex(value: string) {
+	return value.match(HEX_ANY)?.[0] ?? null;
+}
+
+const shapeOf = (value: string) =>
+	value.replace(PX, "0px").replace(HEX_ANY, "#000000");
+
+export function tweakKey(selector: string, property: string) {
+	return `${selector} ${property}`;
 }
 
 const decl = (
@@ -73,6 +119,45 @@ const decl = (
 });
 
 export function cssLines(state: XrayState): XrayLine[] {
+	return applyTweaks(baseLines(state), state.tweaks);
+}
+
+function applyTweaks(lines: XrayLine[], tweaks: XrayTweaks): XrayLine[] {
+	let selector = "";
+	let edge: string | null = null;
+	return lines.map((line) => {
+		if (line.kind === "open") selector = line.selector;
+		if (line.kind !== "decl") return line;
+		const tweak = tweaks[tweakKey(selector, line.property)];
+		let value =
+			tweak !== undefined && shapeOf(tweak) === shapeOf(line.value)
+				? tweak
+				: line.value;
+		if (line.property === "box-shadow") {
+			if (edge) value = replaceHex(value, edge);
+			else edge = firstHex(value);
+		}
+		return value === line.value ? line : { ...line, value };
+	});
+}
+
+export function countTweaks(state: XrayState) {
+	const base = baseLines(state);
+	const tweaked = cssLines(state);
+	let selector = "";
+	return base.filter((line, index) => {
+		if (line.kind === "open") selector = line.selector;
+		const after = tweaked[index];
+		return (
+			line.kind === "decl" &&
+			after.kind === "decl" &&
+			tweakKey(selector, line.property) in state.tweaks &&
+			after.value !== line.value
+		);
+	}).length;
+}
+
+function baseLines(state: XrayState): XrayLine[] {
 	const edge = state.color?.edge ?? "#555555";
 	const lines: XrayLine[] = [
 		{ kind: "open", selector: ".botao" },

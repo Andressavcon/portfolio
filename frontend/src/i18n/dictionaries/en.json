@@ -276,7 +276,7 @@
 		"doneTitle": "Button ready.",
 		"doneText": "Easy, right? Color, shape, size, label and depth. Every choice became real code.",
 		"verified": "Verified",
-		"outText": "It's the same code as the editor, line by line. Copy it, paste it into an .html file and open it: your button will be there.",
+		"outText": "Tweak the values in the editor, then copy: paste it into an .html file, open it, and your button will be there.",
 		"copied": "Copied",
 		"copiedNotice": "Code copied to the clipboard.",
 		"restart": "Build another",
@@ -291,6 +291,11 @@
 		"start": "Start the test",
 		"close": "Leave the test",
 		"linesShort_one": "{{count}} line · 0 typed",
-		"linesShort_other": "{{count}} lines · 0 typed"
+		"linesShort_other": "{{count}} lines · 0 typed",
+		"freeMode": "✎ Free mode",
+		"freeHint": "drag the numbers ↔ · tap the colors",
+		"tweaks_one": "{{count}} tweak by you",
+		"tweaks_other": "{{count}} tweaks by you",
+		"resetTweaks": "↺ Back to my button"
 	}
 }

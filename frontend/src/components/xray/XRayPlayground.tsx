@@ -19,8 +19,14 @@ import {
 	XRAY_TEXT_MAX,
 	buildSource,
 	cleanText,
+	countTweaks,
 	cssLines,
-	type XrayGroup,
+	firstHex,
+	isHex,
+	nudgePx,
+	pxNumbers,
+	replaceHex,
+	tweakKey,
 	type XrayLine,
 	type XrayState,
 } from "@/lib/xray";
@@ -29,11 +35,23 @@ const CLAIM_SLUG = "front-end";
 const HIGHLIGHT_MS = 1100;
 const COPIED_MS = 2000;
 const MOBILE = "(max-width: 1023px)";
-
-type Highlight = XrayGroup | "text";
+const DRAG_PX = 3;
+const LIMITS: Record<string, [number, number]> = {
+	padding: [0, 120],
+	"box-shadow": [0, 40],
+	transform: [-40, 40],
+};
+const TOKEN = /(-?\d+px|#[0-9a-f]{6})/i;
 
 function initialState(text: string): XrayState {
-	return { color: null, shape: null, size: null, text, depth: false };
+	return {
+		color: null,
+		shape: null,
+		size: null,
+		text,
+		depth: false,
+		tweaks: {},
+	};
 }
 
 function Choice({
@@ -72,7 +90,7 @@ function CodeLine({
 }) {
 	return (
 		<div
-			className={`flex border-l-2 px-2.5 transition-colors lg:px-3.5 duration-[1400ms] motion-reduce:transition-none ${
+			className={`flex items-baseline border-l-2 px-2.5 transition-colors lg:px-3.5 duration-[1400ms] motion-reduce:transition-none ${
 				fresh ? "border-brand-lime bg-brand-lime/10" : "border-transparent"
 			}`}
 			data-fresh={fresh || undefined}
@@ -116,6 +134,163 @@ function ColorValue({ value }: { value: string }) {
 	);
 }
 
+const hitArea =
+	"inline-block min-h-8 rounded-sm leading-8 hover:bg-brand-lime/15 focus-visible:outline-2 focus-visible:outline-brand-lime";
+
+function PxSlider({
+	value,
+	index,
+	label,
+	onChange,
+}: {
+	value: string;
+	index: number;
+	label: string;
+	onChange: (value: string) => void;
+}) {
+	const [min, max] = LIMITS[label.split(" ")[0]] ?? [0, 999];
+	const number = pxNumbers(value)[index];
+	const drag = useRef<{ x: number; value: string } | null>(null);
+
+	return (
+		<span
+			role="slider"
+			tabIndex={0}
+			aria-label={label}
+			aria-valuenow={number}
+			aria-valuemin={min}
+			aria-valuemax={max}
+			aria-valuetext={`${number}px`}
+			onPointerDown={(event) => {
+				event.preventDefault();
+				event.currentTarget.setPointerCapture(event.pointerId);
+				event.currentTarget.focus();
+				drag.current = { x: event.clientX, value };
+			}}
+			onPointerMove={(event) => {
+				const start = drag.current;
+				if (!start) return;
+				const steps = Math.trunc((event.clientX - start.x) / DRAG_PX);
+				onChange(nudgePx(start.value, index, steps, min, max));
+			}}
+			onPointerUp={() => {
+				drag.current = null;
+			}}
+			onPointerCancel={() => {
+				drag.current = null;
+			}}
+			onKeyDown={(event) => {
+				const step = event.shiftKey ? 10 : 1;
+				const delta =
+					event.key === "ArrowRight" || event.key === "ArrowUp"
+						? step
+						: event.key === "ArrowLeft" || event.key === "ArrowDown"
+							? -step
+							: 0;
+				if (!delta) return;
+				event.preventDefault();
+				onChange(nudgePx(value, index, delta, min, max));
+			}}
+			className={`${hitArea} cursor-ew-resize touch-none select-none underline decoration-dashed decoration-1 underline-offset-4`}
+		>
+			{number}px
+		</span>
+	);
+}
+
+function HexPicker({
+	hex,
+	label,
+	onChange,
+}: {
+	hex: string;
+	label: string;
+	onChange: (hex: string) => void;
+}) {
+	const input = useRef<HTMLInputElement>(null);
+
+	function open() {
+		const element = input.current;
+		if (!element) return;
+		try {
+			element.showPicker();
+		} catch {
+			element.click();
+		}
+	}
+
+	return (
+		<>
+			<button
+				type="button"
+				onClick={open}
+				aria-label={`${label}: ${hex}`}
+				className={`${hitArea} cursor-pointer`}
+			>
+				<span
+					aria-hidden
+					className="mr-1 inline-block h-2.5 w-2.5 rounded-[2px] align-middle ring-1 ring-white/25"
+					style={{ background: hex }}
+				/>
+				<span
+					className="underline decoration-2 underline-offset-4"
+					style={{ textDecorationColor: hex }}
+				>
+					{hex}
+				</span>
+			</button>
+			<input
+				ref={input}
+				type="color"
+				tabIndex={-1}
+				aria-hidden
+				value={hex.toLowerCase()}
+				onChange={(event) => {
+					if (isHex(event.target.value)) onChange(event.target.value);
+				}}
+				className="pointer-events-none inline-block size-0 border-0 p-0 align-top opacity-0"
+			/>
+		</>
+	);
+}
+
+function TweakValue({
+	property,
+	value,
+	onChange,
+	onColor,
+}: {
+	property: string;
+	value: string;
+	onChange: (value: string) => void;
+	onColor: (hex: string) => void;
+}) {
+	const total = pxNumbers(value).length;
+	const parts: ReactNode[] = [];
+	let pxIndex = 0;
+	value.split(TOKEN).forEach((part, key) => {
+		if (isHex(part)) {
+			parts.push(
+				<HexPicker key={key} hex={part} label={property} onChange={onColor} />,
+			);
+		} else if (/^-?\d+px$/.test(part)) {
+			parts.push(
+				<PxSlider
+					key={key}
+					value={value}
+					index={pxIndex}
+					label={total > 1 ? `${property} ${pxIndex + 1}/${total}` : property}
+					onChange={onChange}
+				/>,
+			);
+			pxIndex += 1;
+		} else if (part) {
+			parts.push(part);
+		}
+	});
+	return <span className="text-[#f5c76e]">{parts}</span>;
+}
+
 function Tag({
 	children,
 	className,
@@ -133,7 +308,7 @@ function Tag({
 	);
 }
 
-function renderLine(line: XrayLine) {
+function renderLine(line: XrayLine, value?: ReactNode) {
 	if (line.kind === "open")
 		return (
 			<>
@@ -145,7 +320,7 @@ function renderLine(line: XrayLine) {
 			<>
 				{"  "}
 				<span className="text-[#8ab4ff]">{line.property}</span>:{" "}
-				<ColorValue value={line.value} />;
+				{value ?? <ColorValue value={line.value} />};
 			</>
 		);
 	return "}";
@@ -163,7 +338,7 @@ export function XRayPlayground() {
 	const [answered, setAnswered] = useState(false);
 	const [finished, setFinished] = useState(false);
 	const [draft, setDraft] = useState("");
-	const [fresh, setFresh] = useState<Highlight[]>([]);
+	const [fresh, setFresh] = useState<string[]>([]);
 	const [copied, setCopied] = useState(false);
 	const [tab, setTab] = useState<Tab>("css");
 	const [started, setStarted] = useState(false);
@@ -177,6 +352,25 @@ export function XRayPlayground() {
 	const lineCount = lines.length + 1;
 	const isLast = step === XRAY_STEPS.length - 1;
 	const source = buildSource(state);
+	const tweakCount = countTweaks(state);
+	const freeMode = finished && tab === "css";
+
+	const keys: (string | undefined)[] = [];
+	const effective = new Map<string, string>();
+	let selector = "";
+	for (const line of lines) {
+		if (line.kind === "open") selector = line.selector;
+		const key =
+			line.kind === "decl" ? tweakKey(selector, line.property) : undefined;
+		if (key && line.kind === "decl") effective.set(key, line.value);
+		keys.push(key);
+	}
+	const read = (rule: string, property: string) =>
+		effective.get(tweakKey(rule, property));
+	const firstPx = (value: string | undefined, fallback: number) =>
+		(value ? pxNumbers(value)[0] : undefined) ?? fallback;
+	const shadow = read(".botao", "box-shadow");
+	const background = read(".botao", "background");
 
 	useEffect(() => {
 		if (fresh.length === 0) return;
@@ -221,7 +415,7 @@ export function XRayPlayground() {
 		return () => window.clearTimeout(timer);
 	}, [copied]);
 
-	function apply(patch: Partial<XrayState>, highlight: Highlight) {
+	function apply(patch: Partial<XrayState>, highlight: string) {
 		setState((previous) => ({ ...previous, ...patch }));
 		setFresh([highlight]);
 		setAnswered(true);
@@ -234,6 +428,33 @@ export function XRayPlayground() {
 		else setAnswered(false);
 	}
 
+	function tweak(key: string, value: string) {
+		if (effective.get(key) === value) return;
+		setState((previous) => ({
+			...previous,
+			tweaks: { ...previous.tweaks, [key]: value },
+		}));
+		setFresh([key]);
+	}
+
+	function tweakEdge(hex: string) {
+		const key = tweakKey(".botao", "box-shadow");
+		const value = effective.get(key);
+		if (!value) return;
+		tweak(key, replaceHex(value, hex));
+		setFresh([key, tweakKey(".botao:active", "box-shadow")]);
+	}
+
+	function tweakColor(key: string, property: string, hex: string) {
+		if (property === "box-shadow") tweakEdge(hex);
+		else tweak(key, hex);
+	}
+
+	function resetTweaks() {
+		setFresh(Object.keys(state.tweaks));
+		setState((previous) => ({ ...previous, tweaks: {} }));
+	}
+
 	function next() {
 		if (!answered) return;
 		if (!isLast) {
@@ -244,7 +465,7 @@ export function XRayPlayground() {
 			return;
 		}
 		setFinished(true);
-		setTab("html");
+		setTab("css");
 		markVerified(CLAIM_SLUG);
 	}
 
@@ -278,16 +499,24 @@ export function XRayPlayground() {
 	}
 
 	const buttonStyle = {
-		"--bg": state.color?.bg ?? "#3a3a42",
-		"--fg": state.color?.fg ?? "#cfcfc8",
-		"--edge": state.color?.edge ?? "#555555",
-		"--r": state.shape?.radius ?? "6px",
-		"--pad": state.size?.padding ?? DEFAULT_PADDING,
-		"--lift": state.depth ? "-6px" : "0px",
-		"--press": state.depth ? "-2px" : "0px",
+		"--bg": background ?? "#3a3a42",
+		"--fg": read(".botao", "color") ?? "#cfcfc8",
+		"--edge": (shadow && firstHex(shadow)) ?? state.color?.edge ?? "#555555",
+		"--r": read(".botao", "border-radius") ?? "6px",
+		"--pad": read(".botao", "padding") ?? DEFAULT_PADDING,
+		"--lift": state.depth ? `${-firstPx(shadow, 6)}px` : "0px",
+		"--press": state.depth
+			? `${-firstPx(read(".botao:active", "box-shadow"), 2)}px`
+			: "0px",
+		"--ty": state.depth
+			? `${firstPx(read(".botao", "transform"), -2) + 2}px`
+			: "0px",
+		"--ty-on": state.depth
+			? `${firstPx(read(".botao:active", "transform"), 2) - 2}px`
+			: "0px",
 		"--sh": state.depth ? "4px" : "0px",
 		"--depth": state.depth ? "1" : "0",
-		"--ring": `3px solid ${state.color?.bg ?? "#c6f432"}`,
+		"--ring": `3px solid ${background ?? "#c6f432"}`,
 	} as CSSProperties;
 
 	const textEmpty = current === "text" && !cleanText(draft);
@@ -557,7 +786,9 @@ export function XRayPlayground() {
 								{t("xray.lines", { count: lineCount })}
 							</span>
 							<br />
-							{t("xray.typed")}
+							{finished && tweakCount > 0
+								? t("xray.tweaks", { count: tweakCount })
+								: t("xray.typed")}
 						</p>
 						{!finished && nextButton}
 					</div>
@@ -595,10 +826,36 @@ export function XRayPlayground() {
 								{t("xray.fileFull")}
 							</button>
 						)}
-						<span className="ml-auto whitespace-nowrap pl-2 text-brand-mist lg:hidden">
-							{t("xray.linesShort", { count: lineCount })}
-						</span>
+						{!(finished && tweakCount > 0) && (
+							<span className="ml-auto whitespace-nowrap pl-2 text-brand-mist lg:hidden">
+								{t("xray.linesShort", { count: lineCount })}
+							</span>
+						)}
 					</div>
+					{freeMode && (
+						<div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 border-b border-brand-line px-3 py-1.5 font-mono text-[11px]">
+							<span className="shrink-0 rounded-full border border-brand-lime/60 px-2 py-0.5 text-brand-lime">
+								{t("xray.freeMode")}
+							</span>
+							<span className="min-w-0 text-brand-mist">
+								{t("xray.freeHint")}
+							</span>
+							{tweakCount > 0 && (
+								<>
+									<span className="text-brand-lime lg:hidden">
+										{t("xray.tweaks", { count: tweakCount })}
+									</span>
+									<button
+										type="button"
+										onClick={resetTweaks}
+										className="ml-auto min-h-8 whitespace-nowrap rounded-full px-2 text-brand-ivory transition-colors hover:text-brand-lime focus-visible:outline-2 focus-visible:outline-brand-lime"
+									>
+										{t("xray.resetTweaks")}
+									</button>
+								</>
+							)}
+						</div>
+					)}
 					<div
 						ref={codeRef}
 						className="relative flex-1 overflow-x-hidden overflow-y-auto py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))] font-mono text-[11.5px] leading-[1.7] lg:overflow-auto lg:py-3 lg:text-[12.5px] lg:leading-[1.8]"
@@ -609,17 +866,34 @@ export function XRayPlayground() {
 							</pre>
 						) : (
 							<>
-								{lines.map((line, index) => (
-									<CodeLine
-										key={`${index}-${line.kind}`}
-										number={index + 1}
-										fresh={
-											line.group !== undefined && fresh.includes(line.group)
-										}
-									>
-										{renderLine(line)}
-									</CodeLine>
-								))}
+								{lines.map((line, index) => {
+									const key = keys[index];
+									return (
+										<CodeLine
+											key={`${index}-${line.kind}`}
+											number={index + 1}
+											fresh={
+												(line.group !== undefined &&
+													fresh.includes(line.group)) ||
+												(key !== undefined && fresh.includes(key))
+											}
+										>
+											{renderLine(
+												line,
+												freeMode && key && line.kind === "decl" ? (
+													<TweakValue
+														property={line.property}
+														value={line.value}
+														onChange={(value) => tweak(key, value)}
+														onColor={(hex) =>
+															tweakColor(key, line.property, hex)
+														}
+													/>
+												) : undefined,
+											)}
+										</CodeLine>
+									);
+								})}
 								<CodeLine fresh={fresh.includes("text")}>
 									<span className="text-brand-mist/50">
 										{'<button class="botao">'}
@@ -644,7 +918,7 @@ export function XRayPlayground() {
 						ref={buttonRef}
 						type="button"
 						style={buttonStyle}
-						className="group relative cursor-pointer rounded-(--r) border-0 bg-transparent p-0 outline-offset-[6px] transition-[filter] hover:brightness-110 focus:outline-none focus-visible:[outline:var(--ring)]"
+						className="group relative cursor-pointer rounded-(--r) border-0 bg-transparent p-0 outline-offset-[6px] translate-y-(--ty) transition-[filter] hover:brightness-110 active:translate-y-(--ty-on) focus:outline-none focus-visible:[outline:var(--ring)]"
 					>
 						<span
 							aria-hidden
