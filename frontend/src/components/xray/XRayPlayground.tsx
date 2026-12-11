@@ -86,6 +86,49 @@ function CodeLine({
 	);
 }
 
+const HEX = /#[0-9a-f]{6}\b/i;
+
+function ColorValue({ value }: { value: string }) {
+	const match = value.match(HEX);
+	if (!match || match.index === undefined)
+		return <span className="text-[#f5c76e]">{value}</span>;
+	const hex = match[0];
+	return (
+		<span className="text-[#f5c76e]">
+			{value.slice(0, match.index)}
+			<span
+				aria-hidden
+				className="mr-1 inline-block h-2.5 w-2.5 rounded-[2px] align-middle ring-1 ring-white/25"
+				style={{ background: hex }}
+			/>
+			<span
+				className="underline decoration-2 underline-offset-4"
+				style={{ textDecorationColor: hex }}
+			>
+				{hex}
+			</span>
+			{value.slice(match.index + hex.length)}
+		</span>
+	);
+}
+
+function Tag({
+	children,
+	className,
+}: {
+	children: ReactNode;
+	className: string;
+}) {
+	return (
+		<span
+			aria-hidden
+			className={`pointer-events-none absolute whitespace-nowrap rounded bg-brand-charcoal/90 px-1.5 py-0.5 font-mono text-[10px] leading-none text-brand-amber ring-1 ring-brand-amber/60 ${className}`}
+		>
+			{children}
+		</span>
+	);
+}
+
 function renderLine(line: XrayLine) {
 	if (line.kind === "open")
 		return (
@@ -98,7 +141,7 @@ function renderLine(line: XrayLine) {
 			<>
 				{"  "}
 				<span className="text-[#8ab4ff]">{line.property}</span>:{" "}
-				<span className="text-[#f5c76e]">{line.value}</span>;
+				<ColorValue value={line.value} />;
 			</>
 		);
 	return "}";
@@ -121,6 +164,18 @@ export function XRayPlayground() {
 	const [copied, setCopied] = useState(false);
 	const [tab, setTab] = useState<Tab>("css");
 	const buttonRef = useRef<HTMLButtonElement>(null);
+	const rootRef = useRef<HTMLDivElement>(null);
+
+	function bringMissionIntoView() {
+		if (!window.matchMedia("(max-width: 1023px)").matches) return;
+		const reduce = window.matchMedia(
+			"(prefers-reduced-motion: reduce)",
+		).matches;
+		rootRef.current?.scrollIntoView({
+			behavior: reduce ? "auto" : "smooth",
+			block: "start",
+		});
+	}
 
 	const current = XRAY_STEPS[step];
 	const lines = cssLines(state);
@@ -161,8 +216,10 @@ export function XRayPlayground() {
 			setStep((value) => value + 1);
 			setAnswered(false);
 			setError("");
+			bringMissionIntoView();
 			return;
 		}
+		bringMissionIntoView();
 		setFinished(true);
 		setTab("html");
 		markVerified(CLAIM_SLUG);
@@ -205,6 +262,11 @@ export function XRayPlayground() {
 		"--ring": `3px solid ${state.color?.bg ?? "#c6f432"}`,
 	} as CSSProperties;
 
+	const [padY, padX] = (state.size?.padding ?? DEFAULT_PADDING).split(" ");
+	const showShape = !finished && current === "shape" && state.shape !== null;
+	const showSize = !finished && current === "size" && state.size !== null;
+	const showDepth = !finished && current === "depth" && state.depth;
+
 	const hint = state.depth ? t("xray.hintPress") : t("xray.hintTap");
 
 	const tabClass = (active: boolean) =>
@@ -215,7 +277,10 @@ export function XRayPlayground() {
 		}`;
 
 	return (
-		<div className="flex flex-col overflow-hidden rounded-2xl border border-brand-line bg-brand-charcoal lg:grid lg:h-full lg:max-h-[52rem] lg:min-h-[26rem] lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1.15fr)_minmax(0,1fr)]">
+		<div
+			ref={rootRef}
+			className={`flex scroll-mt-4 flex-col overflow-clip rounded-2xl border border-brand-line bg-brand-charcoal lg:mb-0 lg:grid lg:h-full lg:max-h-[52rem] lg:min-h-[26rem] lg:grid-cols-[minmax(17rem,21rem)_minmax(0,1.15fr)_minmax(0,1fr)] ${finished ? "mb-6" : "mb-[4.75rem]"}`}
+		>
 			<div className="flex flex-col lg:min-h-0 lg:border-r lg:border-brand-line">
 				<div className="flex items-center gap-4 border-b border-brand-line px-5 py-3.5">
 					<span className="font-mono text-[11px] uppercase tracking-[0.25em] text-brand-amber">
@@ -452,7 +517,7 @@ export function XRayPlayground() {
 						</button>
 					)}
 				</div>
-				<div className="flex-1 overflow-auto py-3 font-mono text-[12.5px] leading-[1.8] [scrollbar-color:var(--color-brand-line)_transparent] [scrollbar-width:thin]">
+				<div className="flex-1 overflow-auto py-3 font-mono text-[12.5px] leading-[1.8]">
 					{tab === "html" && finished ? (
 						<pre className="px-4 text-brand-ivory/90">{source}</pre>
 					) : (
@@ -478,7 +543,7 @@ export function XRayPlayground() {
 				</div>
 			</div>
 
-			<div className="relative order-2 flex min-h-56 items-center justify-center overflow-hidden border-t border-brand-line bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,#24242b_0%,var(--color-brand-charcoal)_75%)] lg:order-none lg:min-h-0 lg:border-t-0">
+			<div className="relative order-2 flex min-h-44 items-center justify-center overflow-hidden border-t border-brand-line bg-[radial-gradient(ellipse_60%_55%_at_50%_50%,#24242b_0%,var(--color-brand-charcoal)_75%)] lg:order-none lg:min-h-0 lg:border-t-0">
 				<div
 					aria-hidden
 					className="absolute inset-0 bg-[radial-gradient(#2a2a32_1px,transparent_1px)] bg-size-[18px_18px] mask-[radial-gradient(ellipse_at_center,#000_30%,transparent_75%)]"
@@ -504,7 +569,58 @@ export function XRayPlayground() {
 						className={`relative block overflow-hidden translate-y-(--lift) rounded-(--r) bg-(--bg) [padding:var(--pad)] font-display text-lg font-medium text-(--fg) transition-[translate,background-color,border-radius] duration-600 ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-[calc(var(--lift)*1.4)] group-hover:duration-250 group-active:translate-y-(--press) group-active:duration-[34ms] motion-reduce:transition-none`}
 					>
 						{state.text}
+						{showSize && (
+							<span
+								aria-hidden
+								className="pointer-events-none absolute inset-0"
+							>
+								<span
+									className="absolute inset-x-0 top-0 border-b border-dashed border-black/40 bg-[repeating-linear-gradient(45deg,rgba(14,14,16,0.32)_0_3px,transparent_3px_7px)]"
+									style={{ height: padY }}
+								/>
+								<span
+									className="absolute inset-x-0 bottom-0 border-t border-dashed border-black/40 bg-[repeating-linear-gradient(45deg,rgba(14,14,16,0.32)_0_3px,transparent_3px_7px)]"
+									style={{ height: padY }}
+								/>
+								<span
+									className="absolute left-0 border-r border-dashed border-black/40 bg-[repeating-linear-gradient(-45deg,rgba(14,14,16,0.32)_0_3px,transparent_3px_7px)]"
+									style={{ top: padY, bottom: padY, width: padX }}
+								/>
+								<span
+									className="absolute right-0 border-l border-dashed border-black/40 bg-[repeating-linear-gradient(-45deg,rgba(14,14,16,0.32)_0_3px,transparent_3px_7px)]"
+									style={{ top: padY, bottom: padY, width: padX }}
+								/>
+							</span>
+						)}
 					</span>
+					{showShape && (
+						<>
+							<span
+								aria-hidden
+								className="pointer-events-none absolute inset-0 -m-1.5 rounded-[calc(var(--r)+6px)] border border-dashed border-brand-amber"
+							/>
+							<Tag className="-top-8 -left-3">
+								↘ border-radius: {state.shape?.radius}
+							</Tag>
+						</>
+					)}
+					{showSize && (
+						<>
+							<Tag className="-top-8 left-1/2 -translate-x-1/2">↕ {padY}</Tag>
+							<Tag className="top-1/2 -left-14 -translate-y-1/2">↔ {padX}</Tag>
+						</>
+					)}
+					{showDepth && (
+						<>
+							<span
+								aria-hidden
+								className="pointer-events-none absolute -right-3 bottom-0 h-1.5 w-2 border-y border-r border-brand-amber"
+							/>
+							<Tag className="-right-[4.75rem] -bottom-1">
+								{t("xray.edgeTag")}
+							</Tag>
+						</>
+					)}
 				</button>
 				<span className="absolute inset-x-0 bottom-3.5 text-center font-mono text-[11px] text-brand-mist/70">
 					{hint}
@@ -516,8 +632,22 @@ export function XRayPlayground() {
 				)}
 			</div>
 
-			<div className="order-4 flex items-center justify-between gap-3 border-t border-brand-line px-5 py-3 lg:hidden">
-				<p className="font-mono text-xs text-brand-mist">
+			<div
+				className={`order-4 flex items-center justify-between gap-3 border-t border-brand-line px-5 py-3 lg:hidden ${
+					finished
+						? ""
+						: "fixed inset-x-0 bottom-0 z-30 bg-brand-charcoal/95 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur-sm"
+				}`}
+			>
+				<p className="font-mono text-[11px] leading-snug text-brand-mist">
+					{!finished && (
+						<span className="block uppercase tracking-[0.15em] text-brand-amber">
+							{t("xray.missionOf", {
+								current: step + 1,
+								total: XRAY_STEPS.length,
+							})}
+						</span>
+					)}
 					<span className="text-brand-lime">
 						{t("xray.lines", { count: lineCount })}
 					</span>
@@ -529,7 +659,7 @@ export function XRayPlayground() {
 						type="button"
 						onClick={next}
 						disabled={!answered}
-						className="shrink-0 rounded-full bg-brand-lime px-5 py-2.5 font-mono text-xs uppercase tracking-[0.12em] text-brand-charcoal transition disabled:cursor-default disabled:opacity-25 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-lime"
+						className="shrink-0 rounded-full bg-brand-lime px-5 py-3 font-mono text-xs uppercase tracking-[0.12em] text-brand-charcoal transition disabled:cursor-default disabled:opacity-25 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-lime"
 					>
 						{isLast ? t("xray.stampAction") : t("xray.next")}
 					</button>

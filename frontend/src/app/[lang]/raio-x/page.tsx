@@ -43,7 +43,7 @@ export default async function XRayPage({
 				/>
 			</header>
 
-			<section className="shell flex flex-1 flex-col pt-8 pb-(--space-block) lg:min-h-0 lg:pt-5 lg:pb-6">
+			<section className="shell flex flex-1 flex-col pt-8 pb-3 lg:min-h-0 lg:pt-5 lg:pb-6">
 				<div className="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between lg:gap-12">
 					<div>
 						<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">

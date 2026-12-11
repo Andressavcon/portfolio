@@ -93,6 +93,29 @@ html {
 	color-scheme: dark;
 }
 
+* {
+	scrollbar-width: thin;
+	scrollbar-color: color-mix(in srgb, var(--color-brand-line) 70%, transparent) transparent;
+}
+
+::-webkit-scrollbar {
+	width: 6px;
+	height: 6px;
+}
+
+::-webkit-scrollbar-track {
+	background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+	background: color-mix(in srgb, var(--color-brand-line) 70%, transparent);
+	border-radius: 999px;
+}
+
+::-webkit-scrollbar-corner {
+	background: transparent;
+}
+
 @media (prefers-reduced-motion: reduce) {
 	html {
 		scroll-behavior: auto;

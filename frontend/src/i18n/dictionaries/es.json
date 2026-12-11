@@ -304,6 +304,7 @@
 			"medium": "Mediano",
 			"large": "Grande"
 		},
-		"copy": "Copiar código"
+		"copy": "Copiar código",
+		"edgeTag": "borde 6px"
 	}
 }
