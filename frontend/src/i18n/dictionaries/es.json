@@ -304,7 +304,7 @@
 		"linesShort_one": "{{count}} línea · 0 escritas",
 		"linesShort_other": "{{count}} líneas · 0 escritas",
 		"freeMode": "✎ Modo libre",
-		"freeHint": "arrastra ↔ · toca un color",
+		"freeHint": "arrastra · toca un color",
 		"tweaks_one": "{{count}} ajuste hecho por ti",
 		"tweaks_other": "{{count}} ajustes hechos por ti",
 		"resetTweaks": "↺ Volver a mi botón",

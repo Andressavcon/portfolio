@@ -2,6 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 
+import { Arrow } from "@/components/icons/Arrow";
 import { CONTACT } from "@/lib/contact";
 
 const LINK =
@@ -37,7 +38,7 @@ export function SummaryContact() {
 							className={LINK}
 						>
 							{link.label}
-							<span aria-hidden>↗</span>
+							<Arrow direction="up-right" />
 						</a>
 					</li>
 				))}

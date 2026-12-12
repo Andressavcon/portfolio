@@ -304,7 +304,7 @@
 		"linesShort_one": "{{count}} line · 0 typed",
 		"linesShort_other": "{{count}} lines · 0 typed",
 		"freeMode": "✎ Free mode",
-		"freeHint": "drag ↔ · tap a color",
+		"freeHint": "drag · tap a color",
 		"tweaks_one": "{{count}} tweak by you",
 		"tweaks_other": "{{count}} tweaks by you",
 		"resetTweaks": "↺ Back to my button",

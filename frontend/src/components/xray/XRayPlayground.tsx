@@ -4,6 +4,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
+import { Arrow } from "@/components/icons/Arrow";
 import { XrayButton } from "@/components/xray/XrayButton";
 import {
 	XRAY_COLORS,
@@ -801,7 +802,9 @@ export function XRayPlayground() {
 						{freeMode && (
 							<div className="flex flex-col items-start gap-1 font-mono text-[11px] text-brand-mist">
 								<p className="flex flex-wrap gap-x-3">
-									<span>{t("xray.freeHint")}</span>
+									<span>
+										<Arrow direction="horizontal" /> {t("xray.freeHint")}
+									</span>
 									{tweakCount > 0 && (
 										<span className="text-brand-amber">
 											{t("xray.tweaks", { count: tweakCount })}
@@ -1031,15 +1034,18 @@ export function XRayPlayground() {
 									className="pointer-events-none absolute inset-0 -m-1.5 rounded-[calc(var(--r)+6px)] border border-dashed border-brand-amber"
 								/>
 								<Tag className="-top-8 -left-3">
-									↘ border-radius: {state.shape?.radius}
+									<Arrow direction="down-right" /> border-radius:{" "}
+									{state.shape?.radius}
 								</Tag>
 							</>
 						)}
 						{showSize && (
 							<>
-								<Tag className="-top-8 left-1/2 -translate-x-1/2">↕ {padY}</Tag>
+								<Tag className="-top-8 left-1/2 -translate-x-1/2">
+									<Arrow direction="vertical" /> {padY}
+								</Tag>
 								<Tag className="top-1/2 -left-14 -translate-y-1/2">
-									↔ {padX}
+									<Arrow direction="horizontal" /> {padX}
 								</Tag>
 							</>
 						)}

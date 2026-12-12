@@ -11,6 +11,7 @@ import {
 import { useTranslation } from "react-i18next";
 
 import { ConstructionTape } from "@/components/ConstructionTape";
+import { Arrow } from "@/components/icons/Arrow";
 import { CONTACT } from "@/lib/contact";
 
 type ChannelId = "email" | "linkedin" | "github";
@@ -206,7 +207,11 @@ export function ContactSection() {
 											: "-translate-x-3 opacity-0"
 									}`}
 								>
-									{channel.id === "email" ? "⧉" : "↗"}
+									{channel.id === "email" ? (
+										"⧉"
+									) : (
+										<Arrow direction="up-right" />
+									)}
 								</span>
 							</>
 						);
