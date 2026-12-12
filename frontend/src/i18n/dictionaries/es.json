@@ -66,7 +66,7 @@
 		"intro_curious": "¡Qué bueno tenerte aquí! Voy a explicar todo con ejemplos del día a día, sin palabras difíciles."
 	},
 	"claimsSection": {
-		"eyebrow": "Informe de ensayos",
+		"label": "Ensayos",
 		"title": "{{count}} afirmaciones.",
 		"titleAccent": "Elige una.",
 		"intro": "Cada línea de mi currículum se convirtió en un ensayo. Los disponibles corren en el sistema real.",
@@ -161,7 +161,7 @@
 		}
 	},
 	"contact": {
-		"eyebrow": "Siguiente etapa →",
+		"label": "Contacto",
 		"titleLine1": "¿Te quedó alguna duda?",
 		"titleLine2": "Escríbeme.",
 		"email": "Correo",
@@ -169,8 +169,7 @@
 		"copyHint": "Toca el correo para copiarlo",
 		"opensNewTab": "Abre en una pestaña nueva",
 		"emailCopiedTitle": "Correo copiado",
-		"copiedNotice": "Correo copiado al portapapeles.",
-		"tapeLabel": "Contacto ✦ Área liberada"
+		"copiedNotice": "Correo copiado al portapapeles."
 	},
 	"summary": {
 		"metaTitle": "Resumen en 30 segundos — Andressa Vargas Conrado",
