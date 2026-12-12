@@ -77,15 +77,26 @@
 		},
 		"run": "Ensayar",
 		"code": "Código",
-		"endpoint": "Endpoint",
 		"test": "Prueba",
-		"soonNote": "Ensayo en construcción. Llega pronto.",
 		"intro_quick": "Los listos van primero. El resto está en construcción, guardado en el cajón.",
-		"startHere_one": "Empieza aquí · {{count}} ensayo listo",
-		"startHere_other": "Empieza aquí · {{count}} ensayos listos",
-		"moreComing_one": "+ {{count}} ensayo en camino",
-		"moreComing_other": "+ {{count}} ensayos en camino",
-		"hideComing": "Ocultar los que están en construcción"
+		"moreComing_one": "+ {{count}} en construcción",
+		"moreComing_other": "+ {{count}} en construcción",
+		"hideComing": "Ocultar los que están en construcción",
+		"readyTitle_one": "{{count}} listo. Elige uno.",
+		"readyTitle_other": "{{count}} listos. Elige uno.",
+		"number": "Ensayo {{number}}",
+		"close": "Cerrar",
+		"proof": {
+			"label": "Prueba viva",
+			"live": "En vivo",
+			"calling": "llamando a la API…",
+			"down": "API fuera de línea ahora",
+			"retry": "Intentar de nuevo",
+			"more_one": "… +{{count}} línea",
+			"more_other": "… +{{count}} líneas",
+			"stack": "Stack",
+			"press": "apriétalo y siéntelo hundirse"
+		}
 	},
 	"claims": {
 		"api-rest": {

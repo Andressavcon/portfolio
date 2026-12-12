@@ -5,6 +5,7 @@ import {
 	XRAY_SHAPES,
 	XRAY_SIZES,
 	buildSource,
+	buttonVars,
 	cleanText,
 	countTweaks,
 	cssLines,
@@ -190,5 +191,39 @@ describe("tweaks", () => {
 		const source = buildSource(state);
 		expect(source).toContain("  border-radius: 22px;");
 		expect(source).not.toContain("border-radius: 14px");
+	});
+});
+
+describe("buttonVars", () => {
+	it("starts as a flat gray button", () => {
+		expect(buttonVars(empty)).toMatchObject({
+			"--bg": "#3a3a42",
+			"--pad": "14px 38px",
+			"--depth": "0",
+			"--lift": "0px",
+		});
+	});
+
+	it("follows the missions and the tweaks", () => {
+		const vars = buttonVars({
+			...empty,
+			color: XRAY_COLORS[1],
+			shape: XRAY_SHAPES[1],
+			depth: true,
+			tweaks: {
+				[tweakKey(".botao", "box-shadow")]: "0 9px 0 #123456",
+				[tweakKey(".botao", "transform")]: "translateY(-5px)",
+			},
+		});
+		expect(vars).toMatchObject({
+			"--bg": "#f2a93b",
+			"--r": "14px",
+			"--edge": "#123456",
+			"--lift": "-9px",
+			"--press": "-2px",
+			"--ty": "-3px",
+			"--ty-on": "0px",
+			"--depth": "1",
+		});
 	});
 });

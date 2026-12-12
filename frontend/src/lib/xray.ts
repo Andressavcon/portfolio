@@ -212,3 +212,45 @@ export function cssText(lines: XrayLine[]) {
 export function buildSource(state: XrayState) {
 	return `<style>\n${cssText(cssLines(state))}\n</style>\n\n<button class="botao">${escapeHtml(state.text)}</button>\n`;
 }
+
+export function declMap(lines: XrayLine[]) {
+	const values = new Map<string, string>();
+	let selector = "";
+	for (const line of lines) {
+		if (line.kind === "open") selector = line.selector;
+		if (line.kind === "decl")
+			values.set(tweakKey(selector, line.property), line.value);
+	}
+	return values;
+}
+
+export function buttonVars(state: XrayState): Record<string, string> {
+	const values = declMap(cssLines(state));
+	const read = (rule: string, property: string) =>
+		values.get(tweakKey(rule, property));
+	const firstPx = (value: string | undefined, fallback: number) =>
+		(value ? pxNumbers(value)[0] : undefined) ?? fallback;
+	const shadow = read(".botao", "box-shadow");
+	const background = read(".botao", "background");
+
+	return {
+		"--bg": background ?? "#3a3a42",
+		"--fg": read(".botao", "color") ?? "#cfcfc8",
+		"--edge": (shadow && firstHex(shadow)) ?? state.color?.edge ?? "#555555",
+		"--r": read(".botao", "border-radius") ?? "6px",
+		"--pad": read(".botao", "padding") ?? DEFAULT_PADDING,
+		"--lift": state.depth ? `${-firstPx(shadow, 6)}px` : "0px",
+		"--press": state.depth
+			? `${-firstPx(read(".botao:active", "box-shadow"), 2)}px`
+			: "0px",
+		"--ty": state.depth
+			? `${firstPx(read(".botao", "transform"), -2) + 2}px`
+			: "0px",
+		"--ty-on": state.depth
+			? `${firstPx(read(".botao:active", "transform"), 2) - 2}px`
+			: "0px",
+		"--sh": state.depth ? "4px" : "0px",
+		"--depth": state.depth ? "1" : "0",
+		"--ring": `3px solid ${background ?? "#c6f432"}`,
+	};
+}

@@ -77,15 +77,26 @@
 		},
 		"run": "Run test",
 		"code": "Code",
-		"endpoint": "Endpoint",
 		"test": "Test",
-		"soonNote": "Test under construction. Coming soon.",
 		"intro_quick": "Ready ones come first. The rest is under construction, tucked in the drawer.",
-		"startHere_one": "Start here · {{count}} test ready",
-		"startHere_other": "Start here · {{count}} tests ready",
-		"moreComing_one": "+ {{count}} test on the way",
-		"moreComing_other": "+ {{count}} tests on the way",
-		"hideComing": "Hide the ones under construction"
+		"moreComing_one": "+ {{count}} under construction",
+		"moreComing_other": "+ {{count}} under construction",
+		"hideComing": "Hide the ones under construction",
+		"readyTitle_one": "{{count}} ready. Pick one.",
+		"readyTitle_other": "{{count}} ready. Pick one.",
+		"number": "Test {{number}}",
+		"close": "Close",
+		"proof": {
+			"label": "Live proof",
+			"live": "Live",
+			"calling": "calling the API…",
+			"down": "API is down right now",
+			"retry": "Try again",
+			"more_one": "… +{{count}} line",
+			"more_other": "… +{{count}} lines",
+			"stack": "Stack",
+			"press": "press it and feel it sink"
+		}
 	},
 	"claims": {
 		"api-rest": {

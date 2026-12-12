@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 
-export function useInView<T extends Element>() {
+export function useInView<T extends Element>(threshold = 0.6) {
 	const ref = useRef<T>(null);
 	const [inView, setInView] = useState(false);
 
@@ -15,11 +15,11 @@ export function useInView<T extends Element>() {
 					observer.disconnect();
 				}
 			},
-			{ threshold: 0.6 },
+			{ threshold },
 		);
 		observer.observe(element);
 		return () => observer.disconnect();
-	}, []);
+	}, [threshold]);
 
 	return { ref, inView };
 }

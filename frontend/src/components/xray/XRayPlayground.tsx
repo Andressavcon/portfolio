@@ -1,15 +1,10 @@
 "use client";
 
-import {
-	useEffect,
-	useRef,
-	useState,
-	type CSSProperties,
-	type ReactNode,
-} from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
+import { XrayButton } from "@/components/xray/XrayButton";
 import {
 	XRAY_COLORS,
 	XRAY_SHAPES,
@@ -21,7 +16,6 @@ import {
 	cleanText,
 	countTweaks,
 	cssLines,
-	firstHex,
 	isHex,
 	nudgePx,
 	pxNumbers,
@@ -404,12 +398,6 @@ export function XRayPlayground() {
 		}
 		keys.push(key);
 	}
-	const read = (rule: string, property: string) =>
-		effective.get(tweakKey(rule, property));
-	const firstPx = (value: string | undefined, fallback: number) =>
-		(value ? pxNumbers(value)[0] : undefined) ?? fallback;
-	const shadow = read(".botao", "box-shadow");
-	const background = read(".botao", "background");
 
 	useEffect(() => {
 		if (fresh.length === 0) return;
@@ -562,27 +550,6 @@ export function XRayPlayground() {
 		}
 		setCopied(true);
 	}
-
-	const buttonStyle = {
-		"--bg": background ?? "#3a3a42",
-		"--fg": read(".botao", "color") ?? "#cfcfc8",
-		"--edge": (shadow && firstHex(shadow)) ?? state.color?.edge ?? "#555555",
-		"--r": read(".botao", "border-radius") ?? "6px",
-		"--pad": read(".botao", "padding") ?? DEFAULT_PADDING,
-		"--lift": state.depth ? `${-firstPx(shadow, 6)}px` : "0px",
-		"--press": state.depth
-			? `${-firstPx(read(".botao:active", "box-shadow"), 2)}px`
-			: "0px",
-		"--ty": state.depth
-			? `${firstPx(read(".botao", "transform"), -2) + 2}px`
-			: "0px",
-		"--ty-on": state.depth
-			? `${firstPx(read(".botao:active", "transform"), 2) - 2}px`
-			: "0px",
-		"--sh": state.depth ? "4px" : "0px",
-		"--depth": state.depth ? "1" : "0",
-		"--ring": `3px solid ${background ?? "#c6f432"}`,
-	} as CSSProperties;
 
 	const textEmpty = current === "text" && !cleanText(draft);
 
@@ -1028,25 +995,11 @@ export function XRayPlayground() {
 					<span className="absolute top-3 left-3.5 font-mono text-[10px] uppercase tracking-[0.25em] text-brand-mist/60">
 						{t("xray.result")}
 					</span>
-					<button
+					<XrayButton
 						ref={buttonRef}
-						type="button"
-						style={buttonStyle}
-						className="group relative cursor-pointer rounded-(--r) border-0 bg-transparent p-0 outline-offset-[6px] translate-y-(--ty) transition-[filter] hover:brightness-110 active:translate-y-(--ty-on) focus:outline-none focus-visible:[outline:var(--ring)]"
-					>
-						<span
-							aria-hidden
-							className="absolute inset-0 translate-y-(--sh) rounded-(--r) bg-black/45 opacity-(--depth) blur-[5px] transition-transform duration-600 ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-[calc(var(--sh)*1.5)] group-hover:duration-250 group-active:translate-y-px group-active:duration-[34ms] motion-reduce:transition-none"
-						/>
-						<span
-							aria-hidden
-							className="absolute inset-0 rounded-(--r) bg-[linear-gradient(to_left,color-mix(in_srgb,var(--edge)_60%,black)_0%,var(--edge)_8%,var(--edge)_92%,color-mix(in_srgb,var(--edge)_60%,black)_100%)] opacity-(--depth)"
-						/>
-						<span
-							className={`relative block overflow-hidden translate-y-(--lift) rounded-(--r) bg-(--bg) [padding:var(--pad)] font-display text-lg font-medium text-(--fg) transition-[translate,background-color,border-radius] duration-600 ease-[cubic-bezier(0.3,0.7,0.4,1)] group-hover:translate-y-[calc(var(--lift)*1.4)] group-hover:duration-250 group-active:translate-y-(--press) group-active:duration-[34ms] motion-reduce:transition-none`}
-						>
-							{state.text}
-							{showSize && (
+						state={state}
+						face={
+							showSize && (
 								<span
 									aria-hidden
 									className="pointer-events-none absolute inset-0"
@@ -1068,8 +1021,9 @@ export function XRayPlayground() {
 										style={{ top: padY, bottom: padY, width: padX }}
 									/>
 								</span>
-							)}
-						</span>
+							)
+						}
+					>
 						{showShape && (
 							<>
 								<span
@@ -1100,7 +1054,7 @@ export function XRayPlayground() {
 								</Tag>
 							</>
 						)}
-					</button>
+					</XrayButton>
 					<span className="absolute inset-x-0 bottom-3.5 text-center font-mono text-[11px] text-brand-mist/70">
 						{hint}
 					</span>
