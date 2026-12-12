@@ -129,13 +129,12 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 
 	return (
 		<section
-			id="ensaios"
 			aria-labelledby="claims-title"
-			className="shell scroll-mt-8 pt-(--space-block) pb-(--space-block)"
+			className="shell pt-(--space-block) pb-(--space-block)"
 		>
 			<div className="@container">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					{t("claimsSection.eyebrow")}
+					02 — {t("claimsSection.label")}
 				</p>
 				<h2
 					id="claims-title"
