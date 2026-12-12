@@ -10,7 +10,6 @@ import {
 } from "react";
 import { useTranslation } from "react-i18next";
 
-import { ConstructionTape } from "@/components/ConstructionTape";
 import { Arrow } from "@/components/icons/Arrow";
 import { CONTACT } from "@/lib/contact";
 
@@ -143,10 +142,9 @@ export function ContactSection() {
 	return (
 		<section
 			ref={sectionRef}
-			id="contato"
 			aria-labelledby="contact-title"
 			onPointerMove={followPointer}
-			className="relative w-full scroll-mt-8 overflow-hidden"
+			className="relative w-full flex-1 overflow-hidden"
 		>
 			{CHANNELS.map(({ id, color }) => (
 				<div
@@ -160,11 +158,9 @@ export function ContactSection() {
 				/>
 			))}
 
-			<ConstructionTape size="lg" label={t("contact.tapeLabel")} />
-
 			<div className="shell @container relative pt-(--space-block) pb-(--space-block)">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					{t("contact.eyebrow")}
+					03 — {t("contact.label")}
 				</p>
 				<h2
 					id="contact-title"

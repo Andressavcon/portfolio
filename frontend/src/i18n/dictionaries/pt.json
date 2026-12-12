@@ -66,7 +66,7 @@
 		"intro_curious": "Que bom ter você aqui! Vou explicar cada coisa com exemplos do dia a dia, sem palavras difíceis."
 	},
 	"claimsSection": {
-		"eyebrow": "Relatório de ensaios",
+		"label": "Ensaios",
 		"title": "{{count}} afirmações.",
 		"titleAccent": "Escolha uma.",
 		"intro": "Cada linha do meu currículo virou um ensaio. Os disponíveis rodam no sistema real.",
@@ -161,7 +161,7 @@
 		}
 	},
 	"contact": {
-		"eyebrow": "Próxima etapa →",
+		"label": "Contato",
 		"titleLine1": "Ficou com alguma dúvida?",
 		"titleLine2": "Me chama.",
 		"email": "E-mail",
@@ -169,8 +169,7 @@
 		"copyHint": "Toque no e-mail para copiar",
 		"opensNewTab": "Abre em uma nova aba",
 		"emailCopiedTitle": "E-mail copiado",
-		"copiedNotice": "E-mail copiado para a área de transferência.",
-		"tapeLabel": "Contato ✦ Área liberada"
+		"copiedNotice": "E-mail copiado para a área de transferência."
 	},
 	"summary": {
 		"metaTitle": "Resumo em 30 segundos — Andressa Vargas Conrado",

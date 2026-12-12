@@ -66,7 +66,7 @@
 		"intro_curious": "So glad you're here! I'll explain everything with everyday examples, no jargon."
 	},
 	"claimsSection": {
-		"eyebrow": "Test report",
+		"label": "Tests",
 		"title": "{{count}} claims.",
 		"titleAccent": "Pick one.",
 		"intro": "Every line of my résumé became a test. The available ones run on the real system.",
@@ -161,7 +161,7 @@
 		}
 	},
 	"contact": {
-		"eyebrow": "Next step →",
+		"label": "Contact",
 		"titleLine1": "Any questions?",
 		"titleLine2": "Let's talk.",
 		"email": "Email",
@@ -169,8 +169,7 @@
 		"copyHint": "Tap the email to copy it",
 		"opensNewTab": "Opens in a new tab",
 		"emailCopiedTitle": "Email copied",
-		"copiedNotice": "Email copied to the clipboard.",
-		"tapeLabel": "Contact ✦ Area cleared"
+		"copiedNotice": "Email copied to the clipboard."
 	},
 	"summary": {
 		"metaTitle": "30-second summary — Andressa Vargas Conrado",

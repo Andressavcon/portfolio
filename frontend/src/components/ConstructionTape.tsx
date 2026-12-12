@@ -1,21 +1,16 @@
 import type { CSSProperties } from "react";
 
-type TapeSize = "sm" | "lg";
 type TapeTone = "amber" | "neutral";
 
 type ConstructionTapeProps = {
 	label: string;
-	size?: TapeSize;
 	tone?: TapeTone;
 	className?: string;
 };
 
 const MIN_COPY_CHARS = 280;
 
-const SIZES: Record<TapeSize, { height: string; stripe: string; text: string; charTime: number }> = {
-	sm: { height: "h-8 md:h-10", stripe: "h-1", text: "text-[10px] md:text-[11px]", charTime: 0.55 },
-	lg: { height: "h-12 md:h-16", stripe: "h-1.5", text: "text-xs md:text-[13px]", charTime: 0.6 },
-};
+const SIZE = { height: "h-8 md:h-10", stripe: "h-1", text: "text-[10px] md:text-[11px]", charTime: 0.55 };
 
 const TONES: Record<TapeTone, { band: string; text: string; stripes: string }> = {
 	amber: {
@@ -34,14 +29,13 @@ const TONES: Record<TapeTone, { band: string; text: string; stripes: string }> =
 
 export function ConstructionTape({
 	label,
-	size = "sm",
 	tone = "amber",
 	className = "",
 }: ConstructionTapeProps) {
 	const unit = `${label} ✦ `;
 	const repeats = Math.max(1, Math.ceil(MIN_COPY_CHARS / unit.length));
 	const copy = unit.repeat(repeats);
-	const { height, stripe, text, charTime } = SIZES[size];
+	const { height, stripe, text, charTime } = SIZE;
 	const colors = TONES[tone];
 	const style = {
 		"--tape-duration": `${(copy.length * charTime).toFixed(1)}s`,
