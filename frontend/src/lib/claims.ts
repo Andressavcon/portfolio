@@ -78,3 +78,30 @@ export const FALLBACK_CLAIMS: Claim[] = Object.keys(CLAIM_META).map(
 		ordem: index + 1,
 	}),
 );
+
+export type ClaimEntry = {
+	claim: Claim;
+	number: string;
+	meta?: ClaimMeta;
+};
+
+export function claimNumber(index: number) {
+	return String(index + 1).padStart(2, "0");
+}
+
+export function splitClaims(
+	claims: Claim[],
+	meta: Record<string, ClaimMeta> = CLAIM_META,
+) {
+	const entries: ClaimEntry[] = [...claims]
+		.sort((a, b) => a.ordem - b.ordem)
+		.map((claim, index) => ({
+			claim,
+			number: claimNumber(index),
+			meta: meta[claim.slug],
+		}));
+	return {
+		ready: entries.filter((entry) => entry.meta?.status === "available"),
+		coming: entries.filter((entry) => entry.meta?.status !== "available"),
+	};
+}
