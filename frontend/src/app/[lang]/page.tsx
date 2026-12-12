@@ -9,6 +9,7 @@ import { ProfileSwitcher } from "@/components/experience/ProfileSwitcher";
 import { HeroActions } from "@/components/hero/HeroActions";
 import { HeroTape } from "@/components/hero/HeroTape";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
+import { StackCard } from "@/components/stack/StackCard";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
 import { getClaims } from "@/lib/claimsData";
@@ -22,8 +23,12 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 	const claims = await getClaims();
 
 	return (
-		<main className="flex min-h-screen flex-col overflow-x-clip">
-			<div className="flex min-h-svh flex-col">
+		<main className="stack flex min-h-screen flex-col overflow-x-clip bg-[#08080a]">
+			<StackCard
+				index={1}
+				faceClassName="rounded-t-[10px] bg-brand-charcoal"
+				contentClassName="flex min-h-svh flex-col"
+			>
 				<header className="shell flex items-center justify-between gap-4 pt-6">
 					<div className="flex min-w-0 items-center gap-3">
 						<Image
@@ -78,11 +83,24 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				</section>
 
 				<HeroTape total={claims.length} />
-			</div>
+			</StackCard>
 
-			<ClaimsReport claims={claims} />
+			<StackCard
+				index={2}
+				anchorId="ensaios"
+				faceClassName="rounded-t-[18px] bg-[#131316]"
+			>
+				<ClaimsReport claims={claims} />
+			</StackCard>
 
-			<ContactSection />
+			<StackCard
+				index={3}
+				anchorId="contato"
+				faceClassName="overflow-clip rounded-t-[18px] bg-brand-graphite"
+				contentClassName="flex min-h-svh flex-col"
+			>
+				<ContactSection />
+			</StackCard>
 		</main>
 	);
 }
