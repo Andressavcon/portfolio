@@ -2,9 +2,7 @@
 
 import { useTranslation } from "react-i18next";
 
-import { CAREER } from "@/lib/career";
-
-const RESUME_PATH = "/curriculo-andressa-vargas-conrado.pdf";
+import { CAREER, RESUME_PATH } from "@/lib/career";
 
 type PosterLine = {
 	title: string;

@@ -1,9 +1,9 @@
 "use client";
 
-import { useSyncExternalStore, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import { useTranslation } from "react-i18next";
 
-import { CLAIM_META } from "@/lib/claims";
+import { claimProgress } from "@/lib/claims";
 import {
 	CONSTRUCTION,
 	nextDelivery,
@@ -11,9 +11,9 @@ import {
 	timeUntil,
 	type StageStatus,
 } from "@/lib/construction";
+import { useMinute } from "@/lib/useMinute";
 
-const PANEL_ID = "construction-plate";
-const CHIP_ID = "construction-chip";
+export const PLATE_ID = "construction-plate";
 const STRIPES =
 	"repeating-linear-gradient(-45deg, var(--color-brand-charcoal) 0 6px, var(--color-brand-amber) 6px 12px)";
 const STATUS_ICON: Record<StageStatus, string> = {
@@ -22,18 +22,7 @@ const STATUS_ICON: Record<StageStatus, string> = {
 	todo: "○",
 };
 
-const claimMeta = Object.values(CLAIM_META);
-const CLAIMS_LIVE = claimMeta.filter(
-	(meta) => meta.status === "available",
-).length;
-const CLAIMS_TOTAL = claimMeta.length;
-
-function subscribeClock(onTick: () => void) {
-	const id = window.setInterval(onTick, 30_000);
-	return () => window.clearInterval(id);
-}
-const getMinute = () => Math.floor(Date.now() / 60_000);
-const getServerMinute = () => null;
+const CLAIMS = claimProgress();
 
 function Label({ children }: { children: ReactNode }) {
 	return (
@@ -43,84 +32,9 @@ function Label({ children }: { children: ReactNode }) {
 	);
 }
 
-function BadgeFace({
-	children,
-	stripe,
-	padding,
-}: {
-	children: ReactNode;
-	stripe: string;
-	padding: string;
-}) {
-	return (
-		<>
-			<span
-				aria-hidden
-				className={`w-full ${stripe}`}
-				style={{ backgroundImage: STRIPES }}
-			/>
-			<span className={`flex items-center gap-2 ${padding}`}>
-				<span
-					aria-hidden
-					className="h-2 w-2 rounded-full bg-brand-charcoal motion-safe:animate-pulse"
-				/>
-				{children}
-				<span
-					aria-hidden
-					className="ml-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-brand-charcoal text-brand-amber"
-				>
-					<svg
-						viewBox="0 0 16 16"
-						className="h-3 w-3 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 motion-reduce:transition-none"
-						fill="none"
-						stroke="currentColor"
-						strokeWidth="2.5"
-						strokeLinecap="round"
-						strokeLinejoin="round"
-					>
-						<path d="M4.5 11.5l7-7M6 4.5h5.5V10" />
-					</svg>
-				</span>
-			</span>
-			<span
-				aria-hidden
-				className={`w-full ${stripe}`}
-				style={{ backgroundImage: STRIPES }}
-			/>
-		</>
-	);
-}
-
-export function ConstructionChip() {
-	const { t } = useTranslation();
-
-	return (
-		<button
-			id={CHIP_ID}
-			type="button"
-			popoverTarget={PANEL_ID}
-			className="group relative flex flex-col overflow-hidden rounded-md bg-brand-amber font-mono text-[10px] font-bold tracking-[0.1em] whitespace-nowrap md:tracking-[0.15em] text-brand-charcoal uppercase transition hover:brightness-110 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber after:absolute after:-inset-2 after:content-[''] print:hidden md:text-[11px]"
-		>
-			<BadgeFace stripe="h-1" padding="px-2.5 py-1">
-				<span>
-					<span className="sr-only sm:not-sr-only">
-						{t("construction.badgeShort")}
-						{" · "}
-					</span>
-					{CLAIMS_LIVE}/{CLAIMS_TOTAL}
-				</span>
-			</BadgeFace>
-		</button>
-	);
-}
-
 export function ConstructionPlate() {
 	const { t, i18n } = useTranslation();
-	const minute = useSyncExternalStore(
-		subscribeClock,
-		getMinute,
-		getServerMinute,
-	);
+	const minute = useMinute();
 
 	const { stages, startedAt, finishMonth } = CONSTRUCTION;
 	const { total, done, doing } = sumHours(stages);
@@ -144,29 +58,32 @@ export function ConstructionPlate() {
 	return (
 		<>
 			<div
-				id={PANEL_ID}
+				id={PLATE_ID}
 				popover="auto"
 				role="dialog"
-				aria-labelledby={`${PANEL_ID}-title`}
-				className="fixed inset-auto top-16 left-4 m-0 max-h-[min(34rem,calc(100dvh-7rem))] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain [scrollbar-color:var(--color-brand-line)_transparent] [scrollbar-width:thin] rounded-xl border border-brand-line bg-brand-graphite p-0 text-brand-ivory shadow-2xl shadow-black/60 backdrop:bg-brand-charcoal/70 backdrop:backdrop-blur-sm md:top-20 md:left-6"
+				aria-labelledby={`${PLATE_ID}-title`}
+				className="fixed inset-auto top-[calc(var(--pill-bottom)+0.5rem)] left-[calc(50%-min(10rem,50vw-1rem))] m-0 max-h-[min(34rem,calc(100dvh-var(--pill-bottom)-1.5rem))] w-[min(20rem,calc(100vw-2rem))] overflow-y-auto overscroll-contain [scrollbar-color:var(--color-brand-line)_transparent] [scrollbar-width:thin] rounded-xl border border-brand-line bg-brand-graphite p-0 text-brand-ivory shadow-2xl shadow-black/60 backdrop:bg-brand-charcoal/70 backdrop:backdrop-blur-sm"
 			>
 				<div aria-hidden className="h-2" style={{ backgroundImage: STRIPES }} />
 
 				<div className="flex items-start justify-between gap-3 px-4 pt-3">
 					<div>
 						<h2
-							id={`${PANEL_ID}-title`}
+							id={`${PLATE_ID}-title`}
 							className="font-display text-base font-medium tracking-tight uppercase"
 						>
 							{t("construction.title")}
 						</h2>
+						<p className="mt-1 font-mono text-[11px] tracking-[0.15em] text-brand-amber uppercase">
+							{t("construction.claimsLive")} · {CLAIMS.live}/{CLAIMS.total}
+						</p>
 						<p className="mt-0.5 text-xs text-brand-mist">
 							{t("construction.owner")}: {t("construction.ownerName")}
 						</p>
 					</div>
 					<button
 						type="button"
-						popoverTarget={PANEL_ID}
+						popoverTarget={PLATE_ID}
 						popoverTargetAction="hide"
 						aria-label={t("construction.close")}
 						className="-mt-1 -mr-2 flex h-11 w-11 shrink-0 items-center justify-center text-brand-mist transition-colors hover:text-brand-ivory focus-visible:outline-2 focus-visible:outline-brand-amber"

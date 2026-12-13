@@ -3,6 +3,8 @@ type Career = {
 	company: string | null;
 };
 
+export const RESUME_PATH = "/curriculo-andressa-vargas-conrado.pdf";
+
 export const CAREER: Career = {
 	startDate: "2024-11-01",
 	company: "WEG",

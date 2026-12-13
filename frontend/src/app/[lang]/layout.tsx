@@ -13,7 +13,7 @@ import { ExperienceProvider } from "@/components/experience/ExperienceProvider";
 import { ProfileGate } from "@/components/experience/ProfileGate";
 import { InlineScript } from "@/components/InlineScript";
 import { INTRO_SCRIPT } from "@/lib/intro";
-import { ConstructionPlate } from "@/components/ConstructionBadge";
+import { ConstructionPlate } from "@/components/ConstructionPlate";
 
 const unbounded = Unbounded({
 	subsets: ["latin"],

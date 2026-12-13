@@ -7,10 +7,47 @@
 		"subtitle": "Andressa Vargas Conrado — Full stack developer, Java + React.",
 		"start": "Start verifying",
 		"summary": "30-second summary",
+		"viewing": "Viewing as",
+		"resume": "Résumé PDF",
+		"apiUp": "API live · {{ms}}ms",
+		"deploy": "last deploy {{when}}",
 		"logoAlt": "AV monogram",
 		"tape": "Test area ✦ Step in and test it",
 		"scrollIdle": "{{count}} tests",
 		"scrollProgress": "{{verified}}/{{total}} verified"
+	},
+	"topbar": {
+		"label": "Quick navigation",
+		"top": "Back to top",
+		"menu": "Menu",
+		"live": "live",
+		"progress": "{{live}} of {{total}} tests live. Open the construction board"
+	},
+	"about": {
+		"label": "About me",
+		"title": "From civil engineer to full-stack dev.",
+		"bio_one": "For {{count}} year I've been building web systems for WEG's product engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
+		"bio_other": "For {{count}} years I've been building web systems for WEG's product engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
+		"resume": "Full résumé · PDF",
+		"timeline": {
+			"civil": {
+				"text": "Civil Engineering"
+			},
+			"structural": {
+				"text": "Structural design"
+			},
+			"firstCode": {
+				"text": "First code, self-taught"
+			},
+			"weg": {
+				"date": "Nov 2024",
+				"text": "Full stack at WEG — product engineering"
+			},
+			"today": {
+				"date": "today",
+				"text": "Platform with generative AI and versioning"
+			}
+		}
 	},
 	"counterHelp": {
 		"everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
@@ -193,8 +230,6 @@
 		"contactTitle": "Contact"
 	},
 	"construction": {
-		"badge": "Under construction",
-		"badgeShort": "Under construction",
 		"title": "Construction board",
 		"version": "PROVA. · version 0.1",
 		"startedAt": "Started",

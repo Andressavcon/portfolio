@@ -8,8 +8,11 @@ import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
 import type { Claim } from "@/lib/api";
 import { splitClaims, type ClaimEntry } from "@/lib/claims";
 
+import { Sheet } from "@/components/sheet/Sheet";
+import { useHistorySheet } from "@/components/sheet/useHistorySheet";
+
 import { ClaimPanel } from "./ClaimPanel";
-import { ClaimSheet } from "./ClaimSheet";
+import { LiveDot } from "./LiveDot";
 
 type ClaimsReportProps = {
 	claims: Claim[];
@@ -20,15 +23,6 @@ const PANEL_ID = "claim-panel";
 
 const buttonId = (slug: string) => `claim-${slug}`;
 
-function LiveDot() {
-	return (
-		<span aria-hidden className="relative flex h-2.5 w-2.5 shrink-0">
-			<span className="absolute inline-flex h-full w-full rounded-full bg-brand-lime opacity-60 motion-safe:animate-ping" />
-			<span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-brand-lime" />
-		</span>
-	);
-}
-
 export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const { t } = useTranslation();
 	const { profile, verified, markVerified } = useExperience();
@@ -36,10 +30,10 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const [selected, setSelected] = useState<string | null>(
 		ready[0]?.claim.slug ?? null,
 	);
-	const [sheet, setSheet] = useState<string | null>(null);
+	const sheetState = useHistorySheet<string>(MOBILE);
+	const sheet = sheetState.value;
 	const [showComing, setShowComing] = useState(false);
 	const pendingRef = useRef<string | null>(null);
-	const pushedRef = useRef(false);
 	const returnRef = useRef<string | null>(null);
 	const markVerifiedRef = useRef(markVerified);
 
@@ -67,28 +61,6 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	}, []);
 
 	useEffect(() => {
-		if (!sheet) return;
-		const media = window.matchMedia(MOBILE);
-
-		function onPop() {
-			if (!pushedRef.current) return;
-			pushedRef.current = false;
-			setSheet(null);
-		}
-
-		function onResize() {
-			if (!media.matches) closeSheet();
-		}
-
-		window.addEventListener("popstate", onPop);
-		media.addEventListener("change", onResize);
-		return () => {
-			window.removeEventListener("popstate", onPop);
-			media.removeEventListener("change", onResize);
-		};
-	}, [sheet]);
-
-	useEffect(() => {
 		if (sheet || !returnRef.current) return;
 		document.getElementById(buttonId(returnRef.current))?.focus();
 		returnRef.current = null;
@@ -96,14 +68,7 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 
 	function openSheet(slug: string) {
 		returnRef.current = slug;
-		window.history.pushState(null, "");
-		pushedRef.current = true;
-		setSheet(slug);
-	}
-
-	function closeSheet() {
-		if (pushedRef.current) window.history.back();
-		else setSheet(null);
+		sheetState.open(slug);
 	}
 
 	function choose(slug: string) {
@@ -130,11 +95,11 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	return (
 		<section
 			aria-labelledby="claims-title"
-			className="shell pt-(--space-block) pb-(--space-block)"
+			className="shell pt-(--card-top) pb-(--space-block)"
 		>
 			<div className="@container">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					02 — {t("claimsSection.label")}
+					03 — {t("claimsSection.label")}
 				</p>
 				<h2
 					id="claims-title"
@@ -323,11 +288,11 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 				</aside>
 			</div>
 
-			<ClaimSheet
+			<Sheet
 				open={sheetEntry !== undefined}
 				titleId="claim-sheet-title"
 				closeLabel={t("claimsSection.close")}
-				onRequestClose={closeSheet}
+				onRequestClose={sheetState.close}
 			>
 				{sheetEntry && (
 					<ClaimPanel
@@ -337,16 +302,15 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 						verified={verified.includes(sheetEntry.claim.slug)}
 						replaceOnRun
 						onLeave={() => {
-							pushedRef.current = false;
 							returnRef.current = null;
-							setSheet(null);
+							sheetState.leave();
 						}}
 						onRun={() => {
 							pendingRef.current = sheetEntry.claim.slug;
 						}}
 					/>
 				)}
-			</ClaimSheet>
+			</Sheet>
 		</section>
 	);
 }

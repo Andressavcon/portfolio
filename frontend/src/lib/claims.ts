@@ -105,3 +105,10 @@ export function splitClaims(
 		coming: entries.filter((entry) => entry.meta?.status !== "available"),
 	};
 }
+
+export function claimProgress(meta: Record<string, ClaimMeta> = CLAIM_META) {
+	const all = Object.values(meta);
+	const live = all.filter((entry) => entry.status === "available").length;
+	const total = all.length;
+	return { live, total, ratio: total ? live / total : 0 };
+}

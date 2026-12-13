@@ -1,6 +1,12 @@
 import { describe, expect, it } from "vitest";
 
-import { CLAIM_META, claimNumber, splitClaims, type ClaimMeta } from "./claims";
+import {
+	CLAIM_META,
+	claimNumber,
+	claimProgress,
+	splitClaims,
+	type ClaimMeta,
+} from "./claims";
 
 const claims = [
 	{ slug: "c", titulo: "C", ordem: 3 },
@@ -54,5 +60,26 @@ describe("claimNumber", () => {
 	it("pads to two digits", () => {
 		expect(claimNumber(0)).toBe("01");
 		expect(claimNumber(11)).toBe("12");
+	});
+});
+
+describe("claimProgress", () => {
+	it("counts available claims over all claims", () => {
+		expect(
+			claimProgress({
+				a: { stack: "", status: "available" },
+				b: { stack: "", status: "soon" },
+				c: { stack: "", status: "soon" },
+				d: { stack: "", status: "available" },
+			}),
+		).toEqual({ live: 2, total: 4, ratio: 0.5 });
+	});
+
+	it("handles an empty list", () => {
+		expect(claimProgress({})).toEqual({ live: 0, total: 0, ratio: 0 });
+	});
+
+	it("matches the real list", () => {
+		expect(claimProgress(CLAIM_META)).toMatchObject({ live: 4, total: 12 });
 	});
 });
