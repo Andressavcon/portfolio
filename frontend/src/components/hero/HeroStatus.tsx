@@ -13,7 +13,7 @@ const BUILT_AT = process.env.NEXT_PUBLIC_BUILT_AT;
 
 export function HeroStatus() {
 	const { t, i18n } = useTranslation();
-	const { result } = useLiveProbe(API_URL, API_URL !== "");
+	const { result, slow } = useLiveProbe(API_URL, API_URL !== "");
 	const minute = useMinute();
 	const deploy =
 		minute === null
@@ -25,7 +25,11 @@ export function HeroStatus() {
 			<span aria-live="polite" className="inline-flex items-center gap-2">
 				{result === null ? (
 					<span className="motion-safe:animate-pulse">
-						{t("claimsSection.proof.calling")}
+						{t(
+							slow
+								? "claimsSection.proof.waking"
+								: "claimsSection.proof.calling",
+						)}
 					</span>
 				) : result.kind === "ok" ? (
 					<>

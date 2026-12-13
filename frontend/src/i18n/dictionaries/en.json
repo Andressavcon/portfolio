@@ -127,6 +127,7 @@
 			"label": "Live proof",
 			"live": "Live",
 			"calling": "calling the API…",
+			"waking": "waking the API up…",
 			"down": "API is down right now",
 			"retry": "Try again",
 			"more_one": "… +{{count}} line",
