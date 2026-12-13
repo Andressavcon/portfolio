@@ -26,8 +26,8 @@
 	"about": {
 		"label": "Quem sou",
 		"title": "De engenheira civil a dev full stack.",
-		"bio_one": "Há {{count}} ano crio sistemas web para a engenharia de produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
-		"bio_other": "Há {{count}} anos crio sistemas web para a engenharia de produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
+		"bio_one": "Há {{count}} ano crio sistemas web para a Engenharia de Produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
+		"bio_other": "Há {{count}} anos crio sistemas web para a Engenharia de Produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
 		"resume": "Currículo completo · PDF",
 		"timeline": {
 			"civil": {
@@ -40,12 +40,8 @@
 				"text": "Primeiro código, estudando sozinha"
 			},
 			"weg": {
-				"date": "nov/2024",
-				"text": "Full stack na WEG — engenharia de produto"
-			},
-			"today": {
-				"date": "hoje",
-				"text": "Plataforma com IA generativa e versões"
+				"date": "nov/2024 → hoje",
+				"text": "Full stack na WEG — Engenharia de Produto"
 			}
 		}
 	},

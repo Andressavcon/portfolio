@@ -12,14 +12,11 @@ type Milestone = {
 	live?: boolean;
 };
 
-const TODAY = (process.env.NEXT_PUBLIC_BUILT_AT ?? "").slice(0, 10);
-
 const MILESTONES: Milestone[] = [
 	{ id: "civil", dates: ["2015", "2019"] },
 	{ id: "structural", dates: ["2020", "2022"] },
 	{ id: "firstCode", dates: ["2022"] },
-	{ id: "weg", dates: ["2024-11"], named: true },
-	{ id: "today", dates: [TODAY], named: true, live: true },
+	{ id: "weg", dates: ["2024-11"], named: true, live: true },
 ];
 
 export function AboutSection({ years }: { years: number }) {
