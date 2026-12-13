@@ -4,7 +4,7 @@
 		"counter": "VERIFIED CLAIMS",
 		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
 		"titleLine2": "TEST IT.",
-		"subtitle": "Andressa Vargas Conrado — Full stack developer, Java + React.",
+		"subtitle": "Andressa Vargas Conrado — Full-stack developer, Java + React.",
 		"start": "Start verifying",
 		"summary": "30-second summary",
 		"viewing": "Viewing as",
@@ -26,8 +26,8 @@
 	"about": {
 		"label": "About me",
 		"title": "From civil engineer to full-stack dev.",
-		"bio_one": "For {{count}} year I've been building web systems for WEG's product engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
-		"bio_other": "For {{count}} years I've been building web systems for WEG's product engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
+		"bio_one": "For {{count}} year I've been building web systems for WEG's Product Engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
+		"bio_other": "For {{count}} years I've been building web systems for WEG's Product Engineering, from the database to the screen, with Java, Spring Boot, React and Next.js. I came from civil engineering and brought along the habit of planning before building.",
 		"resume": "Full résumé · PDF",
 		"timeline": {
 			"civil": {
@@ -40,12 +40,8 @@
 				"text": "First code, self-taught"
 			},
 			"weg": {
-				"date": "Nov 2024",
-				"text": "Full stack at WEG — product engineering"
-			},
-			"today": {
-				"date": "today",
-				"text": "Platform with generative AI and versioning"
+				"date": "Nov 2024 → today",
+				"text": "Full stack at WEG — Product Engineering"
 			}
 		}
 	},
@@ -211,7 +207,7 @@
 	},
 	"summary": {
 		"metaTitle": "30-second summary — Andressa Vargas Conrado",
-		"metaDescription": "Java + React full stack developer: experience, stack, verified tests and résumé in PDF.",
+		"metaDescription": "Java + React full-stack developer: experience, stack, verified tests and résumé in PDF.",
 		"back": "Back to the site",
 		"eyebrow": "Summary · 30 s",
 		"years_one": "{{count}} year.",
