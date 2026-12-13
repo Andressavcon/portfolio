@@ -11,7 +11,7 @@ import { ProofBox } from "./ProofBox";
 export function ApiProof({ url }: { url: string }) {
 	const { t } = useTranslation();
 	const { ref, inView } = useInView<HTMLDivElement>(0.2);
-	const { result, loading, retry } = useLiveProbe(url, inView);
+	const { result, loading, slow, retry } = useLiveProbe(url, inView);
 	const live = result?.kind === "ok";
 	const failed = result?.kind === "down" || result?.kind === "http";
 
@@ -47,7 +47,11 @@ export function ApiProof({ url }: { url: string }) {
 
 					{loading && (
 						<p className="text-brand-mist motion-safe:animate-pulse">
-							{t("claimsSection.proof.calling")}
+							{t(
+								slow
+									? "claimsSection.proof.waking"
+									: "claimsSection.proof.calling",
+							)}
 						</p>
 					)}
 

@@ -127,6 +127,7 @@
 			"label": "Prueba viva",
 			"live": "En vivo",
 			"calling": "llamando a la API…",
+			"waking": "despertando la API…",
 			"down": "API fuera de línea ahora",
 			"retry": "Intentar de nuevo",
 			"more_one": "… +{{count}} línea",

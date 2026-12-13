@@ -1,4 +1,5 @@
-export const PROBE_TIMEOUT_MS = 5000;
+export const PROBE_TIMEOUT_MS = 10_000;
+export const PROBE_SLOW_MS = 1500;
 export const PROBE_TTL_MS = 30_000;
 
 export type ProbeResult =
