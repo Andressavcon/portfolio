@@ -1,4 +1,11 @@
 api.andressavcon.com.br {
 	encode gzip
+	log {
+		output file /data/access.log {
+			roll_size 10MiB
+			roll_keep 3
+		}
+		format json
+	}
 	reverse_proxy api:8080
 }
