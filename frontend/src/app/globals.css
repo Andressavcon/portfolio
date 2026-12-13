@@ -205,17 +205,18 @@ body {
 
 @keyframes stack-sink {
 	to {
-		scale: 0.92;
+		scale: 0.94;
 	}
 }
 
 @keyframes stack-veil {
 	to {
-		opacity: 0.9;
+		opacity: 0.85;
 	}
 }
 
 @keyframes stack-fade {
+	60%,
 	to {
 		opacity: 0;
 	}
@@ -261,8 +262,6 @@ body {
 
 		& .stack-content {
 			animation-name: stack-fade;
-			animation-range: cover var(--stack-start)
-				cover calc(var(--stack-start) + 64px);
 		}
 
 		& .stack-veil {
