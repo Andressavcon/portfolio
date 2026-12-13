@@ -7,10 +7,47 @@
 		"subtitle": "Andressa Vargas Conrado — Desarrolladora full stack Java + React.",
 		"start": "Empezar a verificar",
 		"summary": "Resumen en 30 s",
+		"viewing": "Viendo como",
+		"resume": "Currículum PDF",
+		"apiUp": "API en línea · {{ms}}ms",
+		"deploy": "último deploy {{when}}",
 		"logoAlt": "Monograma AV",
 		"tape": "Área de ensayos ✦ Entra y pruébalo",
 		"scrollIdle": "{{count}} ensayos",
 		"scrollProgress": "{{verified}}/{{total}} verificados"
+	},
+	"topbar": {
+		"label": "Navegación rápida",
+		"top": "Volver arriba",
+		"menu": "Menú",
+		"live": "en línea",
+		"progress": "{{live}} de {{total}} ensayos en línea. Abrir el cartel de obra"
+	},
+	"about": {
+		"label": "Quién soy",
+		"title": "De ingeniera civil a dev full stack.",
+		"bio_one": "Hace {{count}} año creo sistemas web para la ingeniería de producto de WEG, de la base de datos a la pantalla, con Java, Spring Boot, React y Next.js. Vengo de la ingeniería civil y traje de allí el hábito de planificar antes de construir.",
+		"bio_other": "Hace {{count}} años creo sistemas web para la ingeniería de producto de WEG, de la base de datos a la pantalla, con Java, Spring Boot, React y Next.js. Vengo de la ingeniería civil y traje de allí el hábito de planificar antes de construir.",
+		"resume": "Currículum completo · PDF",
+		"timeline": {
+			"civil": {
+				"text": "Ingeniería Civil"
+			},
+			"structural": {
+				"text": "Proyectos estructurales"
+			},
+			"firstCode": {
+				"text": "Primer código, estudiando sola"
+			},
+			"weg": {
+				"date": "nov/2024",
+				"text": "Full stack en WEG — ingeniería de producto"
+			},
+			"today": {
+				"date": "hoy",
+				"text": "Plataforma con IA generativa y versiones"
+			}
+		}
 	},
 	"counterHelp": {
 		"everyday": "Es como la barra de progreso de un curso en línea: muestra cuántas clases ya completaste y cuántas faltan.",
@@ -193,8 +230,6 @@
 		"contactTitle": "Contacto"
 	},
 	"construction": {
-		"badge": "En construcción",
-		"badgeShort": "En construcción",
 		"title": "Cartel de obra",
 		"version": "PROVA. · versión 0.1",
 		"startedAt": "Inicio",

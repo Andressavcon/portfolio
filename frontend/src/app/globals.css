@@ -106,6 +106,22 @@
 	--gutter: clamp(1.5rem, 1rem + 2.5vw, 3.5rem);
 	--space-section: clamp(4rem, 2.5rem + 6vh, 8rem);
 	--space-block: clamp(2.5rem, 1.5rem + 3vh, 4rem);
+	--pill-top: 0.75rem;
+	--pill-h: 2.75rem;
+	--pill-bottom: calc(var(--pill-top) + var(--pill-h));
+	--card-top: max(var(--space-block), calc(var(--pill-bottom) + 1.75rem));
+}
+
+@media (min-width: 48rem) {
+	:root {
+		--pill-h: 3rem;
+	}
+}
+
+html[data-pill] #profile-menu {
+	top: calc(var(--pill-bottom) + 0.5rem);
+	right: auto;
+	left: calc(50% - min(9rem, 50vw - 1.5rem));
 }
 
 @utility shell {
@@ -224,7 +240,7 @@ body {
 
 @supports (animation-timeline: view()) {
 	.stack {
-		timeline-scope: --card-2, --card-3;
+		timeline-scope: --card-2, --card-3, --card-4;
 	}
 
 	.stack-anchor[data-card="2"] {
@@ -233,6 +249,10 @@ body {
 
 	.stack-anchor[data-card="3"] {
 		view-timeline: --card-3 block;
+	}
+
+	.stack-anchor[data-card="4"] {
+		view-timeline: --card-4 block;
 	}
 
 	.stack-card {
@@ -247,7 +267,11 @@ body {
 		--stack-cover: --card-3;
 	}
 
-	.stack-card:is([data-card="1"], [data-card="2"]) {
+	.stack-card[data-card="3"] {
+		--stack-cover: --card-4;
+	}
+
+	.stack-card:is([data-card="1"], [data-card="2"], [data-card="3"]) {
 		& :is(.stack-face, .stack-content, .stack-veil) {
 			animation-duration: auto;
 			animation-timing-function: linear;
@@ -270,7 +294,8 @@ body {
 	}
 
 	@media (prefers-reduced-motion: reduce) {
-		.stack-card:is([data-card="1"], [data-card="2"]) .stack-face {
+		.stack-card:is([data-card="1"], [data-card="2"], [data-card="3"])
+			.stack-face {
 			animation-name: none;
 		}
 	}

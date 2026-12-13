@@ -4,9 +4,10 @@ import { locales, type Locale } from "@/i18n/config";
 type LanguageSwitcherProps = {
   current: Locale;
   label: string;
+  replace?: boolean;
 };
 
-export function LanguageSwitcher({ current, label }: LanguageSwitcherProps) {
+export function LanguageSwitcher({ current, label, replace }: LanguageSwitcherProps) {
   return (
     <nav aria-label={label} className="flex gap-1 font-mono text-xs tracking-widest">
       {locales.map((locale) => {
@@ -16,6 +17,7 @@ export function LanguageSwitcher({ current, label }: LanguageSwitcherProps) {
             key={locale}
             href={`/${locale}`}
             hrefLang={locale}
+            replace={replace}
             aria-current={isActive ? "page" : undefined}
             className={`rounded-md px-2 py-1 transition-colors ${
               isActive ? "text-brand-amber" : "text-brand-mist hover:text-inherit"

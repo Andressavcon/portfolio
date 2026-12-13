@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, type ReactNode } from "react";
 
-type ClaimSheetProps = {
+type SheetProps = {
 	open: boolean;
 	titleId: string;
 	closeLabel: string;
@@ -10,13 +10,13 @@ type ClaimSheetProps = {
 	children: ReactNode;
 };
 
-export function ClaimSheet({
+export function Sheet({
 	open,
 	titleId,
 	closeLabel,
 	onRequestClose,
 	children,
-}: ClaimSheetProps) {
+}: SheetProps) {
 	const ref = useRef<HTMLDialogElement>(null);
 
 	useEffect(() => {

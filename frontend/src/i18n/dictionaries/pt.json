@@ -7,10 +7,47 @@
 		"subtitle": "Andressa Vargas Conrado — Desenvolvedora full stack Java + React.",
 		"start": "Começar a verificar",
 		"summary": "Resumo em 30s",
+		"viewing": "Vendo como",
+		"resume": "Currículo PDF",
+		"apiUp": "API no ar · {{ms}}ms",
+		"deploy": "último deploy {{when}}",
 		"logoAlt": "Monograma AV",
 		"tape": "Área de ensaios ✦ Entre e teste",
 		"scrollIdle": "{{count}} ensaios",
 		"scrollProgress": "{{verified}}/{{total}} verificados"
+	},
+	"topbar": {
+		"label": "Navegação rápida",
+		"top": "Voltar ao topo",
+		"menu": "Menu",
+		"live": "no ar",
+		"progress": "{{live}} de {{total}} ensaios no ar. Abrir a placa da obra"
+	},
+	"about": {
+		"label": "Quem sou",
+		"title": "De engenheira civil a dev full stack.",
+		"bio_one": "Há {{count}} ano crio sistemas web para a engenharia de produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
+		"bio_other": "Há {{count}} anos crio sistemas web para a engenharia de produto da WEG, do banco de dados à tela, com Java, Spring Boot, React e Next.js. Vim da engenharia civil e trouxe de lá o hábito de planejar antes de construir.",
+		"resume": "Currículo completo · PDF",
+		"timeline": {
+			"civil": {
+				"text": "Engenharia Civil"
+			},
+			"structural": {
+				"text": "Projetos estruturais"
+			},
+			"firstCode": {
+				"text": "Primeiro código, estudando sozinha"
+			},
+			"weg": {
+				"date": "nov/2024",
+				"text": "Full stack na WEG — engenharia de produto"
+			},
+			"today": {
+				"date": "hoje",
+				"text": "Plataforma com IA generativa e versões"
+			}
+		}
 	},
 	"counterHelp": {
 		"everyday": "É como a barra de progresso de um curso online: mostra quantas aulas você já concluiu e quanto falta.",
@@ -193,8 +230,6 @@
 		"contactTitle": "Contato"
 	},
 	"construction": {
-		"badge": "Em construção",
-		"badgeShort": "Em construção",
 		"title": "Placa da obra",
 		"version": "PROVA. · versão 0.1",
 		"startedAt": "Início",
