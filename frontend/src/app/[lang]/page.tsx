@@ -1,21 +1,18 @@
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { AboutSection } from "@/components/about/AboutSection";
-import { ClaimCounter } from "@/components/ClaimCounter";
 import { ClaimsReport } from "@/components/claims/ClaimsReport";
 import { ContactSection } from "@/components/contact/ContactSection";
-import { CounterHelp } from "@/components/experience/CounterHelp";
 import {
 	ProfileMenu,
 	ProfileTrigger,
 } from "@/components/experience/ProfileSwitcher";
+import { CodeWord } from "@/components/hero/CodeWord";
 import { HeroActions } from "@/components/hero/HeroActions";
 import { HeroStatus } from "@/components/hero/HeroStatus";
-import { HeroTape } from "@/components/hero/HeroTape";
-import { HeroViewing } from "@/components/hero/HeroViewing";
 import { LanguageSwitcher } from "@/components/LanguageSwitcher";
-import { StackCard } from "@/components/stack/StackCard";
 import { TopPill } from "@/components/topbar/TopPill";
 import { hasLocale } from "@/i18n/config";
 import { getDictionary } from "@/i18n/dictionaries";
@@ -36,7 +33,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 	);
 
 	return (
-		<main className="stack relative flex min-h-screen flex-col overflow-x-clip bg-[#08080a]">
+		<main className="relative flex min-h-screen flex-col overflow-x-clip bg-brand-charcoal">
 			<TopPill
 				languages={languages}
 				sheetLanguages={
@@ -45,11 +42,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 			/>
 			<ProfileMenu languages={languages} />
 
-			<StackCard
-				index={1}
-				faceClassName="rounded-t-[10px] bg-brand-charcoal"
-				contentClassName="flex min-h-svh flex-col"
-			>
+			<div className="flex min-h-svh flex-col">
 				<header className="shell flex items-center justify-between gap-4 pt-6">
 					<Image
 						src="/brand/av-logo.svg"
@@ -69,25 +62,19 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 					aria-labelledby="hero-title"
 					className="shell @container flex flex-1 flex-col justify-center pt-6 pb-(--space-block)"
 				>
-					<HeroViewing />
-					<div className="flex items-center gap-2">
-						<p className="font-mono text-[11px] tracking-[0.2em] text-brand-mist uppercase md:text-xs">
-							{t.home.counter} <ClaimCounter total={claims.length} />
-						</p>
-						<CounterHelp />
-					</div>
-
-					<h1
-						id="hero-title"
-						className="mt-4 font-display text-display-xl font-medium tracking-tight text-balance uppercase md:mt-6"
-					>
-						{t.home.titleLine1}
-						<br />
-						<span className="text-brand-amber">{t.home.titleLine2}</span>
+					<h1 id="hero-title" className="font-display font-medium uppercase">
+						<span
+							className="hero-line block leading-[0.95] tracking-tight text-balance"
+							style={{ "--chars": t.home.titleLine1.length } as CSSProperties}
+						>
+							{t.home.titleLine1}
+						</span>
+						<CodeWord text={t.home.titleLine2} />
 					</h1>
 
-					<p className="mt-6 max-w-[34ch] font-serif text-lede text-brand-mist italic md:mt-10">
-						{t.home.subtitle}
+					<p className="mt-6 font-serif text-lede text-brand-mist italic md:mt-10">
+						<span className="block">Andressa Vargas Conrado</span>
+						<span className="block">{t.home.subtitle}</span>
 					</p>
 					<HeroStatus />
 
@@ -95,35 +82,25 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 						<HeroActions />
 					</div>
 				</section>
+			</div>
 
-				<HeroTape total={claims.length} />
-			</StackCard>
-
-			<StackCard
-				index={2}
-				anchorId="quem-sou"
-				faceClassName="rounded-t-[18px] bg-[#111113]"
-				contentClassName="lg:flex lg:min-h-svh lg:flex-col lg:justify-center"
+			<div
+				id="quem-sou"
+				className="bg-[#111113] lg:flex lg:min-h-svh lg:flex-col lg:justify-center"
 			>
 				<AboutSection years={years} />
-			</StackCard>
+			</div>
 
-			<StackCard
-				index={3}
-				anchorId="ensaios"
-				faceClassName="rounded-t-[18px] bg-[#141417]"
-			>
+			<div id="ensaios" className="bg-[#141417]">
 				<ClaimsReport claims={claims} />
-			</StackCard>
+			</div>
 
-			<StackCard
-				index={4}
-				anchorId="contato"
-				faceClassName="overflow-clip rounded-t-[18px] bg-brand-graphite"
-				contentClassName="flex min-h-svh flex-col"
+			<div
+				id="contato"
+				className="flex min-h-svh flex-col overflow-clip bg-brand-graphite"
 			>
 				<ContactSection />
-			</StackCard>
+			</div>
 		</main>
 	);
 }
