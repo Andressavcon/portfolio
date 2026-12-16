@@ -160,7 +160,7 @@ export function ContactSection() {
 
 			<div className="shell @container relative pt-(--card-top) pb-(--space-block)">
 				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					04 — {t("contact.label")}
+					{t("contact.label")}
 				</p>
 				<h2
 					id="contact-title"
