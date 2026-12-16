@@ -98,19 +98,7 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 			className="shell pt-(--card-top) pb-(--space-block)"
 		>
 			<div className="@container">
-				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					03 — {t("claimsSection.label")}
-				</p>
-				<h2
-					id="claims-title"
-					className="mt-4 font-display text-display-m font-medium uppercase tracking-tight text-balance"
-				>
-					{t("claimsSection.title", { count: claims.length })}{" "}
-					<span className="text-brand-mist">
-						{t("claimsSection.titleAccent")}
-					</span>
-				</h2>
-				<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">
+				<p className="max-w-xl leading-relaxed text-brand-mist">
 					{t("claimsSection.intro", { context: profile ?? undefined })}
 				</p>
 				<div className="mt-3">

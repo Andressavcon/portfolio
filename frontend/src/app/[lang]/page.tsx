@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 
 import { AboutSection } from "@/components/about/AboutSection";
 import { InkReveal } from "@/components/about/InkReveal";
+import { ClaimsIntro } from "@/components/claims/ClaimsIntro";
 import { ClaimsReport } from "@/components/claims/ClaimsReport";
 import { ContactSection } from "@/components/contact/ContactSection";
 import {
@@ -89,7 +90,11 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				<AboutSection years={years} />
 			</InkReveal>
 
-			<div id="ensaios" className="bg-[#141417]">
+			<InkReveal tone="dark">
+				<ClaimsIntro />
+			</InkReveal>
+
+			<div id="ensaios" className="bg-brand-charcoal">
 				<ClaimsReport claims={claims} />
 			</div>
 
