@@ -26,4 +26,24 @@ public class JobService {
     public Optional<Job> find(UUID id) {
         return repository.findById(id);
     }
+
+    @Transactional
+    public Job start(UUID id) {
+        Job job = repository.findById(id).orElseThrow();
+        job.start();
+        return job;
+    }
+
+    @Transactional
+    public void complete(UUID id) {
+        repository.findById(id).orElseThrow().complete();
+    }
+
+    @Transactional
+    public JobStatus fail(UUID id, String reason) {
+        Job job = repository.findById(id).orElseThrow();
+        job.fail(reason);
+        job.retryOrGiveUp();
+        return job.getStatus();
+    }
 }

@@ -18,6 +18,10 @@ spring:
     username: prova
     password: prova
 
+  listener:
+    simple:
+      default-requeue-rejected: false
+
   jpa:
     hibernate:
       ddl-auto: validate
