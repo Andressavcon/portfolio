@@ -30,12 +30,8 @@ export function FaqSection() {
 			</div>
 
 			<div className="border-t border-brand-line">
-				{items.map((item, index) => (
-					<details
-						key={item.q}
-						open={index === 0}
-						className="group border-b border-brand-line"
-					>
+				{items.map((item) => (
+					<details key={item.q} className="group border-b border-brand-line">
 						<summary className="flex cursor-pointer list-none items-center justify-between gap-6 py-5 text-base font-medium transition-colors hover:text-brand-amber focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber md:text-lg [&::-webkit-details-marker]:hidden">
 							{item.q}
 							<span
