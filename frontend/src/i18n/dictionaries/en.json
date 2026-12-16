@@ -1,20 +1,14 @@
 {
 	"home": {
-		"scroll": "Scroll to the tests",
-		"counter": "VERIFIED CLAIMS",
 		"titleLine1": "DON'T BELIEVE MY RÉSUMÉ.",
 		"titleLine2": "TEST IT.",
 		"subtitle": "Full Stack Developer, Java & React",
 		"start": "Start verifying",
 		"summary": "30-second summary",
-		"viewing": "Viewing as",
 		"resume": "Résumé PDF",
 		"apiUp": "API live · {{ms}}ms",
 		"deploy": "last deploy {{when}}",
-		"logoAlt": "AV monogram",
-		"tape": "Test area ✦ Step in and test it",
-		"scrollIdle": "{{count}} tests",
-		"scrollProgress": "{{verified}}/{{total}} verified"
+		"logoAlt": "AV monogram"
 	},
 	"topbar": {
 		"label": "Quick navigation",
@@ -45,22 +39,8 @@
 			}
 		}
 	},
-	"counterHelp": {
-		"everyday": "It's like the progress bar of an online course: it shows how many lessons you've finished and how many are left.",
-		"title": "Verified claims",
-		"text1": "Every line of my résumé becomes an experiment that actually runs, on the real back end.",
-		"text2": "This counter shows how many you have already tested."
-	},
 	"languages": {
 		"label": "Language"
-	},
-	"help": {
-		"everyday": "IN EVERYDAY LIFE",
-		"label": "HELP",
-		"open": "Help",
-		"close": "Close help",
-		"docs": "SEE FULL DOCUMENTATION →",
-		"comingSoon": "FULL DOCUMENTATION COMING SOON"
 	},
 	"meta": {
 		"title": "Andressa Vargas Conrado — PROVA.",
@@ -100,8 +80,6 @@
 	},
 	"claimsSection": {
 		"label": "Tests",
-		"title": "{{count}} claims.",
-		"titleAccent": "Pick one.",
 		"intro": "Every line of my résumé became a test. The available ones run on the real system.",
 		"status": {
 			"available": "Available",
@@ -112,13 +90,7 @@
 		"code": "Code",
 		"test": "Test",
 		"intro_quick": "Ready ones come first. The rest is under construction, tucked in the drawer.",
-		"moreComing_one": "+ {{count}} under construction",
-		"moreComing_other": "+ {{count}} under construction",
-		"hideComing": "Hide the ones under construction",
 		"comingTitle": "Under construction",
-		"readyTitle_one": "{{count}} ready. Pick one.",
-		"readyTitle_other": "{{count}} ready. Pick one.",
-		"number": "Test {{number}}",
 		"close": "Close",
 		"proof": {
 			"label": "Live proof",
@@ -229,14 +201,11 @@
 	},
 	"construction": {
 		"title": "Construction board",
-		"version": "PROVA. · version 0.1",
 		"startedAt": "Started",
 		"owner": "Lead engineer",
 		"ownerName": "Andressa Vargas Conrado",
 		"claimsLive": "Tests live",
 		"progress": "Progress",
-		"progressValue": "{{done}} of {{total}} h · {{percent}}%",
-		"hoursNote": "Hours logged in Git + estimate of what's left",
 		"doing": "In progress",
 		"next": "Next delivery",
 		"countdown": "{{days}} d · {{hours}} h",
@@ -356,10 +325,10 @@
 			},
 			{
 				"q": "Where is the code?",
-				"a": "On GitHub, open. Each test links straight to its code and to the test that covers it."
+				"a": "On GitHub, open. Each test links straight to its code and to the automated test that covers it."
 			},
 			{
-				"q": "What happens when I click Run?",
+				"q": "What happens when I click Run test?",
 				"a": "You test the claim. In the APIs test, the answer comes from the server right then, with the time measured. In the front-end one, you build a button and watch the code appear. In the others, the button takes you to public proof, like the runs on GitHub or the server responding."
 			},
 			{
