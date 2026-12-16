@@ -94,7 +94,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				<ClaimsIntro />
 			</InkReveal>
 
-			<div id="ensaios" className="bg-brand-charcoal">
+			<div id="ensaios" className="relative z-1 bg-brand-charcoal">
 				<ClaimsReport claims={claims} />
 			</div>
 

@@ -1,15 +1,11 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 
 import { useExperience } from "@/components/experience/ExperienceProvider";
-import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
 import type { Claim } from "@/lib/api";
 import { splitClaims, type ClaimEntry } from "@/lib/claims";
-
-import { Sheet } from "@/components/sheet/Sheet";
-import { useHistorySheet } from "@/components/sheet/useHistorySheet";
 
 import { ClaimPanel } from "./ClaimPanel";
 import { LiveDot } from "./LiveDot";
@@ -18,27 +14,17 @@ type ClaimsReportProps = {
 	claims: Claim[];
 };
 
-const MOBILE = "(max-width: 1023px)";
-const PANEL_ID = "claim-panel";
-
-const buttonId = (slug: string) => `claim-${slug}`;
+const panelId = (slug: string) => `claim-panel-${slug}`;
 
 export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const { t } = useTranslation();
-	const { profile, verified, markVerified } = useExperience();
+	const { verified, markVerified } = useExperience();
 	const { ready, coming } = splitClaims(claims);
-	const [selected, setSelected] = useState<string | null>(
-		ready[0]?.claim.slug ?? null,
-	);
-	const sheetState = useHistorySheet<string>(MOBILE);
-	const sheet = sheetState.value;
-	const [showComing, setShowComing] = useState(false);
+	const [open, setOpen] = useState<string | null>(null);
+	const listRef = useRef<HTMLOListElement>(null);
 	const pendingRef = useRef<string | null>(null);
-	const returnRef = useRef<string | null>(null);
 	const markVerifiedRef = useRef(markVerified);
-
-	const current = ready.find((entry) => entry.claim.slug === selected);
-	const sheetEntry = ready.find((entry) => entry.claim.slug === sheet);
+	const firstSlug = ready[0]?.claim.slug ?? null;
 
 	useEffect(() => {
 		markVerifiedRef.current = markVerified;
@@ -61,29 +47,22 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	}, []);
 
 	useEffect(() => {
-		if (sheet || !returnRef.current) return;
-		document.getElementById(buttonId(returnRef.current))?.focus();
-		returnRef.current = null;
-	}, [sheet]);
+		const list = listRef.current;
+		if (!list || !firstSlug) return;
+		const observer = new IntersectionObserver(
+			([entry]) => {
+				if (!entry.isIntersecting) return;
+				setOpen((current) => current ?? firstSlug);
+				observer.disconnect();
+			},
+			{ threshold: 0.35 },
+		);
+		observer.observe(list);
+		return () => observer.disconnect();
+	}, [firstSlug]);
 
-	function openSheet(slug: string) {
-		returnRef.current = slug;
-		sheetState.open(slug);
-	}
-
-	function choose(slug: string) {
-		setSelected(slug);
-		if (window.matchMedia(MOBILE).matches) openSheet(slug);
-	}
-
-	function moveFocus(event: KeyboardEvent<HTMLButtonElement>, index: number) {
-		const step =
-			event.key === "ArrowDown" ? 1 : event.key === "ArrowUp" ? -1 : 0;
-		if (!step) return;
-		event.preventDefault();
-		const next = ready[(index + step + ready.length) % ready.length];
-		setSelected(next.claim.slug);
-		document.getElementById(buttonId(next.claim.slug))?.focus();
+	function toggle(slug: string) {
+		setOpen((current) => (current === slug ? null : slug));
 	}
 
 	function titleOf(entry: ClaimEntry) {
@@ -95,210 +74,101 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	return (
 		<section
 			aria-labelledby="claims-title"
-			className="shell pt-(--card-top) pb-(--space-block)"
+			className="shell pt-[clamp(1rem,4svh,2.5rem)] pb-(--space-block)"
 		>
-			<div className="@container">
-				<p className="max-w-xl leading-relaxed text-brand-mist">
-					{t("claimsSection.intro", { context: profile ?? undefined })}
-				</p>
-				<div className="mt-3">
-					<ProfileGreeting />
-				</div>
-
-				<ul className="mt-8 flex flex-wrap gap-x-6 gap-y-2 font-mono text-[11px] uppercase tracking-[0.15em] text-brand-mist">
-					<li className="flex items-center gap-2">
-						<LiveDot />
-						{t("claimsSection.status.available")}
-					</li>
-					<li>
-						<span aria-hidden>○</span> {t("claimsSection.status.soon")}
-					</li>
-					<li>
-						<span aria-hidden className="text-brand-amber">
-							✓
-						</span>{" "}
-						{t("claimsSection.status.verified")}
-					</li>
-				</ul>
-			</div>
-
-			<div className="mt-(--space-block) lg:grid lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-16">
-				<div>
-					<p className="mb-4 font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-						{t("claimsSection.readyTitle", { count: ready.length })}
-					</p>
-					<ol>
-						{ready.map((entry, index) => {
-							const { slug } = entry.claim;
-							const isSelected = selected === slug;
-							const isVerified = verified.includes(slug);
-							return (
-								<li
-									key={slug}
-									className={`bleed-x border-t border-brand-line transition-colors duration-300 md:-mx-4 md:px-4 ${
-										isSelected ? "lg:bg-brand-graphite" : ""
-									}`}
-								>
-									<button
-										id={buttonId(slug)}
-										type="button"
-										aria-pressed={isSelected}
-										aria-controls={PANEL_ID}
-										onClick={() => choose(slug)}
-										onKeyDown={(event) => moveFocus(event, index)}
-										className="group flex w-full items-center gap-4 py-5 text-left focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-lime lg:py-4"
-									>
-										<span
-											className={`w-8 shrink-0 font-mono text-xs transition-colors ${
-												isSelected ? "lg:text-brand-lime" : ""
-											} text-brand-mist`}
-										>
-											{entry.number}
-										</span>
-										<span
-											className={`min-w-0 flex-1 break-words font-display text-lg font-medium uppercase leading-tight tracking-tight transition-colors md:text-2xl ${
-												isSelected ? "lg:text-brand-lime" : ""
-											}`}
-										>
-											{titleOf(entry)}
-										</span>
-										<span className="flex shrink-0 items-center gap-3">
-											{isVerified ? (
-												<span
-													aria-hidden
-													className="font-mono text-sm text-brand-amber"
-												>
-													✓
-												</span>
-											) : (
-												<LiveDot />
-											)}
-											<span className="sr-only">
-												{t(
-													`claimsSection.status.${isVerified ? "verified" : "available"}`,
-												)}
-											</span>
-											<span
-												aria-hidden
-												className="font-mono text-brand-mist transition-transform group-hover:translate-x-0.5 lg:hidden"
-											>
-												→
-											</span>
-										</span>
-									</button>
-								</li>
-							);
-						})}
-					</ol>
-
-					{coming.length > 0 && (
-						<div className="border-t border-brand-line">
+			<ol ref={listRef} className="border-t border-brand-line">
+				{ready.map((entry) => {
+					const { slug } = entry.claim;
+					const isOpen = open === slug;
+					const isVerified = verified.includes(slug);
+					return (
+						<li
+							key={slug}
+							className="claim-row border-b border-brand-line"
+							data-open={isOpen || undefined}
+						>
 							<button
 								type="button"
-								aria-expanded={showComing}
-								aria-controls="claims-coming"
-								onClick={() => setShowComing((value) => !value)}
-								className="my-4 flex w-full items-center justify-between gap-3 rounded border border-dashed border-brand-line px-4 py-3 text-left font-mono text-xs uppercase tracking-[0.2em] text-brand-mist transition-colors hover:border-brand-amber hover:text-brand-ivory focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-lime"
+								aria-expanded={isOpen}
+								aria-controls={panelId(slug)}
+								onClick={() => toggle(slug)}
+								className="claim-head group grid w-full grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 py-[clamp(0.75rem,1.4vw,1.25rem)] text-left focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4"
 							>
-								<span>
-									{showComing
-										? t("claimsSection.hideComing")
-										: t("claimsSection.moreComing", { count: coming.length })}
+								<span className="font-mono text-xs text-brand-mist">
+									{entry.number}
 								</span>
-								<span
-									aria-hidden
-									className={`transition duration-300 motion-reduce:transition-none ${showComing ? "rotate-180" : ""}`}
-								>
-									▾
+								<span className="claim-title font-display uppercase">
+									{titleOf(entry)}
+								</span>
+								<span className="flex items-center gap-3 font-mono text-[10px] uppercase tracking-[0.2em]">
+									{isVerified ? (
+										<span className="text-brand-amber">
+											✓
+											<span className="hidden sm:inline">
+												{" "}
+												{t("claimsSection.status.verified")}
+											</span>
+										</span>
+									) : (
+										<span className="flex items-center gap-2 text-brand-lime">
+											<LiveDot />
+											<span className="hidden sm:inline">
+												{t("claimsSection.status.available")}
+											</span>
+										</span>
+									)}
+									<span
+										aria-hidden
+										className="claim-plus text-2xl text-brand-amber"
+									>
+										+
+									</span>
 								</span>
 							</button>
-							<div
-								id="claims-coming"
-								inert={!showComing}
-								className={`grid transition-[grid-template-rows] duration-500 ease-out motion-reduce:transition-none ${
-									showComing ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-								}`}
-							>
-								<ol className="overflow-hidden">
-									{coming.map((entry) => (
-										<li
-											key={entry.claim.slug}
-											className="flex items-start gap-4 border-t border-brand-line py-4 first:border-t-0"
-										>
-											<span className="w-8 shrink-0 pt-0.5 font-mono text-xs text-brand-mist">
-												{entry.number}
-											</span>
-											<span className="min-w-0 flex-1">
-												<span className="block break-words font-display text-base font-medium uppercase leading-tight tracking-tight text-brand-ivory/70">
-													{titleOf(entry)}
-												</span>
-												{entry.meta && (
-													<span className="mt-1 block break-words font-mono text-[10px] tracking-[0.2em] text-brand-mist">
-														{entry.meta.stack}
-													</span>
-												)}
-											</span>
-											<span
-												aria-hidden
-												className="shrink-0 pt-0.5 font-mono text-xs text-brand-mist"
-											>
-												○
-											</span>
-											<span className="sr-only">
-												{t("claimsSection.status.soon")}
-											</span>
-										</li>
-									))}
-								</ol>
+							<div id={panelId(slug)} className="claim-panel" inert={!isOpen}>
+								<div className="overflow-hidden">
+									<div className="pb-[clamp(1.5rem,3vw,2.5rem)] sm:pl-16">
+										<ClaimPanel
+											entry={entry}
+											onRun={() => {
+												pendingRef.current = slug;
+											}}
+										/>
+									</div>
+								</div>
 							</div>
-						</div>
-					)}
+						</li>
+					);
+				})}
+			</ol>
+
+			{coming.length > 0 && (
+				<div className="mt-(--space-block)">
+					<p className="flex justify-between font-mono text-xs uppercase tracking-[0.3em] text-brand-mist">
+						<span>{t("claimsSection.comingTitle")}</span>
+						<span>{coming.length}</span>
+					</p>
+					<ol className="mt-3 grid gap-x-10 md:grid-cols-2">
+						{coming.map((entry) => (
+							<li
+								key={entry.claim.slug}
+								className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-brand-line py-3 text-brand-ivory/40 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4"
+							>
+								<span className="font-mono text-xs">{entry.number}</span>
+								<span className="font-display text-[clamp(1rem,1.9vw,1.6rem)] font-bold uppercase leading-tight tracking-tight">
+									{titleOf(entry)}
+								</span>
+								<span className="hidden rounded-full border border-dashed border-brand-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] sm:inline">
+									{t("claimsSection.status.soon")}
+								</span>
+								<span className="sr-only sm:hidden">
+									{t("claimsSection.status.soon")}
+								</span>
+							</li>
+						))}
+					</ol>
 				</div>
-
-				<aside id={PANEL_ID} className="hidden lg:block">
-					<div className="sticky top-24">
-						{current && (
-							<div
-								key={current.claim.slug}
-								className="transition duration-300 ease-out starting:translate-y-2 starting:opacity-0 motion-reduce:transition-none"
-							>
-								<ClaimPanel
-									entry={current}
-									titleId="claim-panel-title"
-									verified={verified.includes(current.claim.slug)}
-									onRun={() => {
-										pendingRef.current = current.claim.slug;
-									}}
-								/>
-							</div>
-						)}
-					</div>
-				</aside>
-			</div>
-
-			<Sheet
-				open={sheetEntry !== undefined}
-				titleId="claim-sheet-title"
-				closeLabel={t("claimsSection.close")}
-				onRequestClose={sheetState.close}
-			>
-				{sheetEntry && (
-					<ClaimPanel
-						key={sheetEntry.claim.slug}
-						entry={sheetEntry}
-						titleId="claim-sheet-title"
-						verified={verified.includes(sheetEntry.claim.slug)}
-						replaceOnRun
-						onLeave={() => {
-							returnRef.current = null;
-							sheetState.leave();
-						}}
-						onRun={() => {
-							pendingRef.current = sheetEntry.claim.slug;
-						}}
-					/>
-				)}
-			</Sheet>
+			)}
 		</section>
 	);
 }

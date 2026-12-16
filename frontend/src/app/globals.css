@@ -423,12 +423,16 @@ body {
 }
 
 .ink-track[data-tone="dark"] {
-	height: 230svh;
+	height: 260svh;
 	background: var(--color-brand-amber);
 }
 
 .ink-track[data-tone="dark"] .ink-blob {
 	fill: var(--color-brand-charcoal);
+}
+
+.ink-track[data-tone="dark"] {
+	margin-bottom: -50svh;
 }
 
 .ensaios-word {
@@ -484,5 +488,54 @@ body {
 	40% {
 		transform: scale(0.3) translateY(-30%);
 		color: var(--color-brand-amber);
+	}
+}
+
+.claim-title {
+	font-weight: 700;
+	font-size: clamp(1.25rem, min(4.4vw, 8svh), 4.5rem);
+	line-height: 0.95;
+	letter-spacing: -0.035em;
+	transition:
+		color 0.25s,
+		translate 0.45s cubic-bezier(0.2, 1, 0.3, 1);
+}
+
+.claim-head:hover .claim-title,
+.claim-row[data-open] .claim-title {
+	color: var(--color-brand-amber);
+}
+
+@media (hover: hover) {
+	.claim-head:hover .claim-title {
+		translate: 0.75rem 0;
+	}
+}
+
+.claim-plus {
+	display: inline-block;
+	line-height: 1;
+	transition: rotate 0.35s;
+}
+
+.claim-row[data-open] .claim-plus {
+	rotate: 45deg;
+}
+
+.claim-panel {
+	display: grid;
+	grid-template-rows: 0fr;
+	transition: grid-template-rows 0.6s cubic-bezier(0.7, 0, 0.2, 1);
+}
+
+.claim-row[data-open] .claim-panel {
+	grid-template-rows: 1fr;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.claim-title,
+	.claim-plus,
+	.claim-panel {
+		transition: none;
 	}
 }

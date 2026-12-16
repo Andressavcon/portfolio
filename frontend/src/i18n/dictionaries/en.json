@@ -115,6 +115,7 @@
 		"moreComing_one": "+ {{count}} under construction",
 		"moreComing_other": "+ {{count}} under construction",
 		"hideComing": "Hide the ones under construction",
+		"comingTitle": "Under construction",
 		"readyTitle_one": "{{count}} ready. Pick one.",
 		"readyTitle_other": "{{count}} ready. Pick one.",
 		"number": "Test {{number}}",

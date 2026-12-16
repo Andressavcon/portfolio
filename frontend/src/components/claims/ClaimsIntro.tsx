@@ -3,10 +3,14 @@
 import { useEffect, useRef, type CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
+import { useExperience } from "@/components/experience/ExperienceProvider";
+import { ProfileGreeting } from "@/components/experience/ProfileGreeting";
+
 const HIT_MS = 750;
 
 export function ClaimsIntro() {
 	const { t } = useTranslation();
+	const { profile } = useExperience();
 	const word = t("claimsSection.label");
 	const timersRef = useRef<number[]>([]);
 
@@ -43,6 +47,15 @@ export function ClaimsIntro() {
 					</span>
 				))}
 			</h2>
+			<div
+				className="ink-detail mt-[clamp(1.5rem,5svh,3rem)] max-w-xl space-y-3 leading-relaxed"
+				style={{ "--i": 0 } as CSSProperties}
+			>
+				<p className="text-brand-mist">
+					{t("claimsSection.intro", { context: profile ?? undefined })}
+				</p>
+				<ProfileGreeting />
+			</div>
 		</div>
 	);
 }
