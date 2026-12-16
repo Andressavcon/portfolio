@@ -12,6 +12,12 @@ spring:
       idle-timeout: 30000
       max-lifetime: 120000
 
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: prova
+    password: prova
+
   jpa:
     hibernate:
       ddl-auto: validate
