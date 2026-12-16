@@ -345,5 +345,31 @@
 		"freeDone": "Pronto ✓",
 		"freeOn": "Modo livre ativado",
 		"freeOff": "Modo livre desativado"
+	},
+	"faq": {
+		"label": "Perguntas sobre o site",
+		"title": "Como isto funciona.",
+		"items": [
+			{
+				"q": "Como este site foi feito?",
+				"a": "Next.js 16 com TypeScript e Tailwind no front, publicado na Vercel. Java 21 com Spring Boot 4 no back, com PostgreSQL no Neon e o banco versionado pelo Flyway. A API roda em Docker numa máquina do Google Cloud, com HTTPS, e cada mudança passa pelos testes no GitHub Actions antes de ir para o ar."
+			},
+			{
+				"q": "Onde está o código?",
+				"a": "No GitHub, aberto. Cada ensaio tem um link direto para o código e para o teste que o cobre."
+			},
+			{
+				"q": "O que acontece quando eu clico em Ensaiar?",
+				"a": "Você testa a afirmação. No ensaio de APIs, a resposta vem do servidor na hora, com o tempo medido. No de front-end, você monta um botão e vê o código nascer. Nos outros, o botão leva à prova pública, como as execuções no GitHub ou o servidor respondendo."
+			},
+			{
+				"q": "Por que alguns ensaios estão em construção?",
+				"a": "Porque só entra no ar o que roda de verdade. Os outros estão sendo construídos, um por vez, e o número no topo mostra quantos já estão prontos."
+			},
+			{
+				"q": "Por que três idiomas e três perfis?",
+				"a": "Para você ler do seu jeito: em 30 segundos, como dev ou com exemplos do dia a dia, em português, inglês ou espanhol."
+			}
+		]
 	}
 }
