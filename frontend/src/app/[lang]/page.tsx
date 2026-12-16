@@ -3,6 +3,7 @@ import Image from "next/image";
 import { notFound } from "next/navigation";
 
 import { AboutSection } from "@/components/about/AboutSection";
+import { InkReveal } from "@/components/about/InkReveal";
 import { ClaimsReport } from "@/components/claims/ClaimsReport";
 import { ContactSection } from "@/components/contact/ContactSection";
 import {
@@ -84,12 +85,9 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 				</section>
 			</div>
 
-			<div
-				id="quem-sou"
-				className="bg-[#111113] lg:flex lg:min-h-svh lg:flex-col lg:justify-center"
-			>
+			<InkReveal id="quem-sou">
 				<AboutSection years={years} />
-			</div>
+			</InkReveal>
 
 			<div id="ensaios" className="bg-[#141417]">
 				<ClaimsReport claims={claims} />

@@ -1,8 +1,8 @@
 "use client";
 
+import type { CSSProperties } from "react";
 import { useTranslation } from "react-i18next";
 
-import { LiveDot } from "@/components/claims/LiveDot";
 import { RESUME_PATH } from "@/lib/career";
 
 type Milestone = {
@@ -25,71 +25,59 @@ export function AboutSection({ years }: { years: number }) {
 	return (
 		<section
 			aria-labelledby="about-title"
-			className="shell grid gap-x-16 gap-y-(--space-block) pt-(--card-top) pb-(--space-block) lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]"
+			className="shell text-brand-charcoal"
 		>
-			<div className="@container lg:col-start-1 lg:row-start-1">
-				<p className="font-mono text-xs uppercase tracking-[0.3em] text-brand-amber">
-					02 — {t("about.label")}
-				</p>
-				<h2
-					id="about-title"
-					className="mt-4 font-display text-display-m font-medium uppercase tracking-tight text-balance"
-				>
-					{t("about.title")}
-				</h2>
-				<p className="mt-6 max-w-xl leading-relaxed text-brand-mist">
-					{t("about.bio", { count: years })}
-				</p>
+			<p className="font-mono text-xs uppercase tracking-[0.3em]">
+				{t("about.label")}
+			</p>
+			<h2 id="about-title" className="about-title mt-4 font-display uppercase">
+				{t("about.title")}
+			</h2>
+
+			<div className="about-details mt-[clamp(1.25rem,5svh,3.5rem)] grid items-end gap-x-16 gap-y-[clamp(1.25rem,4svh,2.75rem)] lg:grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)]">
+				<div className="ink-detail" style={{ "--i": 0 } as CSSProperties}>
+					<p className="about-bio max-w-[42ch]">
+						{t("about.bio", { count: years })}
+					</p>
+					<a
+						href={RESUME_PATH}
+						download
+						className="mt-[clamp(0.75rem,2.5svh,1.25rem)] inline-flex min-h-11 items-center gap-3 rounded-full bg-brand-charcoal px-6 text-sm font-medium text-brand-amber transition-transform hover:-translate-y-0.5 focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-charcoal"
+					>
+						{t("about.resume")}
+						<span aria-hidden>↓</span>
+					</a>
+				</div>
+
+				<ol className="about-timeline">
+					{MILESTONES.map((milestone, index) => (
+						<li
+							key={milestone.id}
+							className="ink-detail"
+							data-live={milestone.live || undefined}
+							style={{ "--i": index + 1 } as CSSProperties}
+						>
+							<p className="font-mono text-[11px] uppercase tracking-[0.12em] opacity-70">
+								{milestone.named ? (
+									<time dateTime={milestone.dates[0]}>
+										{t(`about.timeline.${milestone.id}.date`)}
+									</time>
+								) : (
+									milestone.dates.map((date, dateIndex) => (
+										<span key={date}>
+											{dateIndex > 0 && "–"}
+											<time dateTime={date}>{date}</time>
+										</span>
+									))
+								)}
+							</p>
+							<p className="mt-1 font-medium leading-snug">
+								{t(`about.timeline.${milestone.id}.text`)}
+							</p>
+						</li>
+					))}
+				</ol>
 			</div>
-
-			<ol className="relative ml-1.5 space-y-7 border-l border-brand-line pl-7 lg:col-start-2 lg:row-span-2 lg:row-start-1 lg:self-center">
-				{MILESTONES.map((milestone) => (
-					<li key={milestone.id} className="relative">
-						<span
-							aria-hidden
-							className="absolute top-1 -left-[calc(1.75rem+5px)] flex h-2.5 w-2.5 items-center justify-center"
-						>
-							{milestone.live ? (
-								<LiveDot />
-							) : (
-								<span className="h-2.5 w-2.5 rounded-full border border-brand-mist bg-[#111113]" />
-							)}
-						</span>
-						<p className="font-mono text-xs uppercase tracking-[0.15em] text-brand-mist">
-							{milestone.named ? (
-								<time dateTime={milestone.dates[0] || undefined}>
-									{t(`about.timeline.${milestone.id}.date`)}
-								</time>
-							) : (
-								milestone.dates.map((date, index) => (
-									<span key={date}>
-										{index > 0 && "–"}
-										<time dateTime={date}>{date}</time>
-									</span>
-								))
-							)}
-						</p>
-						<p
-							className={`mt-1 text-base leading-snug md:text-lg ${
-								milestone.live ? "text-brand-ivory" : "text-brand-ivory/85"
-							}`}
-						>
-							{t(`about.timeline.${milestone.id}.text`)}
-						</p>
-					</li>
-				))}
-			</ol>
-
-			<a
-				href={RESUME_PATH}
-				download
-				className="flex min-h-14 w-full items-center justify-between gap-4 rounded-xl border border-brand-line px-5 py-4 font-mono text-xs uppercase tracking-[0.2em] text-brand-ivory transition-colors hover:border-brand-amber focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-brand-amber sm:w-fit lg:col-start-1 lg:row-start-2 lg:self-start"
-			>
-				{t("about.resume")}
-				<span aria-hidden className="text-brand-amber">
-					↓
-				</span>
-			</a>
 		</section>
 	);
 }
