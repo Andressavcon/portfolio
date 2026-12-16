@@ -7,6 +7,7 @@ const CONTENT_START = 0.3;
 const CONTENT_LENGTH = 0.14;
 const DETAILS_AT = 0.55;
 const MAX_SCALE = 5.2;
+const COVERED_AT = 0.97;
 
 const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (value: number) => 1 - (1 - value) ** 3;
@@ -39,6 +40,7 @@ export function InkReveal({ id, tone = "amber", children }: InkRevealProps) {
 			track.style.setProperty("--ink-turn", `${progress * 50}deg`);
 			track.style.setProperty("--ink-content", String(content));
 			track.dataset.details = progress > DETAILS_AT ? "on" : "off";
+			track.dataset.covered = ink > COVERED_AT ? "on" : "off";
 		};
 
 		const schedule = () => {
@@ -62,6 +64,7 @@ export function InkReveal({ id, tone = "amber", children }: InkRevealProps) {
 			className="ink-track"
 			data-tone={tone}
 			data-details="on"
+			data-covered="on"
 		>
 			<div className="ink-stage">
 				<svg className="ink-blob" viewBox="0 0 200 200" aria-hidden>

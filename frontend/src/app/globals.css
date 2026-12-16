@@ -414,6 +414,14 @@ body {
 	fill: var(--color-brand-charcoal);
 }
 
+.ink-track[data-covered="on"] {
+	background: var(--color-brand-amber);
+}
+
+.ink-track[data-tone="dark"][data-covered="on"] {
+	background: var(--color-brand-charcoal);
+}
+
 .ink-track[data-tone="dark"] {
 	margin-bottom: -50svh;
 }
