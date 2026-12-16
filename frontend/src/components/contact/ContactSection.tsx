@@ -150,7 +150,7 @@ export function ContactSection() {
 				<div
 					key={id}
 					aria-hidden
-					className="pointer-events-none absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none"
+					className="pointer-events-none absolute inset-0 transition-opacity duration-700 motion-reduce:transition-none [mask-image:linear-gradient(to_bottom,transparent,black_35%)]"
 					style={{
 						opacity: highlighted === id ? 1 : 0,
 						background: `radial-gradient(circle at var(--spot-x, 75%) var(--spot-y, 60%), color-mix(in oklab, var(${color}) 14%, transparent), transparent 60%)`,

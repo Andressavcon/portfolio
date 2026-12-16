@@ -100,7 +100,7 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
 			<div
 				id="contato"
-				className="flex min-h-svh flex-col overflow-clip bg-brand-graphite"
+				className="flex min-h-svh flex-col overflow-clip bg-brand-charcoal"
 			>
 				<ContactSection />
 			</div>
