@@ -152,10 +152,10 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 						{coming.map((entry) => (
 							<li
 								key={entry.claim.slug}
-								className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-brand-line py-3 text-brand-ivory/40 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4"
+								className="grid grid-cols-[2rem_minmax(0,1fr)_auto] items-center gap-3 border-b border-brand-line py-2 text-brand-ivory/35 sm:grid-cols-[3rem_minmax(0,1fr)_auto] sm:gap-4"
 							>
-								<span className="font-mono text-xs">{entry.number}</span>
-								<span className="font-display text-[clamp(1rem,1.9vw,1.6rem)] font-bold uppercase leading-tight tracking-tight">
+								<span className="font-mono text-[11px]">{entry.number}</span>
+								<span className="text-[0.9375rem] leading-snug md:font-display md:text-[clamp(1rem,1.9vw,1.6rem)] md:font-bold md:uppercase md:leading-tight md:tracking-tight">
 									{titleOf(entry)}
 								</span>
 								<span className="hidden rounded-full border border-dashed border-brand-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.2em] sm:inline">
