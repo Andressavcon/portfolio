@@ -63,7 +63,7 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 		stack: "DOCKER · COMPOSE · GITHUB ACTIONS · CLOUD",
 		status: "available",
 		links: {
-			run: `${API}/actuator/health`,
+			run: "https://github.com/Andressavcon/portfolio/pkgs/container/prova-api",
 			code: `${TREE}/infra`,
 			endpoint: `${API}/actuator/health`,
 			test: `${BLOB}/.github/workflows/ci.yml`,

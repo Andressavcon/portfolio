@@ -1,20 +1,14 @@
 {
 	"home": {
-		"scroll": "Desliza a los ensayos",
-		"counter": "AFIRMACIONES VERIFICADAS",
 		"titleLine1": "NO CREAS EN MI CURRÍCULUM.",
 		"titleLine2": "PRUÉBALO.",
 		"subtitle": "Desarrolladora Full Stack Java & React",
 		"start": "Empezar a verificar",
 		"summary": "Resumen en 30 s",
-		"viewing": "Viendo como",
 		"resume": "Currículum PDF",
 		"apiUp": "API en línea · {{ms}}ms",
 		"deploy": "último deploy {{when}}",
-		"logoAlt": "Monograma AV",
-		"tape": "Área de ensayos ✦ Entra y pruébalo",
-		"scrollIdle": "{{count}} ensayos",
-		"scrollProgress": "{{verified}}/{{total}} verificados"
+		"logoAlt": "Monograma AV"
 	},
 	"topbar": {
 		"label": "Navegación rápida",
@@ -45,22 +39,8 @@
 			}
 		}
 	},
-	"counterHelp": {
-		"everyday": "Es como la barra de progreso de un curso en línea: muestra cuántas clases ya completaste y cuántas faltan.",
-		"title": "Afirmaciones verificadas",
-		"text1": "Cada línea de mi currículum se convierte en un experimento que funciona de verdad, en el back-end real.",
-		"text2": "Este contador muestra cuántas ya probaste."
-	},
 	"languages": {
 		"label": "Idioma"
-	},
-	"help": {
-		"everyday": "EN EL DÍA A DÍA",
-		"label": "AYUDA",
-		"open": "Ayuda",
-		"close": "Cerrar ayuda",
-		"docs": "VER DOCUMENTACIÓN COMPLETA →",
-		"comingSoon": "DOCUMENTACIÓN COMPLETA PRÓXIMAMENTE"
 	},
 	"meta": {
 		"title": "Andressa Vargas Conrado — PROVA.",
@@ -100,8 +80,6 @@
 	},
 	"claimsSection": {
 		"label": "Ensayos",
-		"title": "{{count}} afirmaciones.",
-		"titleAccent": "Elige una.",
 		"intro": "Cada línea de mi currículum se convirtió en un ensayo. Los disponibles corren en el sistema real.",
 		"status": {
 			"available": "Disponible",
@@ -112,13 +90,7 @@
 		"code": "Código",
 		"test": "Prueba",
 		"intro_quick": "Los listos van primero. El resto está en construcción, guardado en el cajón.",
-		"moreComing_one": "+ {{count}} en construcción",
-		"moreComing_other": "+ {{count}} en construcción",
-		"hideComing": "Ocultar los que están en construcción",
 		"comingTitle": "En construcción",
-		"readyTitle_one": "{{count}} listo. Elige uno.",
-		"readyTitle_other": "{{count}} listos. Elige uno.",
-		"number": "Ensayo {{number}}",
 		"close": "Cerrar",
 		"proof": {
 			"label": "Prueba viva",
@@ -229,14 +201,11 @@
 	},
 	"construction": {
 		"title": "Cartel de obra",
-		"version": "PROVA. · versión 0.1",
 		"startedAt": "Inicio",
 		"owner": "Responsable técnica",
 		"ownerName": "Andressa Vargas Conrado",
 		"claimsLive": "Ensayos en línea",
 		"progress": "Progreso",
-		"progressValue": "{{done}} de {{total}} h · {{percent}}%",
-		"hoursNote": "Horas registradas en Git + estimación de lo que falta",
 		"doing": "En curso",
 		"next": "Próxima entrega",
 		"countdown": "{{days}} d · {{hours}} h",

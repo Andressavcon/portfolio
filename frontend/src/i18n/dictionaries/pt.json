@@ -1,20 +1,14 @@
 {
 	"home": {
-		"scroll": "Role para os ensaios",
-		"counter": "AFIRMAÇÕES VERIFICADAS",
 		"titleLine1": "NÃO ACREDITE NO MEU CURRÍCULO.",
 		"titleLine2": "TESTE.",
 		"subtitle": "Desenvolvedora Full Stack Java & React",
 		"start": "Começar a verificar",
 		"summary": "Resumo em 30s",
-		"viewing": "Vendo como",
 		"resume": "Currículo PDF",
 		"apiUp": "API no ar · {{ms}}ms",
 		"deploy": "último deploy {{when}}",
-		"logoAlt": "Monograma AV",
-		"tape": "Área de ensaios ✦ Entre e teste",
-		"scrollIdle": "{{count}} ensaios",
-		"scrollProgress": "{{verified}}/{{total}} verificados"
+		"logoAlt": "Monograma AV"
 	},
 	"topbar": {
 		"label": "Navegação rápida",
@@ -45,22 +39,8 @@
 			}
 		}
 	},
-	"counterHelp": {
-		"everyday": "É como a barra de progresso de um curso online: mostra quantas aulas você já concluiu e quanto falta.",
-		"title": "Afirmações verificadas",
-		"text1": "Cada linha do meu currículo vira um experimento que roda de verdade, no back-end real.",
-		"text2": "Este contador mostra quantas você já testou."
-	},
 	"languages": {
 		"label": "Idioma"
-	},
-	"help": {
-		"everyday": "NO DIA A DIA",
-		"label": "AJUDA",
-		"open": "Ajuda",
-		"close": "Fechar ajuda",
-		"docs": "VER DOCUMENTAÇÃO COMPLETA →",
-		"comingSoon": "DOCUMENTAÇÃO COMPLETA EM BREVE"
 	},
 	"meta": {
 		"title": "Andressa Vargas Conrado — PROVA.",
@@ -100,8 +80,6 @@
 	},
 	"claimsSection": {
 		"label": "Ensaios",
-		"title": "{{count}} afirmações.",
-		"titleAccent": "Escolha uma.",
 		"intro": "Cada linha do meu currículo virou um ensaio. Os disponíveis rodam no sistema real.",
 		"status": {
 			"available": "Disponível",
@@ -112,13 +90,7 @@
 		"code": "Código",
 		"test": "Teste",
 		"intro_quick": "Os prontos vêm primeiro. O resto está em construção, guardado na gaveta.",
-		"moreComing_one": "+ {{count}} em construção",
-		"moreComing_other": "+ {{count}} em construção",
-		"hideComing": "Esconder os que estão em construção",
 		"comingTitle": "Em construção",
-		"readyTitle_one": "{{count}} pronto. Escolha um.",
-		"readyTitle_other": "{{count}} prontos. Escolha um.",
-		"number": "Ensaio {{number}}",
 		"close": "Fechar",
 		"proof": {
 			"label": "Prova viva",
@@ -229,14 +201,11 @@
 	},
 	"construction": {
 		"title": "Placa da obra",
-		"version": "PROVA. · versão 0.1",
 		"startedAt": "Início",
 		"owner": "Responsável técnica",
 		"ownerName": "Andressa Vargas Conrado",
 		"claimsLive": "Ensaios no ar",
 		"progress": "Progresso",
-		"progressValue": "{{done}} de {{total}} h · {{percent}}%",
-		"hoursNote": "Horas registradas no Git + estimativa do que falta",
 		"doing": "Em andamento",
 		"next": "Próxima entrega",
 		"countdown": "{{days}} d · {{hours}} h",
