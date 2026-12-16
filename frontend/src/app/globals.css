@@ -160,7 +160,8 @@ html {
 
 * {
 	scrollbar-width: thin;
-	scrollbar-color: color-mix(in srgb, var(--color-brand-line) 70%, transparent) transparent;
+	scrollbar-color: color-mix(in srgb, var(--color-brand-line) 70%, transparent)
+		transparent;
 }
 
 ::-webkit-scrollbar {
@@ -191,112 +192,68 @@ body {
 	overflow-x: clip;
 }
 
-.stack-anchor {
+.hero-line {
+	font-size: max(1.75rem, min(calc(125cqi / var(--chars)), 8.4svh, 5.75rem));
+}
+
+.code-word {
+	--tile: 520px;
+	display: flex;
+	margin: -0.12em 0 0 -0.03em;
+	font-family: var(--font-display);
+	font-weight: 700;
+	font-size: min(calc(125cqi / var(--letters)), 30svh);
+	line-height: 0.8;
+	letter-spacing: -0.04em;
+	color: var(--color-brand-amber);
+}
+
+.code-word-cell {
+	display: inline-block;
+	overflow: hidden;
+	padding-bottom: 0.07em;
+	white-space: pre;
+}
+
+.code-word-letter {
 	display: block;
-	height: 0;
+	padding-top: 0.32em;
+	transform-origin: 50% 100%;
+	animation: code-word-rise 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) both;
 }
 
-.stack-card {
-	position: sticky;
-	top: min(0px, calc(100svh - var(--card-h, 100svh)));
+.code-word[data-code="on"] .code-word-letter {
+	color: transparent;
+	background-image: var(--code);
+	background-size: var(--tile) auto;
+	-webkit-background-clip: text;
+	background-clip: text;
+	animation:
+		code-word-rise 1.1s cubic-bezier(0.2, 1.25, 0.35, 1) both,
+		code-word-flow 40s linear infinite;
 }
 
-.stack-face {
-	position: relative;
-	min-height: 100svh;
-	transform-origin: 50% 0;
-	box-shadow:
-		0 -18px 40px -18px rgb(0 0 0 / 0.75),
-		inset 0 1px 0 rgb(255 255 255 / 0.05);
+@keyframes code-word-rise {
+	from {
+		transform: translateY(105%) scaleY(1.5);
+	}
 }
 
-.stack-veil {
-	position: absolute;
-	inset: 0;
-	border-radius: inherit;
-	background: #000;
-	opacity: 0;
-	pointer-events: none;
-}
-
-@keyframes stack-sink {
+@keyframes code-word-flow {
 	to {
-		scale: 0.94;
+		background-position: calc(var(--tile) * -1) calc(var(--tile) * -2);
 	}
 }
 
-@keyframes stack-veil {
-	to {
-		opacity: 0.85;
+@media (max-width: 40rem) {
+	.code-word {
+		--tile: 240px;
 	}
 }
 
-@keyframes stack-fade {
-	60%,
-	to {
-		opacity: 0;
-	}
-}
-
-@supports (animation-timeline: view()) {
-	.stack {
-		timeline-scope: --card-2, --card-3, --card-4;
-	}
-
-	.stack-anchor[data-card="2"] {
-		view-timeline: --card-2 block;
-	}
-
-	.stack-anchor[data-card="3"] {
-		view-timeline: --card-3 block;
-	}
-
-	.stack-anchor[data-card="4"] {
-		view-timeline: --card-4 block;
-	}
-
-	.stack-card {
-		--stack-start: calc(100svh - min(100svh, var(--card-h, 100svh)));
-	}
-
-	.stack-card[data-card="1"] {
-		--stack-cover: --card-2;
-	}
-
-	.stack-card[data-card="2"] {
-		--stack-cover: --card-3;
-	}
-
-	.stack-card[data-card="3"] {
-		--stack-cover: --card-4;
-	}
-
-	.stack-card:is([data-card="1"], [data-card="2"], [data-card="3"]) {
-		& :is(.stack-face, .stack-content, .stack-veil) {
-			animation-duration: auto;
-			animation-timing-function: linear;
-			animation-fill-mode: forwards;
-			animation-timeline: var(--stack-cover);
-			animation-range: cover var(--stack-start) cover 100svh;
-		}
-
-		& .stack-face {
-			animation-name: stack-sink;
-		}
-
-		& .stack-content {
-			animation-name: stack-fade;
-		}
-
-		& .stack-veil {
-			animation-name: stack-veil;
-		}
-	}
-
-	@media (prefers-reduced-motion: reduce) {
-		.stack-card:is([data-card="1"], [data-card="2"], [data-card="3"])
-			.stack-face {
-			animation-name: none;
-		}
+@media (prefers-reduced-motion: reduce) {
+	.code-word-letter,
+	.code-word[data-code="on"] .code-word-letter {
+		animation: none;
 	}
 }
