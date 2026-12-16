@@ -11,6 +11,7 @@ import {
 	ProfileMenu,
 	ProfileTrigger,
 } from "@/components/experience/ProfileSwitcher";
+import { FaqSection } from "@/components/faq/FaqSection";
 import { CodeWord } from "@/components/hero/CodeWord";
 import { HeroActions } from "@/components/hero/HeroActions";
 import { HeroStatus } from "@/components/hero/HeroStatus";
@@ -96,6 +97,10 @@ export default async function Home({ params }: PageProps<"/[lang]">) {
 
 			<div id="ensaios" className="relative z-1 bg-brand-charcoal">
 				<ClaimsReport claims={claims} />
+			</div>
+
+			<div className="bg-brand-charcoal">
+				<FaqSection />
 			</div>
 
 			<div

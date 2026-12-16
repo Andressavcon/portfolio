@@ -345,5 +345,31 @@
 		"freeDone": "Done ✓",
 		"freeOn": "Free mode on",
 		"freeOff": "Free mode off"
+	},
+	"faq": {
+		"label": "About this site",
+		"title": "How this works.",
+		"items": [
+			{
+				"q": "How was this site built?",
+				"a": "Next.js 16 with TypeScript and Tailwind on the front end, deployed on Vercel. Java 21 with Spring Boot 4 on the back end, with PostgreSQL on Neon and the database versioned by Flyway. The API runs in Docker on a Google Cloud machine over HTTPS, and every change goes through the tests on GitHub Actions before going live."
+			},
+			{
+				"q": "Where is the code?",
+				"a": "On GitHub, open. Each test links straight to its code and to the test that covers it."
+			},
+			{
+				"q": "What happens when I click Run?",
+				"a": "You test the claim. In the APIs test, the answer comes from the server right then, with the time measured. In the front-end one, you build a button and watch the code appear. In the others, the button takes you to public proof, like the runs on GitHub or the server responding."
+			},
+			{
+				"q": "Why are some tests under construction?",
+				"a": "Because only what really runs goes live. The others are being built one at a time, and the number at the top shows how many are ready."
+			},
+			{
+				"q": "Why three languages and three profiles?",
+				"a": "So you can read it your way: in 30 seconds, as a developer or with everyday examples, in Portuguese, English or Spanish."
+			}
+		]
 	}
 }
