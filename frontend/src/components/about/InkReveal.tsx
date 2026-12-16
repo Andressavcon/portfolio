@@ -12,11 +12,12 @@ const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const easeOut = (value: number) => 1 - (1 - value) ** 3;
 
 type InkRevealProps = {
-	id: string;
+	id?: string;
+	tone?: "amber" | "dark";
 	children: ReactNode;
 };
 
-export function InkReveal({ id, children }: InkRevealProps) {
+export function InkReveal({ id, tone = "amber", children }: InkRevealProps) {
 	const trackRef = useRef<HTMLDivElement>(null);
 
 	useEffect(() => {
@@ -55,7 +56,13 @@ export function InkReveal({ id, children }: InkRevealProps) {
 	}, []);
 
 	return (
-		<div id={id} ref={trackRef} className="ink-track" data-details="on">
+		<div
+			id={id}
+			ref={trackRef}
+			className="ink-track"
+			data-tone={tone}
+			data-details="on"
+		>
 			<div className="ink-stage">
 				<svg className="ink-blob" viewBox="0 0 200 200" aria-hidden>
 					<path
