@@ -21,10 +21,8 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 	const { verified, markVerified } = useExperience();
 	const { ready, coming } = splitClaims(claims);
 	const [open, setOpen] = useState<string | null>(null);
-	const listRef = useRef<HTMLOListElement>(null);
 	const pendingRef = useRef<string | null>(null);
 	const markVerifiedRef = useRef(markVerified);
-	const firstSlug = ready[0]?.claim.slug ?? null;
 
 	useEffect(() => {
 		markVerifiedRef.current = markVerified;
@@ -46,21 +44,6 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 		};
 	}, []);
 
-	useEffect(() => {
-		const list = listRef.current;
-		if (!list || !firstSlug) return;
-		const observer = new IntersectionObserver(
-			([entry]) => {
-				if (!entry.isIntersecting) return;
-				setOpen((current) => current ?? firstSlug);
-				observer.disconnect();
-			},
-			{ threshold: 0.35 },
-		);
-		observer.observe(list);
-		return () => observer.disconnect();
-	}, [firstSlug]);
-
 	function toggle(slug: string) {
 		setOpen((current) => (current === slug ? null : slug));
 	}
@@ -76,7 +59,7 @@ export function ClaimsReport({ claims }: ClaimsReportProps) {
 			aria-labelledby="claims-title"
 			className="shell pt-[clamp(1rem,4svh,2.5rem)] pb-(--space-block)"
 		>
-			<ol ref={listRef} className="border-t border-brand-line">
+			<ol className="border-t border-brand-line">
 				{ready.map((entry) => {
 					const { slug } = entry.claim;
 					const isOpen = open === slug;
