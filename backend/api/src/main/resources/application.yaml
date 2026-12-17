@@ -21,6 +21,16 @@ spring:
       simple:
         default-requeue-rejected: false
 
+  mongodb:
+    host: localhost
+    port: 27017
+    database: prova
+    username: prova
+    password: prova
+    authentication-database: admin
+    representation:
+      uuid: standard
+
   jpa:
     hibernate:
       ddl-auto: validate
