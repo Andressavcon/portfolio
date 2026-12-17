@@ -43,6 +43,15 @@ class JobFlowTest {
                 .isEqualTo(id.toString());
     }
 
+    @Test
+    void sendsUnreadableMessageToDeadLetter() {
+        rabbitTemplate.convertAndSend(
+                JobQueueConfig.EXCHANGE, JobQueueConfig.PROCESS, "not-a-uuid");
+
+        assertThat(rabbitTemplate.receiveAndConvert(JobQueueConfig.DEAD, 10_000))
+                .isEqualTo("not-a-uuid");
+    }
+
     private void awaitStatus(UUID id, JobStatus expected, Duration timeout) {
         await().atMost(timeout)
                 .untilAsserted(() -> assertThat(find(id).getStatus()).isEqualTo(expected));

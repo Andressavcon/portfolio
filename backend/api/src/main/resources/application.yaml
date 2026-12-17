@@ -17,10 +17,9 @@ spring:
     port: 5672
     username: prova
     password: prova
-
-  listener:
-    simple:
-      default-requeue-rejected: false
+    listener:
+      simple:
+        default-requeue-rejected: false
 
   jpa:
     hibernate:

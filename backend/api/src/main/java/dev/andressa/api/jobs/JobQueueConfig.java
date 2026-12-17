@@ -17,6 +17,8 @@ public class JobQueueConfig {
     public static final String DEAD = "jobs.dead";
 
     private static final int RETRY_DELAY_MS = 5_000;
+    private static final int DEAD_TTL_MS = 604_800_000;
+    private static final int DEAD_MAX_LENGTH = 100;
 
     @Bean
     DirectExchange jobsExchange() {
@@ -42,7 +44,10 @@ public class JobQueueConfig {
 
     @Bean
     Queue deadQueue() {
-        return QueueBuilder.durable(DEAD).build();
+        return QueueBuilder.durable(DEAD)
+                .ttl(DEAD_TTL_MS)
+                .maxLength(DEAD_MAX_LENGTH)
+                .build();
     }
 
     @Bean
