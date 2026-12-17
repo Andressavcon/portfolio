@@ -58,6 +58,7 @@ public class Job {
     public void start() {
         moveTo(JobStatus.PROCESSING);
         attempts++;
+        lastError = null;
     }
 
     public void complete() {
