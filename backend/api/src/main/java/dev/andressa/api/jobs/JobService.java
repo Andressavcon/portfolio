@@ -6,6 +6,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 import java.util.Optional;
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -14,6 +15,7 @@ public class JobService {
 
     private final JobRepository repository;
     private final ApplicationEventPublisher events;
+    private final JobEventRepository eventRepository;
 
     @Transactional
     public Job create(boolean failOnPurpose) {
@@ -26,6 +28,13 @@ public class JobService {
     @Transactional(readOnly = true)
     public Optional<Job> find(UUID id) {
         return repository.findById(id);
+    }
+
+    public Optional<List<JobEvent>> history(UUID id) {
+        if (!repository.existsById(id)) {
+            return Optional.empty();
+        }
+        return Optional.of(eventRepository.findByJobIdOrderByOccurredAtAscIdAsc(id));
     }
 
     @Transactional

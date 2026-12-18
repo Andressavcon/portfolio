@@ -41,6 +41,20 @@ class JobFlowTest {
         assertThat(find(id).getAttempts()).isEqualTo(Job.MAX_ATTEMPTS);
         assertThat(rabbitTemplate.receiveAndConvert(JobQueueConfig.DEAD, 5_000))
                 .isEqualTo(id.toString());
+
+        await().atMost(Duration.ofSeconds(5))
+                .untilAsserted(() -> assertThat(service.history(id).orElseThrow())
+                        .extracting(JobEvent::getStatus)
+                        .containsExactly(
+                                JobStatus.PENDING,
+                                JobStatus.PROCESSING, JobStatus.FAILED, JobStatus.RETRYING,
+                                JobStatus.PROCESSING, JobStatus.FAILED, JobStatus.RETRYING,
+                                JobStatus.PROCESSING, JobStatus.FAILED, JobStatus.DEAD_LETTER));
+    }
+
+    @Test
+    void hasNoHistoryForUnknownJob() {
+        assertThat(service.history(UUID.randomUUID())).isEmpty();
     }
 
     @Test
