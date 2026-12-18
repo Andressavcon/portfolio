@@ -13,6 +13,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import java.net.URI;
 import java.util.UUID;
+import java.util.List;
 
 @Tag(name = "Jobs", description = "Experimento da fila: crie um job e acompanhe os estados")
 @RestController
@@ -36,5 +37,12 @@ public class JobController {
     @GetMapping("/{id}")
     public ResponseEntity<JobResponse> find(@PathVariable UUID id) {
         return ResponseEntity.of(service.find(id).map(JobResponse::from));
+    }
+
+    @Operation(summary = "Lista o histórico de estados de um job")
+    @GetMapping("/{id}/events")
+    public ResponseEntity<List<JobEventResponse>> events(@PathVariable UUID id) {
+        return ResponseEntity.of(service.history(id)
+                .map(events -> events.stream().map(JobEventResponse::from).toList()));
     }
 }
