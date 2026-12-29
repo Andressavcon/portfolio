@@ -115,7 +115,10 @@
 		},
 		"fila-estados": {
 			"title": "Cola + máquina de estados",
-			"method": "Lanza un job, sigue cada estado y hazlo fallar a propósito."
+			"method": "Envía un job de verdad, sigue cada estado en vivo y hazlo fallar a propósito.",
+			"method_quick": "Pulsa un botón y mira una cola real en funcionamiento. Sin fallos, tarda pocos segundos.",
+			"method_dev": "El POST responde 202 y publica en RabbitMQ después del commit. Máquina de estados en enum, reintentos por una cola con TTL de 5 s, dead letter tras 3 fallos, eventos en MongoDB y estados transmitidos por SSE.",
+			"method_curious": "Es como una fila de pedidos en la cocina: cada uno espera su turno. Si uno sale mal, la cocina lo intenta dos veces más y luego lo aparta, para no detener a los demás."
 		},
 		"versoes-envers": {
 			"title": "Versiones y reversión",
@@ -156,7 +159,7 @@
 			"title": "Pruebas automatizadas",
 			"method": "Abre el pipeline y mira las pruebas corriendo en cada commit.",
 			"method_quick": "Las pruebas automáticas corren en cada cambio. Mira el último resultado.",
-			"method_dev": "JUnit 5 + MockMvc en el back end y Vitest + Testing Library en el front end, corriendo en GitHub Actions en cada push. Testcontainers llega en la fase de la cola.",
+			"method_dev": "JUnit 5 + MockMvc en el back end y Vitest + Testing Library en el front end, corriendo en GitHub Actions en cada push. Testcontainers levanta RabbitMQ, PostgreSQL y MongoDB reales en las pruebas de la cola.",
 			"method_curious": "Es la inspección antes de la entrega: en cada cambio, un robot revisa que nada se haya roto. Mira la lista de inspecciones."
 		},
 		"docker-ci-cd": {
@@ -165,6 +168,32 @@
 			"method_quick": "Cada cambio se prueba y se publica solo en la nube. Mira la API en línea.",
 			"method_dev": "Dockerfile multi-stage, imagen en GHCR, despliegue por SSH en una VM de Google Cloud vía GitHub Actions, HTTPS con Caddy y health check al final del pipeline.",
 			"method_curious": "Es una cinta transportadora: cuando termino una parte, se prueba, se empaqueta y se entrega al servidor sin que yo cargue nada a mano. Mira el servidor respondiendo."
+		}
+	},
+	"queue": {
+		"send": "Enviar job",
+		"fail": "Fallar a propósito",
+		"attempt": "intento {{current}}/{{total}}",
+		"retryIn": "vuelve en {{seconds}} s",
+		"idle": "Envía un job y mira por dónde pasa.",
+		"sending": "Creando el job…",
+		"limited": "Demasiadas solicitudes en poco tiempo. Espera un minuto e inténtalo de nuevo.",
+		"down": "Perdí la conexión con la API. Intenta enviarlo de nuevo.",
+		"status": {
+			"PENDING": "Pendiente",
+			"PROCESSING": "Procesando",
+			"DONE": "Completado",
+			"FAILED": "Falló",
+			"RETRYING": "Nuevo intento",
+			"DEAD_LETTER": "Cola de errores"
+		},
+		"hint": {
+			"PENDING": "El job entró en la cola y espera su turno.",
+			"PROCESSING": "El job salió de la cola y se está ejecutando.",
+			"DONE": "Listo. El job terminó y salió de la cola.",
+			"FAILED": "Hubo un error. El sistema decide si lo intenta de nuevo.",
+			"RETRYING": "El job espera 5 segundos y vuelve a la cola.",
+			"DEAD_LETTER": "Tres fallos. El job se apartó para no bloquear a los demás."
 		}
 	},
 	"contact": {

@@ -115,7 +115,10 @@
 		},
 		"fila-estados": {
 			"title": "Queue + state machine",
-			"method": "Fire a job, follow each state and make it fail on purpose."
+			"method": "Send a real job, follow each state live and make it fail on purpose.",
+			"method_quick": "Press a button and watch a real queue at work. Without a failure, it takes a few seconds.",
+			"method_dev": "POST answers 202 and publishes to RabbitMQ after the commit. Enum state machine, retries through a queue with a 5 s TTL, dead letter after 3 failures, events in MongoDB and states streamed over SSE.",
+			"method_curious": "It's like a line of orders in a kitchen: each one waits its turn. If one goes wrong, the kitchen tries two more times and then sets it aside, so the others don't stop."
 		},
 		"versoes-envers": {
 			"title": "Versions and rollback",
@@ -156,7 +159,7 @@
 			"title": "Automated tests",
 			"method": "Open the pipeline and watch the tests run on every commit.",
 			"method_quick": "Automated tests run on every change. See the latest result.",
-			"method_dev": "JUnit 5 + MockMvc on the back end and Vitest + Testing Library on the front end, running on GitHub Actions on every push. Testcontainers arrives with the queue phase.",
+			"method_dev": "JUnit 5 + MockMvc on the back end and Vitest + Testing Library on the front end, running on GitHub Actions on every push. Testcontainers starts real RabbitMQ, PostgreSQL and MongoDB for the queue tests.",
 			"method_curious": "It's the inspection before handover: on every change, a robot checks that nothing broke. See the list of inspections."
 		},
 		"docker-ci-cd": {
@@ -165,6 +168,32 @@
 			"method_quick": "Every change is tested and shipped to the cloud on its own. See the API live.",
 			"method_dev": "Multi-stage Dockerfile, image on GHCR, SSH deploy to a Google Cloud VM via GitHub Actions, HTTPS with Caddy and a health check at the end of the pipeline.",
 			"method_curious": "It's a conveyor belt: when I finish a part, it's tested, packed and delivered to the server without me carrying anything by hand. See the server responding."
+		}
+	},
+	"queue": {
+		"send": "Send a job",
+		"fail": "Fail on purpose",
+		"attempt": "attempt {{current}}/{{total}}",
+		"retryIn": "back in {{seconds}} s",
+		"idle": "Send a job and see where it goes.",
+		"sending": "Creating the job…",
+		"limited": "Too many requests in a short time. Wait a minute and try again.",
+		"down": "I lost the connection to the API. Try sending it again.",
+		"status": {
+			"PENDING": "Pending",
+			"PROCESSING": "Processing",
+			"DONE": "Done",
+			"FAILED": "Failed",
+			"RETRYING": "Retrying",
+			"DEAD_LETTER": "Error queue"
+		},
+		"hint": {
+			"PENDING": "The job joined the queue and is waiting its turn.",
+			"PROCESSING": "The job left the queue and is running.",
+			"DONE": "Done. The job finished and left the queue.",
+			"FAILED": "It failed. The system decides whether to try again.",
+			"RETRYING": "The job waits 5 seconds and goes back to the queue.",
+			"DEAD_LETTER": "Three failures. The job was set aside so it doesn't block the others."
 		}
 	},
 	"contact": {

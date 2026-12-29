@@ -9,6 +9,7 @@ import type { ClaimEntry } from "@/lib/claims";
 import { ApiProof } from "./proofs/ApiProof";
 import { FrontEndProof } from "./proofs/FrontEndProof";
 import { StackProof } from "./proofs/StackProof";
+import { QueueProof } from "./proofs/QueueProof";
 
 type ClaimPanelProps = {
 	entry: ClaimEntry;
@@ -24,6 +25,7 @@ function Proof({ entry }: { entry: ClaimEntry }) {
 	const { slug } = entry.claim;
 	const endpoint = entry.meta?.links?.endpoint;
 	if (slug === "api-rest" && endpoint) return <ApiProof url={endpoint} />;
+	if (slug === "fila-estados") return <QueueProof slug={slug} />;
 	if (slug === "front-end") return <FrontEndProof />;
 	return entry.meta ? <StackProof stack={entry.meta.stack} /> : null;
 }
@@ -43,7 +45,7 @@ export function ClaimPanel({ entry, onRun }: ClaimPanelProps) {
 				</p>
 				{links && (
 					<div className="flex flex-wrap items-center gap-x-5 gap-y-3">
-						{links.run.startsWith("/") ? (
+						{!links.run ? null : links.run.startsWith("/") ? (
 							<Link href={`/${i18n.language}${links.run}`} className={runClass}>
 								{t("claimsSection.run")} →
 							</Link>

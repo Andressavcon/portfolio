@@ -3,7 +3,7 @@ import type { Claim } from "./api";
 export type ClaimStatus = "available" | "soon";
 
 export type ClaimLinks = {
-	run: string;
+	run?: string;
 	code?: string;
 	endpoint?: string;
 	test?: string;
@@ -30,7 +30,14 @@ export const CLAIM_META: Record<string, ClaimMeta> = {
 			test: `${TREE}/backend/api/src/test/java/dev/andressa/api`,
 		},
 	},
-	"fila-estados": { stack: "RABBITMQ · RETRY · DLQ · SSE", status: "soon" },
+	"fila-estados": {
+		stack: "RABBITMQ · RETRY · DLQ · SSE",
+		status: "available",
+		links: {
+			code: `${TREE}/backend/api/src/main/java/dev/andressa/api/jobs`,
+			test: `${TREE}/backend/api/src/test/java/dev/andressa/api/jobs`,
+		},
+	},
 	"versoes-envers": { stack: "HIBERNATE ENVERS · AUDIT", status: "soon" },
 	"seguranca-rbac": { stack: "KEYCLOAK · OAUTH2 · JWT · RBAC", status: "soon" },
 	"ia-glossario": { stack: "GENAI · CONTEXT · RATE LIMIT", status: "soon" },

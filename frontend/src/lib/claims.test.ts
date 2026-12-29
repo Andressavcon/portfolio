@@ -39,7 +39,7 @@ describe("splitClaims", () => {
 		expect(coming.at(-1)?.meta).toBeUndefined();
 	});
 
-	it("splits the real list into 4 ready and 8 coming", () => {
+	it("splits the real list into 5 ready and 7 coming", () => {
 		const real = Object.keys(CLAIM_META).map((slug, index) => ({
 			slug,
 			titulo: slug,
@@ -48,11 +48,12 @@ describe("splitClaims", () => {
 		const { ready, coming } = splitClaims(real);
 		expect(ready.map((entry) => entry.number)).toEqual([
 			"01",
+			"02",
 			"09",
 			"11",
 			"12",
 		]);
-		expect(coming).toHaveLength(8);
+		expect(coming).toHaveLength(7);
 	});
 });
 
@@ -80,6 +81,6 @@ describe("claimProgress", () => {
 	});
 
 	it("matches the real list", () => {
-		expect(claimProgress(CLAIM_META)).toMatchObject({ live: 4, total: 12 });
+		expect(claimProgress(CLAIM_META)).toMatchObject({ live: 5, total: 12 });
 	});
 });

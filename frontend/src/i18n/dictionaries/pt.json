@@ -115,7 +115,10 @@
 		},
 		"fila-estados": {
 			"title": "Fila + máquina de estados",
-			"method": "Dispare um job, acompanhe cada estado e faça ele falhar de propósito."
+			"method": "Envie um job de verdade, acompanhe cada estado ao vivo e faça ele falhar de propósito.",
+			"method_quick": "Aperte um botão e veja uma fila real funcionando. Sem falha, leva poucos segundos.",
+			"method_dev": "POST responde 202 e publica no RabbitMQ depois do commit. Máquina de estados em enum, nova tentativa por fila com TTL de 5 s, dead letter após 3 falhas, eventos no MongoDB e estados transmitidos por SSE.",
+			"method_curious": "É como uma fila de pedidos na cozinha: cada um espera a vez. Se um dá errado, a cozinha tenta mais duas vezes e depois separa o pedido, para não parar os outros."
 		},
 		"versoes-envers": {
 			"title": "Versões e reversão",
@@ -156,7 +159,7 @@
 			"title": "Testes automatizados",
 			"method": "Abra o pipeline e veja os testes rodando a cada commit.",
 			"method_quick": "Testes automáticos rodam a cada mudança. Veja o último resultado.",
-			"method_dev": "JUnit 5 + MockMvc no back e Vitest + Testing Library no front, rodando no GitHub Actions a cada push. Testcontainers entra na fase da fila.",
+			"method_dev": "JUnit 5 + MockMvc no back e Vitest + Testing Library no front, rodando no GitHub Actions a cada push. Testcontainers sobe RabbitMQ, PostgreSQL e MongoDB de verdade nos testes da fila.",
 			"method_curious": "É a vistoria antes da entrega: a cada mudança, um robô confere se nada quebrou. Veja a lista de vistorias."
 		},
 		"docker-ci-cd": {
@@ -165,6 +168,32 @@
 			"method_quick": "Cada mudança é testada e publicada sozinha na nuvem. Veja a API no ar.",
 			"method_dev": "Dockerfile multi-stage, imagem no GHCR, deploy por SSH numa VM do Google Cloud via GitHub Actions, HTTPS com Caddy e health check no fim do pipeline.",
 			"method_curious": "É uma esteira: quando termino uma parte, ela é testada, embalada e entregue no servidor sem eu carregar nada na mão. Veja o servidor respondendo."
+		}
+	},
+	"queue": {
+		"send": "Enviar job",
+		"fail": "Falhar de propósito",
+		"attempt": "tentativa {{current}}/{{total}}",
+		"retryIn": "volta em {{seconds}} s",
+		"idle": "Envie um job e veja por onde ele passa.",
+		"sending": "Criando o job…",
+		"limited": "Muitos pedidos em pouco tempo. Espere um minuto e tente de novo.",
+		"down": "Perdi a conexão com a API. Tente enviar de novo.",
+		"status": {
+			"PENDING": "Pendente",
+			"PROCESSING": "Processando",
+			"DONE": "Concluído",
+			"FAILED": "Falhou",
+			"RETRYING": "Nova tentativa",
+			"DEAD_LETTER": "Fila de erros"
+		},
+		"hint": {
+			"PENDING": "O job entrou na fila e espera a vez.",
+			"PROCESSING": "O job saiu da fila e está sendo executado.",
+			"DONE": "Pronto. O job terminou e saiu da fila.",
+			"FAILED": "Deu erro. O sistema decide se tenta de novo.",
+			"RETRYING": "O job espera 5 segundos e volta para a fila.",
+			"DEAD_LETTER": "Três falhas. O job foi separado para não travar os outros."
 		}
 	},
 	"contact": {
