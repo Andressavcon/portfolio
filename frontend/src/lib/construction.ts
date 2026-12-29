@@ -12,10 +12,10 @@ export const CONSTRUCTION = {
 	finishMonth: "2027-04",
 	stages: [
 		{ id: "foundation", hours: 18, status: "done" },
-		{ id: "summary", hours: 9, status: "doing" },
-		{ id: "xrayFront", hours: 6, status: "todo" },
+		{ id: "summary", hours: 9, status: "done" },
+		{ id: "xrayFront", hours: 6, status: "done" },
 		{ id: "xrayBack", hours: 8, status: "todo" },
-		{ id: "queue", hours: 15, status: "todo", due: "2027-01-17" },
+		{ id: "queue", hours: 15, status: "done" },
 		{ id: "versioningRbac", hours: 10, status: "todo" },
 		{ id: "launch", hours: 4, status: "todo", due: "2027-01-31" },
 		{ id: "ai", hours: 12, status: "todo" },
@@ -23,7 +23,7 @@ export const CONSTRUCTION = {
 		{ id: "keycloakAdmin", hours: 12, status: "todo" },
 		{ id: "observability", hours: 8, status: "todo" },
 		{ id: "polish", hours: 16, status: "todo" },
-	] satisfies Stage[],
+	] as Stage[],
 };
 
 export function sumHours(stages: Stage[]) {
