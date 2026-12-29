@@ -1,6 +1,6 @@
 # ADR 0001 — Monolito modular com um worker separado
 
-- **Status:** Aceito
+- **Status:** Aceito, substituído em parte pelo [ADR 0004](0004-listener-dentro-da-api.md)
 - **Data:** 28/11/2026
 
 ## Contexto

@@ -34,6 +34,7 @@ Navegador ──► Vercel (Next.js)
 | [0001](docs/adr/0001-monolito-modular-com-worker.md) | Monolito modular com worker |
 | [0002](docs/adr/0002-hospedagem-gratuita-dividida.md) | Hospedagem gratuita dividida em serviços |
 | [0003](docs/adr/0003-swagger-publico-em-producao.md) | Swagger UI público em produção |
+| [0004](docs/adr/0004-listener-dentro-da-api.md) | Listener da fila dentro da API |
 
 ## Testes
 
