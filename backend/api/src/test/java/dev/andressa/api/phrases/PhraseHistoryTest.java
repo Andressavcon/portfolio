@@ -60,6 +60,6 @@ class PhraseHistoryTest {
         long foreign = service.history(other).getFirst().number();
 
         assertThat(service.revert(id, foreign)).isEmpty();
-        assertThat(service.history(id)).hasSize(1); 
+        assertThat(service.history(id)).hasSize(1);
     }
 }
