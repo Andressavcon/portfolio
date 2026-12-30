@@ -17,3 +17,5 @@ CREATE TABLE phrase_aud (
                             content    VARCHAR(200),
                             PRIMARY KEY (id, rev)
 );
+
+CREATE INDEX phrase_aud_rev_idx ON phrase_aud (rev);
