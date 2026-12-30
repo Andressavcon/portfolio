@@ -19,19 +19,20 @@ type Layout = {
 };
 
 const BOX_HEIGHT = 38;
-const GAP = 3;
+const GAP = 7;
+const ENTRY_OFFSET = 28;
 
 const WIDE: Layout = {
 	width: 560,
 	height: 170,
 	boxWidth: 116,
 	nodes: {
-		PENDING: { x: 62, y: 28 },
-		PROCESSING: { x: 236, y: 28 },
-		DONE: { x: 498, y: 28 },
-		RETRYING: { x: 140, y: 138 },
-		FAILED: { x: 330, y: 138 },
-		DEAD_LETTER: { x: 498, y: 138 },
+		PENDING: { x: 64, y: 28 },
+		PROCESSING: { x: 280, y: 28 },
+		DONE: { x: 496, y: 28 },
+		RETRYING: { x: 64, y: 138 },
+		FAILED: { x: 280, y: 138 },
+		DEAD_LETTER: { x: 496, y: 138 },
 	},
 };
 
@@ -40,12 +41,12 @@ const NARROW: Layout = {
 	height: 316,
 	boxWidth: 116,
 	nodes: {
-		PENDING: { x: 112, y: 24 },
-		PROCESSING: { x: 112, y: 108 },
-		DONE: { x: 240, y: 24 },
-		RETRYING: { x: 62, y: 200 },
-		FAILED: { x: 210, y: 200 },
-		DEAD_LETTER: { x: 210, y: 288 },
+		PENDING: { x: 64, y: 26 },
+		PROCESSING: { x: 64, y: 114 },
+		DONE: { x: 236, y: 114 },
+		RETRYING: { x: 236, y: 202 },
+		FAILED: { x: 64, y: 202 },
+		DEAD_LETTER: { x: 64, y: 290 },
 	},
 };
 
@@ -66,14 +67,28 @@ const EDGES = STATUSES.flatMap((from) =>
 	NEXT_STATUS[from].map((to) => ({ from, to })),
 );
 
-function borderPoint(from: Point, to: Point, boxWidth: number): Point {
-	const dx = to.x - from.x;
-	const dy = to.y - from.y;
-	const scale = Math.min(
-		dx ? (boxWidth / 2 + GAP) / Math.abs(dx) : Infinity,
-		dy ? (BOX_HEIGHT / 2 + GAP) / Math.abs(dy) : Infinity,
-	);
-	return { x: from.x + dx * scale, y: from.y + dy * scale };
+function route(from: Point, to: Point, boxWidth: number): Point[] {
+	const side = Math.sign(to.x - from.x);
+	const down = Math.sign(to.y - from.y);
+	const halfWidth = boxWidth / 2 + GAP;
+	const halfHeight = BOX_HEIGHT / 2 + GAP;
+
+	if (down === 0) {
+		return [
+			{ x: from.x + side * halfWidth, y: from.y },
+			{ x: to.x - side * halfWidth, y: to.y },
+		];
+	}
+
+	const start = { x: from.x, y: from.y + down * halfHeight };
+	const end = {
+		x: to.x - side * ENTRY_OFFSET,
+		y: to.y - down * halfHeight,
+	};
+	if (side === 0) return [start, end];
+
+	const middle = (from.y + to.y) / 2;
+	return [start, { x: start.x, y: middle }, { x: end.x, y: middle }, end];
 }
 
 type DrawingProps = {
@@ -97,10 +112,11 @@ function Drawing({ layout, trail, className }: DrawingProps) {
 			className={className}
 		>
 			{EDGES.map(({ from, to }) => {
-				const start = borderPoint(nodes[from], nodes[to], boxWidth);
-				const end = borderPoint(nodes[to], nodes[from], boxWidth);
+				const points = route(nodes[from], nodes[to], boxWidth);
+				const end = points[points.length - 1];
+				const before = points[points.length - 2];
 				const angle =
-					(Math.atan2(end.y - start.y, end.x - start.x) * 180) / Math.PI;
+					(Math.atan2(end.y - before.y, end.x - before.x) * 180) / Math.PI;
 				const active = from === previous && to === current;
 				const seen = travelled.has(edgeKey(from, to));
 				const stroke = active ? COLOR[to] : seen ? VISITED : IDLE;
@@ -111,7 +127,9 @@ function Drawing({ layout, trail, className }: DrawingProps) {
 						stroke={stroke}
 						strokeWidth={active ? 2 : 1}
 					>
-						<line x1={start.x} y1={start.y} x2={end.x} y2={end.y} />
+						<polyline
+							points={points.map(({ x, y }) => `${x},${y}`).join(" ")}
+						/>
 						<path
 							d="M-6 -4 L0 0 L-6 4"
 							transform={`translate(${end.x} ${end.y}) rotate(${angle})`}
