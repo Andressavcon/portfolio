@@ -1,4 +1,12 @@
 package dev.andressa.api.phrases;
 
-public class PhraseRevision {
-}
+import org.hibernate.envers.RevisionType;
+
+import java.time.Instant;
+
+public record PhraseRevision(
+                              long number,
+                              RevisionType type,
+                              String content,
+                              Instant createdAt
+) {}
